@@ -23,6 +23,8 @@
 
 ## 固定ページ・一覧ページの URL
 
+ナビゲーションの Home は `/` にリンクする。開発用 watch サーバーも `/` で `index.html` を直接配信し、`/index.html` へリダイレクトしない。
+
 `contents/about.md` から `about.html` と `about/index.html` を生成する。末尾スラッシュ付きの `/about/` はディレクトリの `index.html` で表示し、既存の `/about.html` も維持する。`/about` も GitHub Pages のディレクトリ URL の解決で同じページを表示する。
 
 一覧ページも同じ生成スクリプトを再利用し、以下の両形式を出力する。既存の記事ページの出力パスは維持する。
