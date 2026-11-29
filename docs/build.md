@@ -1,0 +1,54 @@
+# ビルド・開発コマンド
+
+.NET 8 以降の SDK と NuGet に接続できる環境を用意し、リポジトリのルートで実行する。
+`build.fsx` は FAKE 6.2.0 のパッケージをバージョン固定で参照し、`dotnet fsi` から実行する。FAKE のグローバルツールは不要。
+
+```sh
+dotnet fsi build.fsx --target Restore
+dotnet fsi build.fsx
+dotnet fsi build.fsx --target Watch
+```
+
+引数なしでは公開用サイトを `_public/` に生成する。`Watch` は開発用サーバーを `http://localhost:8080/` で起動し、Ctrl+C で終了する。
+
+## ターゲット
+
+| ターゲット | 処理 | 先に実行するターゲット |
+| --- | --- | --- |
+| `Restore.Tools` | `.config/dotnet-tools.json` の固定バージョンのツールを復元 | なし |
+| `Restore` | watch ランナーのプロジェクトを復元 | `Restore.Tools` |
+| `Build`（既定） | `dotnet fornax build` で公開用サイトを生成 | `Restore` |
+| `Watch.Build` | watch ランナーをビルド | `Restore` |
+| `Watch` | ビルド済みの watch ランナーを起動 | `Watch.Build` |
+| `Test` | 監視対象判定の回帰テストを実行 | `Watch.Build` |
+| `Check` | 公開用ビルドとテストを実行 | `Build`、`Test` |
+| `Clean` | `_public/`、`.sass-cache/`、watch ランナーの `bin/`・`obj/` を削除 | なし |
+
+```sh
+dotnet fsi build.fsx --list
+dotnet fsi build.fsx --target Test
+dotnet fsi build.fsx --target Check
+dotnet fsi build.fsx --target Clean
+```
+
+ターゲットの依存関係は FAKE が解決し、同じ実行内では共有する依存ターゲットを一度だけ実行する。子コマンドはスクリプトのあるリポジトリルートで実行し、終了コードが非ゼロならターゲットを失敗させる。
+
+## 構成
+
+| 場所 | 役割 |
+| --- | --- |
+| `build.fsx` | 開発・ビルド・テストの共通エントリーポイント |
+| `.config/dotnet-tools.json` | Fornax のバージョン固定 |
+| `tools/FornaxWatch/` | Git 操作による不要な再読み込みを抑止する watch ランナー |
+| `tests/FornaxWatch/` | watch ランナーの監視対象判定テスト |
+| `config.fsx`、`loaders/`、`generators/`、`utils/` | Fornax のサイト生成処理 |
+| `contents/`、`images/`、`js/`、`style/` | サイトのコンテンツと静的アセット |
+| `.github/workflows/gh-pages.yml` | `Check` を実行してから `_public/` を公開 |
+
+公開用生成と開発用生成の違い、監視対象の仕様は [サイト生成の仕様](site-generation.md) を参照。
+
+## CI
+
+`master` への push 時に .NET 8 環境で `dotnet fsi build.fsx --target Check` を実行する。ビルドとテストが成功した場合に `_public/` を `publish` ブランチへ公開する。
+
+参考: [GodotWithFSharp の build.fsx](https://github.com/wraikny/GodotWithFSharp/blob/master/build.fsx) の FAKE コンテキスト初期化、ターゲット定義、CLI 実行、既定ターゲットの構成を参考に、このサイトで必要な処理を定義している。

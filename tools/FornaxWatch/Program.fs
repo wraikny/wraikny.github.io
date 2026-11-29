@@ -29,7 +29,7 @@ let main args =
 
     match port with
     | None ->
-        eprintfn "Usage: dotnet run --project tools/FornaxWatch -- [--port PORT]"
+        eprintfn "Run dotnet fsi build.fsx --target Watch from the site root."
         1
     | Some port ->
         let root = Directory.GetCurrentDirectory()

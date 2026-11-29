@@ -26,11 +26,10 @@
 開発時は .NET 8 以降の SDK を使用し、リポジトリのルートで以下を実行する。
 
 ```sh
-dotnet tool restore
-dotnet run --project tools/FornaxWatch
+dotnet fsi build.fsx --target Watch
 ```
 
-`http://localhost:8080/` で確認し、Ctrl+C で終了する。通常の公開用ビルドは従来どおり `dotnet fornax build` を使う。
+`http://localhost:8080/` で確認し、Ctrl+C で終了する。公開用ビルドは `dotnet fsi build.fsx` を使う。復元・ビルド・テストの依存関係は [ビルド・開発コマンド](build.md) を参照。
 
 ### Git 操作による再読み込みの抑止
 
@@ -50,7 +49,7 @@ Fornax の参照先は `.config/dotnet-tools.json` と同じ 0.15.1 に固定し
 監視対象の判定は以下で確認できる。
 
 ```sh
-dotnet fsi --exec tools/FornaxWatch/WatchPolicyTests.fsx
+dotnet fsi build.fsx --target Test
 ```
 
 動作確認では、WebSocket 接続後の `git add` で通知・生成物の更新が発生しないことと、記事や CSS の変更で再生成が完了してから通知されることを確認する。

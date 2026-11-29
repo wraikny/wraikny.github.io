@@ -1,4 +1,4 @@
-#load "WatchPolicy.fs"
+#load "../../tools/FornaxWatch/WatchPolicy.fs"
 
 open System.IO
 

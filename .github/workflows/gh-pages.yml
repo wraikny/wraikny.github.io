@@ -20,13 +20,9 @@ jobs:
         with:
           dotnet-version: '8.0.x'
 
-      - name: Restore
+      - name: Build and test
         run: |
-          dotnet tool restore
-
-      - name: Build
-        run: |
-          dotnet fornax build
+          dotnet fsi build.fsx --target Check
 
       - name: Deploy
         uses: peaceiris/actions-gh-pages@v4
