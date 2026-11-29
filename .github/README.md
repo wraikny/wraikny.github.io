@@ -9,7 +9,7 @@ dotnet tool restore
 ## Serve
 
 ```sh
-dotnet fornax watch
+dotnet run --project tools/FornaxWatch
 ```
 
 ## ドキュメント

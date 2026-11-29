@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <RollForward>LatestMajor</RollForward>
+    <FSharpCoreImplicitPackageVersion>6.0.7</FSharpCoreImplicitPackageVersion>
+    <FornaxToolDirectory>$(NuGetPackageRoot)fornax/0.15.1/tools/net6.0/any/</FornaxToolDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(FornaxToolDirectory)*.dll" Exclude="$(FornaxToolDirectory)FSharp.Core.dll" />
+    <Compile Include="WatchPolicy.fs" />
+    <Compile Include="Program.fs" />
+  </ItemGroup>
+  <Target Name="CheckFornaxTool" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(FornaxToolDirectory)Fornax.dll')" Text="Run dotnet tool restore in the repository root first (Fornax 0.15.1 is required)." />
+  </Target>
+</Project>

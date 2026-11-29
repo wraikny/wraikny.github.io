@@ -20,3 +20,39 @@
 確認には、変更前後の生成物の内容を比較する。また、`contents/` 外に記事形式の Markdown を置いても読み込み・生成されないことと、作業ディレクトリが異なっていても `projectRoot` 内の記事を読めることを確認する。
 
 この限定は記事の探索・生成対象に対するもので、Fornax 自体のファイル監視や全体再生成の動作は変更しない。
+
+## 開発時のファイル監視
+
+開発時は .NET 8 以降の SDK を使用し、リポジトリのルートで以下を実行する。
+
+```sh
+dotnet tool restore
+dotnet run --project tools/FornaxWatch
+```
+
+`http://localhost:8080/` で確認し、Ctrl+C で終了する。通常の公開用ビルドは従来どおり `dotnet fornax build` を使う。
+
+### Git 操作による再読み込みの抑止
+
+Fornax 0.15.1 の `dotnet fornax watch` は、`.git/` を再生成から除外していても、別のイベントハンドラーで WebSocket の更新通知と生成器キャッシュの消去を実行する。そのため、`git add` などでブラウザーが再読み込みされる。
+
+プロジェクト内の `tools/FornaxWatch/` は、復元された Fornax 0.15.1 の生成処理と配信サーバーを利用し、監視処理を置き換える。
+
+- `.git/`、`_public/`、`.sass-cache/`、`.ionide/`、`bin/`、`obj/` をパス要素で判定して除外する。除外対象のイベントは再生成・更新通知・キャッシュ消去のいずれも起こさない。
+- 作成・変更・削除・名前変更を監視する。名前変更は変更前後のいずれかが監視対象なら処理する。
+- 保存時の連続イベントは250msの静止期間を待ってまとめ、再生成を直列に実行する。再生成中の変更は次の再生成で処理する。
+- 対象イベントによる再生成の直前にキャッシュを消去し、新しい `SiteContents` で生成する。
+- 再生成に成功した後だけ、WebSocket の更新通知を送る。生成物の書き込み自体は通知を発生させない。
+- この対応は差分ビルドではなく、対象ファイルの変更時には引き続きサイト全体を再生成する。
+
+Fornax の参照先は `.config/dotnet-tools.json` と同じ 0.15.1 に固定している。更新時には `FornaxWatch.fsproj` の参照先も合わせ、互換性を確認する。NuGet の共有キャッシュ内のパッケージを書き換える必要はない。
+
+監視対象の判定は以下で確認できる。
+
+```sh
+dotnet fsi --exec tools/FornaxWatch/WatchPolicyTests.fsx
+```
+
+動作確認では、WebSocket 接続後の `git add` で通知・生成物の更新が発生しないことと、記事や CSS の変更で再生成が完了してから通知されることを確認する。
+
+参考: [Fornax 0.15.1 の元の監視実装](https://github.com/ionide/Fornax/blob/b9a1da015125830f900ea890f11765eb6d657082/src/Fornax/Fornax.fs#L70-L88)

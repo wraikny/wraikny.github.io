@@ -1,2 +1,4 @@
 .ionide
 /_public
+/tools/FornaxWatch/bin/
+/tools/FornaxWatch/obj/
