@@ -26,6 +26,7 @@ let staticPredicate (projectRoot: string, page: string) =
     let includedTopDirectories = [|
         "images"
         "js"
+        "style"
     |]
 
     let excludedDirectories = [|
