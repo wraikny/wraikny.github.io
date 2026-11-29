@@ -59,24 +59,6 @@ let tweetButton =
     ]
 
 let layoutWith (showNavBar: bool) (noIndex: bool) (ctx : SiteContents) active bodyCnt =
-    let pages = ctx.TryGetValues<Pageloader.Page> () |> Option.defaultValue Seq.empty
-    let siteInfo = ctx.TryGetValue<Globalloader.SiteInfo> ()
-    let ttl =
-        siteInfo
-        |> Option.map (fun si ->
-            if active <> null && active <> "" && active <> "Home"
-            then sprintf "%s - %s" active si.title
-            else si.title
-        )
-        |> Option.defaultValue ""
-
-    let menuEntries =
-        pages
-        |> Seq.map (fun p ->
-            let cls = if p.title = active then "navbar-item is-active" else "navbar-item"
-            a [Class cls; Href p.link] [!! p.title ])
-        |> Seq.toList
-
     html [] [
         let highlightjs = "10.7.2"
 
@@ -87,7 +69,15 @@ let layoutWith (showNavBar: bool) (noIndex: bool) (ctx : SiteContents) active bo
             if not noIndex then
                 meta [Name "robots"; Content "noindex"]
 
-            title [] [!! ttl]
+            title [] [!!(
+                ctx.TryGetValue<Globalloader.SiteInfo> ()
+                |> Option.map (fun si ->
+                    if active <> null && active <> "" && active <> "Home"
+                    then sprintf "%s - %s" active si.title
+                    else si.title
+                )
+                |> Option.defaultValue ""
+            )]
             // link [Rel "icon"; Type "image/png"; Sizes "32x32"; Href "/images/favicon.png"]
             link [Rel "stylesheet"; Href "https://use.fontawesome.com/releases/v5.5.0/css/all.css"]
 
@@ -114,7 +104,13 @@ let layoutWith (showNavBar: bool) (noIndex: bool) (ctx : SiteContents) active bo
                         span [] []
                         ]
                     ]
-                    div [Id "navbarMenu"; Class "navbar-menu"] menuEntries
+                    div [Id "navbarMenu"; Class "navbar-menu"] (
+                        ctx.TryGetValues<Pageloader.Page> ()
+                        |> Option.defaultValue Seq.empty
+                        |> Seq.map (fun p ->
+                            let cls = if p.title = active then "navbar-item is-active" else "navbar-item"
+                            a [Class cls; Href p.link] [!! p.title ])
+                        |> Seq.toList)
                     ]
                 ]
             yield! bodyCnt
