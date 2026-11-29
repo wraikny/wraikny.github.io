@@ -12,7 +12,8 @@ let singlePagePredicate (_, page) =
 
 let postPredicate (projectRoot: string, page: string) =
     let fileName = Path.Combine(projectRoot, page)
-    Path.GetExtension page = ".md"
+    page.Replace('\\', '/').StartsWith("contents/", StringComparison.Ordinal)
+    && Path.GetExtension page = ".md"
     && (
         let content = File.ReadAllText fileName
         content.Contains("layout: post")

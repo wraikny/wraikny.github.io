@@ -20,7 +20,7 @@ type Post = {
     externalLink: string option
 }
 
-let contentDir = ""
+let contentDir = "contents"
 
 let private markdownPipeline =
     MarkdownPipelineBuilder()
