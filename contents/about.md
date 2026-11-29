@@ -94,6 +94,7 @@ wraikny (pron./読み方: \[reini/れいにー\])
 ## Link
 
 - [Twitter](https://twitter.com/wraikny)
+- [Instagram](https://www.instagram.com/wraikny)
 - [GitHub](https://github.com/wraikny)
 - [BOOTH](https://wraikny.booth.pm)
 - [Zenn](https://zenn.dev/wraikny)
