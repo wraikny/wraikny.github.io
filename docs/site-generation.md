@@ -21,13 +21,22 @@
 
 この限定は記事の探索・生成対象に対するもので、Fornax 自体のファイル監視や全体再生成の動作は変更しない。
 
-## About ページの URL
+## 固定ページ・一覧ページの URL
 
 `contents/about.md` から `about.html` と `about/index.html` を生成する。末尾スラッシュ付きの `/about/` はディレクトリの `index.html` で表示し、既存の `/about.html` も維持する。`/about` も GitHub Pages のディレクトリ URL の解決で同じページを表示する。
 
+一覧ページも同じ生成スクリプトを再利用し、以下の両形式を出力する。既存の記事ページの出力パスは維持する。
+
+| ページ | 既存の出力 | 末尾スラッシュ付き URL の出力 |
+| --- | --- | --- |
+| Articles | `articles.html` | `articles/index.html` |
+| Games | `games.html` | `games/index.html` |
+| Works | `works.html` | `works/index.html` |
+| Libraries | `libraries.html` | `libraries/index.html` |
+
 `generators/about.fsx` は固定ページ生成処理を再利用し、本文・共通レイアウト・開発時の更新通知を両方の出力で一致させる。`dotnet fsi build.fsx --target Test.Routes` で生成物の存在と内容の一致を検証し、CI の `Check` でも実行する。
 
-開発用 watch サーバーも `/about` と `/about/` を `about/index.html` に対応付け、公開時と同じ内容を表示する。
+開発用 watch サーバーも `about`、`articles`、`games`、`works`、`libraries` の各ページについて、末尾スラッシュの有無の両方を対応する `index.html` に対応付け、公開時と同じ内容を表示する。回帰テストでは5ページすべての出力を比較する。
 
 ## 開発時のファイル監視
 

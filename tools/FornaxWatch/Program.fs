@@ -73,12 +73,12 @@ let main args =
                 let serverConfig =
                     { Fornax.getWebServerConfig (Some port) with
                         cancellationToken = cancellation.Token }
-                let router =
-                    choose [
-                        choose [ path "/about"; path "/about/" ]
-                        >=> Files.file (Path.Combine(root, "_public", "about", "index.html"))
-                        Fornax.router root
-                    ]
+                let directoryRoutes =
+                    [ "about"; "articles"; "games"; "works"; "libraries" ]
+                    |> List.map (fun page ->
+                        choose [ path ("/" + page); path ("/" + page + "/") ]
+                        >=> Files.file (Path.Combine(root, "_public", page, "index.html")))
+                let router = choose (directoryRoutes @ [ Fornax.router root ])
                 let _, server = startWebServerAsync serverConfig router
                 Async.Start(server, cancellation.Token)
                 printfn "Watch mode started at http://localhost:%d/. Press Ctrl+C to exit." port

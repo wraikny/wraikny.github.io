@@ -86,5 +86,9 @@ let config = {
         {Script = "indexworks.fsx"; Trigger = Once; OutputFile = NewFileName "works.html" }
         {Script = "indexlibraries.fsx"; Trigger = Once; OutputFile = NewFileName "libraries.html" }
         {Script = "indexarticles.fsx"; Trigger = Once; OutputFile = NewFileName "articles.html" }
+        {Script = "indexgames.fsx"; Trigger = Once; OutputFile = NewFileName "games/index.html" }
+        {Script = "indexworks.fsx"; Trigger = Once; OutputFile = NewFileName "works/index.html" }
+        {Script = "indexlibraries.fsx"; Trigger = Once; OutputFile = NewFileName "libraries/index.html" }
+        {Script = "indexarticles.fsx"; Trigger = Once; OutputFile = NewFileName "articles/index.html" }
     ]
 }

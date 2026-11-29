@@ -3,14 +3,15 @@ open System.IO
 let root = Path.GetFullPath(Path.Combine(__SOURCE_DIRECTORY__, "../.."))
 let outputPath relative = Path.Combine(root, "_public", relative)
 
-let original = outputPath "about.html"
-let directoryIndex = outputPath "about/index.html"
+for page in [ "about"; "articles"; "games"; "works"; "libraries" ] do
+    let original = outputPath (page + ".html")
+    let directoryIndex = outputPath (page + "/index.html")
 
-for path in [ original; directoryIndex ] do
-    if not (File.Exists path) then
-        failwithf "Missing About page output: %s" path
+    for path in [ original; directoryIndex ] do
+        if not (File.Exists path) then
+            failwithf "Missing page output: %s" path
 
-if File.ReadAllBytes original <> File.ReadAllBytes directoryIndex then
-    failwith "About directory index differs from about.html"
+    if File.ReadAllBytes original <> File.ReadAllBytes directoryIndex then
+        failwithf "%s directory index differs from %s.html" page page
 
-printfn "PASS: /about/ has an index.html identical to /about.html"
+    printfn "PASS: /%s/ has an index.html identical to /%s.html" page page
