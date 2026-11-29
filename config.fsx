@@ -80,6 +80,7 @@ let config = {
         {Script = "staticfile.fsx"; Trigger = OnFilePredicate staticPredicate; OutputFile = SameFileName }
         {Script = "singlepage.fsx"; Trigger = OnFilePredicate singlePagePredicate; OutputFile = Custom postOutputFile }
         {Script = "post.fsx"; Trigger = OnFilePredicate postPredicate; OutputFile = Custom postOutputFile }
+        {Script = "about.fsx"; Trigger = Once; OutputFile = NewFileName "about/index.html" }
         {Script = "index.fsx"; Trigger = Once; OutputFile = NewFileName "index.html" }
         {Script = "indexgames.fsx"; Trigger = Once; OutputFile = NewFileName "games.html" }
         {Script = "indexworks.fsx"; Trigger = Once; OutputFile = NewFileName "works.html" }

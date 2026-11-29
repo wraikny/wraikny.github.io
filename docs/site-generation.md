@@ -21,6 +21,14 @@
 
 この限定は記事の探索・生成対象に対するもので、Fornax 自体のファイル監視や全体再生成の動作は変更しない。
 
+## About ページの URL
+
+`contents/about.md` から `about.html` と `about/index.html` を生成する。末尾スラッシュ付きの `/about/` はディレクトリの `index.html` で表示し、既存の `/about.html` も維持する。`/about` も GitHub Pages のディレクトリ URL の解決で同じページを表示する。
+
+`generators/about.fsx` は固定ページ生成処理を再利用し、本文・共通レイアウト・開発時の更新通知を両方の出力で一致させる。`dotnet fsi build.fsx --target Test.Routes` で生成物の存在と内容の一致を検証し、CI の `Check` でも実行する。
+
+開発用 watch サーバーも `/about` と `/about/` を `about/index.html` に対応付け、公開時と同じ内容を表示する。
+
 ## 開発時のファイル監視
 
 開発時は .NET 8 以降の SDK を使用し、リポジトリのルートで以下を実行する。

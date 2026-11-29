@@ -5,6 +5,8 @@ open System.Collections.Concurrent
 open System.IO
 open System.Threading
 open Suave
+open Suave.Filters
+open Suave.Operators
 
 let private generate root =
     try
@@ -71,7 +73,13 @@ let main args =
                 let serverConfig =
                     { Fornax.getWebServerConfig (Some port) with
                         cancellationToken = cancellation.Token }
-                let _, server = startWebServerAsync serverConfig (Fornax.router root)
+                let router =
+                    choose [
+                        choose [ path "/about"; path "/about/" ]
+                        >=> Files.file (Path.Combine(root, "_public", "about", "index.html"))
+                        Fornax.router root
+                    ]
+                let _, server = startWebServerAsync serverConfig router
                 Async.Start(server, cancellation.Token)
                 printfn "Watch mode started at http://localhost:%d/. Press Ctrl+C to exit." port
 

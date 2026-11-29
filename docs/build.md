@@ -21,7 +21,8 @@ dotnet fsi build.fsx --target Watch
 | `Watch.Build` | watch ランナーをビルド | `Restore` |
 | `Watch` | ビルド済みの watch ランナーを起動 | `Watch.Build` |
 | `Test` | 監視対象判定の回帰テストを実行 | `Watch.Build` |
-| `Check` | 公開用ビルドとテストを実行 | `Build`、`Test` |
+| `Test.Routes` | 生成したページの URL と互換出力を検証 | `Build` |
+| `Check` | 公開用ビルドとテストを実行 | `Build`、`Test`、`Test.Routes` |
 | `Clean` | `_public/`、`.sass-cache/`、watch ランナーの `bin/`・`obj/` を削除 | なし |
 
 ```sh
@@ -41,6 +42,7 @@ dotnet fsi build.fsx --target Clean
 | `.config/dotnet-tools.json` | Fornax のバージョン固定 |
 | `tools/FornaxWatch/` | Git 操作による不要な再読み込みを抑止する watch ランナー |
 | `tests/FornaxWatch/` | watch ランナーの監視対象判定テスト |
+| `tests/SiteGeneration/` | 生成物のルーティング回帰テスト |
 | `config.fsx`、`loaders/`、`generators/`、`utils/` | Fornax のサイト生成処理 |
 | `contents/`、`images/`、`js/`、`style/` | サイトのコンテンツと静的アセット |
 | `.github/workflows/gh-pages.yml` | `Check` を実行してから `_public/` を公開 |
