@@ -70,6 +70,14 @@ Works・Librariesは3列・16:9の枠で `ThumbnailFit = Listconfig.Trim` を指
 
 `dotnet fsi build.fsx --target Test.JavaScript` で判定と装飾を検証し、CI の `Check` でも実行する。
 
+## 外部記事のメタデータ
+
+`externalLink` を持つ記事（一覧から外部サイトへ直接リンクする記事）では、フロントマターを次の規約で書く。
+
+- `published` はリンク先記事の公開日に揃える（このサイト側で付けた日付ではない）。
+- `description` に1〜2文の要約を書く。一覧では本文要約（`<!--more-->` より前）の代わりにこの要約を表示し、あわせてリンク先ホストから判定した掲載先名を表示する。
+- `description` は外部記事以外でも指定でき、その場合も一覧の要約として優先される。
+
 ## 検索への掲載設定
 
 通常の公開ページには `noindex` を出力しない。`utils/SinglePageTarget.fsx` で `noIndex = true` とした資料ページにだけ `<meta name="robots" content="noindex">` を出力する。
