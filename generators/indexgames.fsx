@@ -1,5 +1,11 @@
-#load "taglist.fsx"
+#load "listpage.fsx"
+
+let config = {
+  Listpage.defaultConfig with
+    Style = Listconfig.Tiles 3
+    Thumbnail = Listconfig.AspectRatio (16, 9)
+}
 
 let generate (ctx : SiteContents) (projectRoot: string) (page: string) =
-  Taglist.generate' "Games" Const.Tag.game ctx page
+  Listpage.generateWith config "Games" Const.Tag.game ctx page
   |> Layout.render ctx

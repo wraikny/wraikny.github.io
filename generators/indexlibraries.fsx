@@ -1,5 +1,5 @@
-#load "taglist.fsx"
+#load "listpage.fsx"
 
 let generate (ctx : SiteContents) (projectRoot: string) (page: string) =
-  Taglist.generate' "Libraries" Const.Tag.library ctx page
+  Listpage.generate' "Libraries" Const.Tag.library ctx page
   |> Layout.render ctx

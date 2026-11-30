@@ -21,6 +21,35 @@
 
 この限定は記事の探索・生成対象に対するもので、Fornax 自体のファイル監視や全体再生成の動作は変更しない。
 
+## 一覧の表示設定
+
+`generators/listpage.fsx` はカテゴリ別の一覧ページを生成する。旧 `taglist.fsx` から改名し、タグによる記事の抽出と、設定による描画を分けている。Fornax本体の `config.fsx` とは別に、一覧の設定型・既定値・検証を `generators/listconfig.fsx` に定義する。
+
+`defaultConfig` は `Style = Vertical`、`Thumbnail = Original`。未指定のHome・Articles・Librariesは従来の縦並びと画像比率を維持する。Works・Gamesでは各生成スクリプトで以下のように必要なフィールドだけを上書きする。
+
+```fsharp
+#load "listpage.fsx"
+
+let config = {
+    Listpage.defaultConfig with
+        Style = Listconfig.Tiles 3
+        Thumbnail = Listconfig.AspectRatio (16, 9)
+}
+
+let generate (ctx: SiteContents) (projectRoot: string) (page: string) =
+    Listpage.generateWith config "Games" Const.Tag.game ctx page
+    |> Layout.render ctx
+```
+
+- `Vertical`: 従来の縦並び。
+- `Tiles n`: 幅769px以上でn列、768px以下で1列のCSS Grid。
+- `Original`: 元画像の比率を使用。
+- `AspectRatio (width, height)`: 一覧画像の枠を指定比率に揃え、`object-fit: contain` で画像全体を表示する。詳細ページの画像は変更しない。
+
+列数・比率の各値は正の整数に限り、不正な設定では生成を失敗させる。記事の抽出・公開日降順・本文・リンク先は維持する。Home等で設定を指定する場合は `Layout.postcardsLayoutWith config posts` を使用でき、既存の `Layout.postcardsLayout posts` は既定値を使う。
+
+`dotnet fsi build.fsx --target Test.Lists` で設定と描画を検証し、CIの `Check` でも実行する。画面確認は幅320・390・768・1024・1440pxで行う。
+
 ## スマートフォンでの表示
 
 記事カードのタイトル・日付・タグは内容に応じた高さで表示し、情報欄内に縦スクロールを作らない。長いタイトルは情報欄の幅で折り返す。

@@ -7,6 +7,7 @@
 #endif
 
 #load "./const.fsx"
+#load "./listconfig.fsx"
 
 open Html
 
@@ -159,7 +160,7 @@ let postLink (post: Postloader.Post) children =
         ]
 
 
-let postLayout (useSummary: bool) (post: Postloader.Post) =
+let private postLayoutWithThumbnail thumbnailStyle (useSummary: bool) (post: Postloader.Post) =
     let pageLink =
         post.externalLink |> Option.defaultValue post.link
 
@@ -168,7 +169,13 @@ let postLayout (useSummary: bool) (post: Postloader.Post) =
         | Some path ->
             div [Class "card-image"] [
                 let thumbnail =
-                    figure [ Class "image" ] [ image [Src path] [] ]
+                    let attributes =
+                        match thumbnailStyle with
+                        | Listconfig.Original -> [ Class "image" ]
+                        | Listconfig.AspectRatio (width, height) ->
+                            [ Class "image post-list-thumbnail"
+                              HtmlProperties.Custom ("style", sprintf "aspect-ratio: %d / %d" width height) ]
+                    figure attributes [ image [Src path] [] ]
 
                 if useSummary then a [Href pageLink; Class "no-icon"] [thumbnail] else thumbnail
             ]
@@ -204,22 +211,34 @@ let postLayout (useSummary: bool) (post: Postloader.Post) =
         ]
     ]
 
-let postcardsLayout (posts: #seq<Postloader.Post>) =
+let postLayout useSummary post =
+    postLayoutWithThumbnail Listconfig.Original useSummary post
+
+let postcardsLayoutWith (config: Listconfig.Config) (posts: #seq<Postloader.Post>) =
+    Listconfig.validate config
     let psts =
         posts
         |> Seq.sortByDescending published
         |> Seq.toList
-        |> List.map (postLayout true)
+        |> List.map (postLayoutWithThumbnail config.Thumbnail true)
     
     div [Class "container"] [
         section [Class "articles"] [
-            let width = 10 // 1 ~ 12
-            let offset = (12 - width) / 2
             div [Class <| sprintf "column is-%d is-offset-%d" Const.CardWidth Const.cardOffset] [
-                div [Class "tile is-parent is-vertical"] (
-                    psts
-                    |> List.map(fun e -> div [Class "tile is-child"] [e])
-                )
+                match config.Style with
+                | Listconfig.Vertical ->
+                    div [Class "tile is-parent is-vertical"] (
+                        psts
+                        |> List.map(fun e -> div [Class "tile is-child"] [e])
+                    )
+                | Listconfig.Tiles columns ->
+                    div [ Class "post-list-grid"; HtmlProperties.Custom ("style", sprintf "--list-columns: %d" columns) ] (
+                        psts
+                        |> List.map(fun e -> div [Class "post-list-grid-item"] [e])
+                    )
             ]
         ]
     ]
+
+let postcardsLayout posts =
+    postcardsLayoutWith Listconfig.defaultConfig posts

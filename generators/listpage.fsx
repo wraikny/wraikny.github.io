@@ -3,7 +3,9 @@
 
 open Html
 
-let generate' title tag (ctx : SiteContents) (_: string) =
+let defaultConfig = Listconfig.defaultConfig
+
+let generateWith config title tag (ctx : SiteContents) (_: string) =
   let posts =
     ctx.TryGetValues<Postloader.Post> ()
     |> Option.defaultValue Seq.empty
@@ -17,5 +19,8 @@ let generate' title tag (ctx : SiteContents) (_: string) =
         ]
       ]
     ]
-    Layout.postcardsLayout posts
+    Layout.postcardsLayoutWith config posts
   ]
+
+let generate' title tag ctx page =
+  generateWith defaultConfig title tag ctx page

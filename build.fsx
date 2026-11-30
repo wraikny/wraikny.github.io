@@ -25,6 +25,7 @@ let watchProject = Path.Combine(root, "tools/FornaxWatch/FornaxWatch.fsproj")
 let watchTests = Path.Combine(root, "tests/FornaxWatch/WatchPolicyTests.fsx")
 let routeTests = Path.Combine(root, "tests/SiteGeneration/RoutesTests.fsx")
 let indexingTests = Path.Combine(root, "tests/SiteGeneration/IndexingTests.fsx")
+let listTests = Path.Combine(root, "tests/SiteGeneration/ListLayoutTests.fsx")
 let javascriptTests = Path.Combine(root, "tests/JavaScript/ExternalLinks.test.cjs")
 
 // Invoke the CLI directly, without depending on FAKE's MSBuild binary-log reader.
@@ -64,6 +65,9 @@ Target.create "Test.Routes" (fun _ -> runDotnet "fsi" [ "--exec"; routeTests ])
 Target.description "Verify public and search-excluded page indexing settings."
 Target.create "Test.Indexing" (fun _ -> runDotnet "fsi" [ "--exec"; indexingTests ])
 
+Target.description "Verify configurable list rendering and validation."
+Target.create "Test.Lists" (fun _ -> runDotnet "fsi" [ "--exec"; listTests ])
+
 Target.description "Verify browser JavaScript link handling with Node.js."
 Target.create "Test.JavaScript" (fun _ ->
     let result =
@@ -99,5 +103,6 @@ Target.create "Clean" (fun _ ->
 "Test" ==> "Check" |> ignore
 "Test.Routes" ==> "Check" |> ignore
 "Test.JavaScript" ==> "Check" |> ignore
+"Restore.Tools" ==> "Test.Lists" ==> "Check" |> ignore
 
 Target.runOrDefaultWithArguments "Build"

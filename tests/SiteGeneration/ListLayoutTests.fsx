@@ -1,0 +1,76 @@
+#load "../../generators/listpage.fsx"
+
+open System
+
+let post title date tags thumbnail : Postloader.Post = {
+    file = "contents/" + title + ".md"
+    link = "/" + title + ".html"
+    title = title
+    published = Some date
+    tags = tags
+    content = "<p>Full fixture content</p>"
+    summary = "<p>Fixture summary</p>"
+    thumbnail = thumbnail
+    externalLink = None
+}
+
+let older = post "Older fixture" (DateTime(2020, 1, 1)) [ "work" ] (Some "/images/example.jpg")
+let newer = post "Newer fixture" (DateTime(2024, 1, 1)) [ "game" ] None
+let render config posts = Layout.postcardsLayoutWith config posts |> HtmlElement.ToString
+let require text (html: string) =
+    if not (html.Contains(text: string)) then failwithf "Missing rendered content: %s" text
+let forbid text (html: string) =
+    if html.Contains(text: string) then failwithf "Unexpected rendered content: %s" text
+
+let vertical = render Listpage.defaultConfig [ older; newer ]
+require "tile is-parent is-vertical" vertical
+forbid "post-list-grid" vertical
+forbid "post-list-thumbnail" vertical
+require "Fixture summary" vertical
+forbid "Full fixture content" vertical
+if vertical.IndexOf(newer.title) >= vertical.IndexOf(older.title) then
+    failwith "Publication order changed"
+
+for columns in [ 1; 2; 3; 4 ] do
+    let config = { Listpage.defaultConfig with Style = Listconfig.Tiles columns }
+    let html = render config [ older; newer ]
+    require "post-list-grid" html
+    require (sprintf "--list-columns: %d" columns) html
+    require older.link html
+    require newer.link html
+    forbid "post-list-thumbnail" html
+
+let thumbnailConfig = {
+    Listpage.defaultConfig with Thumbnail = Listconfig.AspectRatio (16, 9)
+}
+let thumbnailHtml = render thumbnailConfig [ older ]
+require "tile is-parent is-vertical" thumbnailHtml
+require "post-list-thumbnail" thumbnailHtml
+require "aspect-ratio: 16 / 9" thumbnailHtml
+forbid "post-list-thumbnail" (render thumbnailConfig [ newer ])
+forbid "post-list-thumbnail" (Layout.postLayout false older |> HtmlElement.ToString)
+
+let context = SiteContents()
+context.Add older
+context.Add newer
+let categoryHtml =
+    Listpage.generateWith { thumbnailConfig with Style = Listconfig.Tiles 2 } "Works" "work" context ""
+    |> HtmlElement.ToString
+require older.title categoryHtml
+forbid newer.title categoryHtml
+require "--list-columns: 2" categoryHtml
+
+for config in [
+    { Listpage.defaultConfig with Style = Listconfig.Tiles 0 }
+    { Listpage.defaultConfig with Style = Listconfig.Tiles -1 }
+    { Listpage.defaultConfig with Thumbnail = Listconfig.AspectRatio (0, 9) }
+    { Listpage.defaultConfig with Thumbnail = Listconfig.AspectRatio (16, -1) }
+] do
+    let rejected =
+        try
+            render config [] |> ignore
+            false
+        with :? ArgumentException -> true
+    if not rejected then failwith "Invalid list configuration was accepted"
+
+printfn "PASS: default layout, configurable columns and thumbnails, filtering, ordering, and invalid settings"
