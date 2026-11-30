@@ -22,7 +22,8 @@ dotnet fsi build.fsx --target Watch
 | `Watch` | ビルド済みの watch ランナーを起動 | `Watch.Build` |
 | `Test` | 監視対象判定の回帰テストを実行 | `Watch.Build` |
 | `Test.Routes` | 生成したページの URL と互換出力を検証 | `Build` |
-| `Check` | 公開用ビルドとテストを実行 | `Build`、`Test`、`Test.Routes` |
+| `Test.Indexing` | 公開・検索非掲載ページの `noindex` を検証 | `Build` |
+| `Check` | 公開用ビルドとテストを実行 | `Build`、`Test`、`Test.Routes`、`Test.Indexing` |
 | `Clean` | `_public/`、`.sass-cache/`、watch ランナーの `bin/`・`obj/` を削除 | なし |
 
 ```sh

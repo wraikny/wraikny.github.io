@@ -24,6 +24,7 @@ let root = __SOURCE_DIRECTORY__
 let watchProject = Path.Combine(root, "tools/FornaxWatch/FornaxWatch.fsproj")
 let watchTests = Path.Combine(root, "tests/FornaxWatch/WatchPolicyTests.fsx")
 let routeTests = Path.Combine(root, "tests/SiteGeneration/RoutesTests.fsx")
+let indexingTests = Path.Combine(root, "tests/SiteGeneration/IndexingTests.fsx")
 
 // Invoke the CLI directly, without depending on FAKE's MSBuild binary-log reader.
 let runDotnet command arguments =
@@ -59,6 +60,9 @@ Target.create "Test" (fun _ -> runDotnet "fsi" [ "--exec"; watchTests ])
 Target.description "Verify generated page routes and compatibility outputs."
 Target.create "Test.Routes" (fun _ -> runDotnet "fsi" [ "--exec"; routeTests ])
 
+Target.description "Verify public and search-excluded page indexing settings."
+Target.create "Test.Indexing" (fun _ -> runDotnet "fsi" [ "--exec"; indexingTests ])
+
 Target.description "Build the production site and run the watcher tests."
 Target.create "Check" ignore
 
@@ -80,6 +84,7 @@ Target.create "Clean" (fun _ ->
 "Restore" ==> "Watch.Build" ==> "Watch" |> ignore
 "Watch.Build" ==> "Test" |> ignore
 "Build" ==> "Test.Routes" |> ignore
+"Build" ==> "Test.Indexing" ==> "Check" |> ignore
 "Build" ==> "Check" |> ignore
 "Test" ==> "Check" |> ignore
 "Test.Routes" ==> "Check" |> ignore

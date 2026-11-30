@@ -21,6 +21,12 @@
 
 この限定は記事の探索・生成対象に対するもので、Fornax 自体のファイル監視や全体再生成の動作は変更しない。
 
+## 検索への掲載設定
+
+通常の公開ページには `noindex` を出力しない。`utils/SinglePageTarget.fsx` で `noIndex = true` とした資料ページにだけ `<meta name="robots" content="noindex">` を出力する。
+
+`dotnet fsi build.fsx --target Test.Indexing` で全生成 HTML の設定と検索非掲載ページの出力を検証し、CI の `Check` でも実行する。
+
 ## 固定ページ・一覧ページの URL
 
 ナビゲーションの Home は `/` にリンクする。開発用 watch サーバーも `/` で `index.html` を直接配信し、`/index.html` へリダイレクトしない。

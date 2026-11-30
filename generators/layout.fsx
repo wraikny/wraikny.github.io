@@ -66,7 +66,7 @@ let layoutWith (showNavBar: bool) (noIndex: bool) (ctx : SiteContents) active bo
             meta [CharSet "utf-8"]
             meta [Name "viewport"; Content "width=device-width, initial-scale=1"]
 
-            if not noIndex then
+            if noIndex then
                 meta [Name "robots"; Content "noindex"]
 
             title [] [!!(
