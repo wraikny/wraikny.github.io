@@ -57,6 +57,8 @@ dotnet fsi build.fsx --target Clean
 
 ## CI
 
-`master` への push 時に .NET 8・Node.js 22 環境で `dotnet fsi build.fsx --target Check` を実行する。ビルドとテストが成功した場合に `_public/` を `publish` ブランチへ公開する。
+PRの作成・更新・再オープン時と、`master` への push 時に .NET 8・Node.js 22 環境で `dotnet fsi build.fsx --target Check` を実行する。
+
+Deployは `master` への push 時だけ実行し、ビルドとテストが成功した場合に `_public/` を `publish` ブランチへ公開する。PRではビルドとテストまでを実行し、公開は行わない。
 
 参考: [GodotWithFSharp の build.fsx](https://github.com/wraikny/GodotWithFSharp/blob/master/build.fsx) の FAKE コンテキスト初期化、ターゲット定義、CLI 実行、既定ターゲットの構成を参考に、このサイトで必要な処理を定義している。

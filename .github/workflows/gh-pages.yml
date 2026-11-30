@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - master
+  pull_request:
 
 jobs:
   deploy:
+    name: Build and test
     runs-on: ubuntu-latest
 
     steps:
@@ -30,6 +32,7 @@ jobs:
           dotnet fsi build.fsx --target Check
 
       - name: Deploy
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
