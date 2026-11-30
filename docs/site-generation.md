@@ -25,7 +25,7 @@
 
 `generators/listpage.fsx` はカテゴリ別の一覧ページを生成する。旧 `taglist.fsx` から改名し、タグによる記事の抽出と、設定による描画を分けている。Fornax本体の `config.fsx` とは別に、一覧の設定型・既定値・検証を `generators/listconfig.fsx` に定義する。
 
-`defaultConfig` は `Style = Vertical`、`Thumbnail = Original`、`ThumbnailFit = Fit`。未指定のHome・Articles・Librariesは従来の縦並びと画像比率を維持する。Works・Gamesでは各生成スクリプトで以下のように必要なフィールドだけを上書きする。
+`defaultConfig` は `Style = Vertical`、`Thumbnail = Original`、`ThumbnailFit = Fit`。未指定のHome・Articlesは従来の縦並びと画像比率を維持する。Works・Games・Librariesでは各生成スクリプトで以下のように必要なフィールドだけを上書きする。
 
 ```fsharp
 #load "listpage.fsx"
@@ -48,7 +48,7 @@ let generate (ctx: SiteContents) (projectRoot: string) (page: string) =
 - `ThumbnailFit = Fit`（既定値）: `object-fit: contain` で画像全体を表示する。比率が異なる場合は余白ができる。
 - `ThumbnailFit = Trim`: `object-fit: cover` で枠を埋め、はみ出す部分を中央基準で切り抜く。
 
-Worksは `ThumbnailFit = Listconfig.Trim` を指定し、Gamesは既定の `Fit` を使う。`Thumbnail = Original` の場合は枠の比率を固定しないため、`ThumbnailFit` による切り抜きは行わない。詳細ページの画像は変更しない。
+Works・Librariesは3列・16:9の枠で `ThumbnailFit = Listconfig.Trim` を指定し、Gamesは既定の `Fit` を使う。`Thumbnail = Original` の場合は枠の比率を固定しないため、`ThumbnailFit` による切り抜きは行わない。詳細ページの画像は変更しない。
 
 列数・比率の各値は正の整数に限り、不正な設定では生成を失敗させる。記事の抽出・公開日降順・本文・リンク先は維持する。Home等で設定を指定する場合は `Layout.postcardsLayoutWith config posts` を使用でき、既存の `Layout.postcardsLayout posts` は既定値を使う。
 
