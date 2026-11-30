@@ -3,6 +3,8 @@
 .NET 8 以降の SDK と NuGet に接続できる環境を用意し、リポジトリのルートで実行する。
 `build.fsx` は FAKE 6.2.0 のパッケージをバージョン固定で参照し、`dotnet fsi` から実行する。FAKE のグローバルツールは不要。
 
+`Test.JavaScript` と `Check` には Node.js 22 以降も必要。npm パッケージのインストールは不要で、Node.js 標準のテストランナーを使用する。
+
 ```sh
 dotnet fsi build.fsx --target Restore
 dotnet fsi build.fsx
@@ -23,7 +25,8 @@ dotnet fsi build.fsx --target Watch
 | `Test` | 監視対象判定の回帰テストを実行 | `Watch.Build` |
 | `Test.Routes` | 生成したページの URL と互換出力を検証 | `Build` |
 | `Test.Indexing` | 公開・検索非掲載ページの `noindex` を検証 | `Build` |
-| `Check` | 公開用ビルドとテストを実行 | `Build`、`Test`、`Test.Routes`、`Test.Indexing` |
+| `Test.JavaScript` | 外部リンク判定の回帰テストを実行 | なし |
+| `Check` | 公開用ビルドとテストを実行 | `Build`、`Test`、`Test.Routes`、`Test.Indexing`、`Test.JavaScript` |
 | `Clean` | `_public/`、`.sass-cache/`、watch ランナーの `bin/`・`obj/` を削除 | なし |
 
 ```sh
@@ -44,6 +47,7 @@ dotnet fsi build.fsx --target Clean
 | `tools/FornaxWatch/` | Git 操作による不要な再読み込みを抑止する watch ランナー |
 | `tests/FornaxWatch/` | watch ランナーの監視対象判定テスト |
 | `tests/SiteGeneration/` | 生成物のルーティング回帰テスト |
+| `tests/JavaScript/` | ブラウザー JavaScript の回帰テスト |
 | `config.fsx`、`loaders/`、`generators/`、`utils/` | Fornax のサイト生成処理 |
 | `contents/`、`images/`、`js/`、`style/` | サイトのコンテンツと静的アセット |
 | `.github/workflows/gh-pages.yml` | `Check` を実行してから `_public/` を公開 |
@@ -52,6 +56,6 @@ dotnet fsi build.fsx --target Clean
 
 ## CI
 
-`master` への push 時に .NET 8 環境で `dotnet fsi build.fsx --target Check` を実行する。ビルドとテストが成功した場合に `_public/` を `publish` ブランチへ公開する。
+`master` への push 時に .NET 8・Node.js 22 環境で `dotnet fsi build.fsx --target Check` を実行する。ビルドとテストが成功した場合に `_public/` を `publish` ブランチへ公開する。
 
 参考: [GodotWithFSharp の build.fsx](https://github.com/wraikny/GodotWithFSharp/blob/master/build.fsx) の FAKE コンテキスト初期化、ターゲット定義、CLI 実行、既定ターゲットの構成を参考に、このサイトで必要な処理を定義している。

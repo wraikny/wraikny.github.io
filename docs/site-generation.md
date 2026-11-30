@@ -29,6 +29,14 @@
 
 表示確認は幅320・390・768・1440pxで行い、一覧・動画付き記事・コード付き記事の情報欄と動画の収まりを確認する。
 
+## 本文の外部リンク
+
+`.article-body` 内のリンクを `document.baseURI` に対して解決し、現在のページと異なるオリジンの HTTP/HTTPS リンクだけを外部扱いにする。同一オリジンの絶対・相対URL、ページ内リンク、メール・電話リンク、解釈できないURLは変更しない。
+
+外部リンクには `target="_blank"` と `rel="noopener noreferrer"` を追加し、既存の `rel` トークンは保持する。`no-icon` クラスがある場合や外部リンクアイコンが既にある場合は、アイコンを追加しない。
+
+`dotnet fsi build.fsx --target Test.JavaScript` で判定と装飾を検証し、CI の `Check` でも実行する。
+
 ## 検索への掲載設定
 
 通常の公開ページには `noindex` を出力しない。`utils/SinglePageTarget.fsx` で `noIndex = true` とした資料ページにだけ `<meta name="robots" content="noindex">` を出力する。

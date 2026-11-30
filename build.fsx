@@ -25,6 +25,7 @@ let watchProject = Path.Combine(root, "tools/FornaxWatch/FornaxWatch.fsproj")
 let watchTests = Path.Combine(root, "tests/FornaxWatch/WatchPolicyTests.fsx")
 let routeTests = Path.Combine(root, "tests/SiteGeneration/RoutesTests.fsx")
 let indexingTests = Path.Combine(root, "tests/SiteGeneration/IndexingTests.fsx")
+let javascriptTests = Path.Combine(root, "tests/JavaScript/ExternalLinks.test.cjs")
 
 // Invoke the CLI directly, without depending on FAKE's MSBuild binary-log reader.
 let runDotnet command arguments =
@@ -63,7 +64,16 @@ Target.create "Test.Routes" (fun _ -> runDotnet "fsi" [ "--exec"; routeTests ])
 Target.description "Verify public and search-excluded page indexing settings."
 Target.create "Test.Indexing" (fun _ -> runDotnet "fsi" [ "--exec"; indexingTests ])
 
-Target.description "Build the production site and run the watcher tests."
+Target.description "Verify browser JavaScript link handling with Node.js."
+Target.create "Test.JavaScript" (fun _ ->
+    let result =
+        CreateProcess.fromRawCommand "node" [ "--test"; javascriptTests ]
+        |> CreateProcess.withWorkingDirectory root
+        |> Proc.run
+    if result.ExitCode <> 0 then
+        failwithf "JavaScript tests failed (exit %d)." result.ExitCode)
+
+Target.description "Build the production site and run all regression tests."
 Target.create "Check" ignore
 
 Target.description "Remove generated site, Sass cache, and watcher build outputs."
@@ -88,5 +98,6 @@ Target.create "Clean" (fun _ ->
 "Build" ==> "Check" |> ignore
 "Test" ==> "Check" |> ignore
 "Test.Routes" ==> "Check" |> ignore
+"Test.JavaScript" ==> "Check" |> ignore
 
 Target.runOrDefaultWithArguments "Build"
