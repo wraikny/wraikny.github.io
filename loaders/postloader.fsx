@@ -18,6 +18,7 @@ type Post = {
     summary: string
     thumbnail: string option
     externalLink: string option
+    description: string option
 }
 
 let contentDir = "contents"
@@ -87,6 +88,7 @@ let private loadFile directories n =
             defaultArg tagsOpt []
 
         let thumbnail = config |> Map.tryFind "thumbnail"
+        let description = config |> Map.tryFind "description" |> Option.map trimString
         
 
         { file = file
@@ -98,7 +100,8 @@ let private loadFile directories n =
           content = content
           summary = summary
           thumbnail = thumbnail
-          externalLink = externalLink }
+          externalLink = externalLink
+          description = description }
         |> Some
     else
         None
