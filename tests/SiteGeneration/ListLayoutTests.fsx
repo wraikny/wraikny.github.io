@@ -44,9 +44,16 @@ let thumbnailConfig = {
     Listpage.defaultConfig with Thumbnail = Listconfig.AspectRatio (16, 9)
 }
 let thumbnailHtml = render thumbnailConfig [ older ]
+if Listpage.defaultConfig.ThumbnailFit <> Listconfig.Fit then
+    failwith "Default thumbnail fit must preserve the whole image"
 require "tile is-parent is-vertical" thumbnailHtml
 require "post-list-thumbnail" thumbnailHtml
 require "aspect-ratio: 16 / 9" thumbnailHtml
+forbid "post-list-thumbnail-trim" thumbnailHtml
+let trimConfig = { thumbnailConfig with ThumbnailFit = Listconfig.Trim }
+require "post-list-thumbnail-trim" (render trimConfig [ older ])
+forbid "post-list-thumbnail" (render trimConfig [ newer ])
+forbid "post-list-thumbnail" (render { trimConfig with Thumbnail = Listconfig.Original } [ older ])
 forbid "post-list-thumbnail" (render thumbnailConfig [ newer ])
 forbid "post-list-thumbnail" (Layout.postLayout false older |> HtmlElement.ToString)
 
@@ -73,4 +80,4 @@ for config in [
         with :? ArgumentException -> true
     if not rejected then failwith "Invalid list configuration was accepted"
 
-printfn "PASS: default layout, configurable columns and thumbnails, filtering, ordering, and invalid settings"
+printfn "PASS: default layout, configurable columns, thumbnail ratio and fit/trim, filtering, ordering, and invalid settings"

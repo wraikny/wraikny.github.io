@@ -67,3 +67,7 @@ code {
   height: 100%;
   object-fit: contain;
 }
+
+.post-list-thumbnail-trim img {
+  object-fit: cover;
+}

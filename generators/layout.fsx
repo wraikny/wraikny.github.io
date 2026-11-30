@@ -160,7 +160,7 @@ let postLink (post: Postloader.Post) children =
         ]
 
 
-let private postLayoutWithThumbnail thumbnailStyle (useSummary: bool) (post: Postloader.Post) =
+let private postLayoutWithThumbnail thumbnailStyle thumbnailFit (useSummary: bool) (post: Postloader.Post) =
     let pageLink =
         post.externalLink |> Option.defaultValue post.link
 
@@ -173,7 +173,11 @@ let private postLayoutWithThumbnail thumbnailStyle (useSummary: bool) (post: Pos
                         match thumbnailStyle with
                         | Listconfig.Original -> [ Class "image" ]
                         | Listconfig.AspectRatio (width, height) ->
-                            [ Class "image post-list-thumbnail"
+                            let className =
+                                match thumbnailFit with
+                                | Listconfig.Fit -> "image post-list-thumbnail"
+                                | Listconfig.Trim -> "image post-list-thumbnail post-list-thumbnail-trim"
+                            [ Class className
                               HtmlProperties.Custom ("style", sprintf "aspect-ratio: %d / %d" width height) ]
                     figure attributes [ image [Src path] [] ]
 
@@ -212,7 +216,7 @@ let private postLayoutWithThumbnail thumbnailStyle (useSummary: bool) (post: Pos
     ]
 
 let postLayout useSummary post =
-    postLayoutWithThumbnail Listconfig.Original useSummary post
+    postLayoutWithThumbnail Listconfig.Original Listconfig.Fit useSummary post
 
 let postcardsLayoutWith (config: Listconfig.Config) (posts: #seq<Postloader.Post>) =
     Listconfig.validate config
@@ -220,7 +224,7 @@ let postcardsLayoutWith (config: Listconfig.Config) (posts: #seq<Postloader.Post
         posts
         |> Seq.sortByDescending published
         |> Seq.toList
-        |> List.map (postLayoutWithThumbnail config.Thumbnail true)
+        |> List.map (postLayoutWithThumbnail config.Thumbnail config.ThumbnailFit true)
     
     div [Class "container"] [
         section [Class "articles"] [

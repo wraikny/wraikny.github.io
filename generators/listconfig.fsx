@@ -6,14 +6,20 @@ type ThumbnailStyle =
     | Original
     | AspectRatio of width: int * height: int
 
+type ThumbnailFit =
+    | Fit
+    | Trim
+
 type Config = {
     Style: DisplayStyle
     Thumbnail: ThumbnailStyle
+    ThumbnailFit: ThumbnailFit
 }
 
 let defaultConfig = {
     Style = Vertical
     Thumbnail = Original
+    ThumbnailFit = Fit
 }
 
 let validate config =
