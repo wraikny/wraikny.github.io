@@ -12,36 +12,31 @@ function ready(fn) {
 }
 
 ready(function() {
-    var website = window.location.hostnam;
-    var internalLinkRegex = new RegExp('^((((http:\\/\\/|https:\\/\\/)(www\\.)?)?'
-        + website
-        + ')|(localhost:\\d{4})|(\\/.*))(\\/.*)?$', '');
+    var anchorEls = document.querySelectorAll('.article-body a[href]');
+    for (var i = 0; i < anchorEls.length; i++) {
+        var anchorEl = anchorEls[i];
+        var href = anchorEl.getAttribute('href');
+        if (!href || !href.trim()) continue;
 
-    var articles = document.getElementsByClassName('article-body');
-    for (var articleIndex = 0; articleIndex < articles.length; articleIndex++)
-    {
-      var anchorEls = articles[articleIndex].querySelectorAll('a');
+        var url;
+        try {
+            url = new URL(href, document.baseURI);
+        } catch (_) {
+            continue;
+        }
+        if ((url.protocol !== 'http:' && url.protocol !== 'https:')
+            || url.origin === window.location.origin) continue;
 
-      for (var i = 0; i < anchorEls.length; i++) {
-          var anchorEl = anchorEls[i];
-          var href = anchorEl.getAttribute('href');
-          if (!internalLinkRegex.test(href)) {
-              anchorEl.setAttribute('target', '_blank');
-              anchorEl.setAttribute('rel', 'noopener noreferrer');
+        anchorEl.setAttribute('target', '_blank');
+        anchorEl.relList.add('noopener', 'noreferrer');
 
-              if (!anchorEl.className.includes('no-icon'))
-              {
-                  const space = document.createElement('span');
-                  space.innerHTML = ' ';
-                  anchorEl.appendChild(space);
-                  const icon = document.createElement('i');
-                  icon.className = 'fas fa-external-link-alt';
-                  anchorEl.appendChild(icon);
-              }
-          }
-      }
+        if (anchorEl.classList.contains('no-icon')
+            || anchorEl.querySelector('.fa-external-link-alt')) continue;
+
+        anchorEl.appendChild(document.createTextNode(' '));
+        var icon = document.createElement('i');
+        icon.className = 'fas fa-external-link-alt';
+        icon.setAttribute('aria-hidden', 'true');
+        anchorEl.appendChild(icon);
     }
-    
 });
-
-// card-content

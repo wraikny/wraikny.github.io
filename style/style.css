@@ -10,3 +10,21 @@ code {
   margin-left: auto;
   margin-right: auto;
 }
+
+.article .media-content {
+  min-width: 0;
+  overflow: visible;
+}
+
+.article-title {
+  overflow-wrap: anywhere;
+}
+
+.article-body iframe[src*="youtube.com/embed/"],
+.article-body iframe[src*="youtube-nocookie.com/embed/"] {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+}
