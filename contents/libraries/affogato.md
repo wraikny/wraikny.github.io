@@ -10,6 +10,8 @@ Affogato は F# でのゲームプログラミングを目的とした、SRTP �
 - [Affogato - GitHub](https://github.com/wraikny/Affogato)
 - [Affogato - NuGet Gallery](https://www.nuget.org/packages/Affogato/)
 
+<!-- more -->
+
 ### Example
 
 ```fsharp
