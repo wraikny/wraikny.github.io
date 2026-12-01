@@ -4,9 +4,8 @@ title: Raymarching 3DMap for VRChat
 published: 2019-3-24
 tags: work,vrchat,shader
 thumbnail: /images/works/rm3dmap/rm3dmap_cnvillageyae.jpg
+description: カメラコンポーネントからの深度値とレイマーチングを組み合わせて、ワールドのリアルタイム3Dマップを描画するためのシェーダとその機構です。
 ---
-
-カメラコンポーネントからの深度値とレイマーチングを組み合わせて、ワールドのリアルタイム3Dマップを描画するためのシェーダとその機構です。
 
 [Raymarching 3DMap - wraikny's shop](https://wraikny.booth.pm/items/1285300)
 

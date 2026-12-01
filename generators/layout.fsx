@@ -10,6 +10,7 @@
 #load "./const.fsx"
 #load "./listconfig.fsx"
 #load "../utils/Pagination.fsx"
+#load "../utils/Embeds.fsx"
 
 open Html
 
@@ -220,8 +221,12 @@ let private postLayoutWithThumbnail thumbnailStyle thumbnailFit (useSummary: boo
             div [Class "content article-body"] [
                 match post.description with
                 | Some description when useSummary ->
-                    p [] [ !! description ]
+                    !! (Postloader.renderDescription description)
                 | _ ->
+                    if not useSummary && Embeds.isProjectLink post.link then
+                        match post.description with
+                        | Some description -> !! (Postloader.renderDescription description)
+                        | None -> ()
                     !! (if useSummary then post.summary else post.content)
 
             ]
@@ -272,6 +277,23 @@ let postcardsLayoutWith (config: Listconfig.Config) (posts: #seq<Postloader.Post
 
 let postcardsLayout posts =
     postcardsLayoutWith Listconfig.defaultConfig posts
+
+/// A fragment only: no page shell, scripts, analytics, or live-reload connection.
+let embeddedCard (post: Postloader.Post) =
+    let description =
+        post.description
+        |> Option.filter (System.String.IsNullOrWhiteSpace >> not)
+        |> Option.defaultWith (fun () -> failwithf "Missing project description: %s" post.file)
+    div [ Class "project-embed-card" ] [
+        match post.thumbnail with
+        | Some src ->
+            figure [ Class "project-embed-image" ] [
+                image [ Src src; Alt ""; HtmlProperties.Custom ("width", "320"); HtmlProperties.Custom ("height", "180") ] []
+            ]
+        | None -> ()
+        h3 [ Class "project-embed-title" ] [ !! (System.Net.WebUtility.HtmlEncode post.title) ]
+        div [ Class "project-embed-description content" ] [ !! (Postloader.renderDescription description) ]
+    ]
 
 let pagination current total =
     nav [ Class "pagination home-pagination"; HtmlProperties.Custom ("aria-label", "記事一覧のページ") ] [

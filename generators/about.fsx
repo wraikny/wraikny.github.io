@@ -1,7 +1,6 @@
 #load "layout.fsx"
 
 open Html
-open System.Net
 open System.Text.RegularExpressions
 open System.Text.Json
 
@@ -19,15 +18,8 @@ let generate (ctx: SiteContents) (_: string) (_: string) =
     let previews =
         ctx.TryGetValues<Postloader.Post>()
         |> Option.defaultValue Seq.empty
-        |> Seq.filter (fun post -> links.Contains post.link)
-        |> Seq.map (fun post ->
-            let summaryHtml = Regex.Replace(post.summary, "<a\\b[^>]*class=\"button\"[^>]*>More</a>", "")
-            let text =
-                post.description |> Option.defaultValue (Regex.Replace(summaryHtml, "<[^>]+>", " "))
-                |> WebUtility.HtmlDecode
-                |> fun text -> Regex.Replace(text, "\\s+", " ").Trim()
-            let summary = if text.Length > 180 then text.Substring(0, 180) + "…" else text
-            post.link, {| title = post.title; summary = summary; thumbnail = post.thumbnail |> Option.defaultValue "" |})
+        |> Seq.filter (fun post -> links.Contains post.link && Embeds.isProjectLink post.link)
+        |> Seq.map (fun post -> post.link, Embeds.url post.link)
         |> dict
     Layout.layout ctx "About" [
         section [ Class "hero is-info is-small is-bold" ] [
@@ -57,6 +49,6 @@ let generate (ctx: SiteContents) (_: string) (_: string) =
                     ]
             ]
         ]
-        script [ Type "application/json"; Id "skill-previews" ] [ !! (JsonSerializer.Serialize previews) ]
+        script [ Type "application/json"; Id "skill-preview-paths" ] [ !! (JsonSerializer.Serialize previews) ]
         script [ Src "/js/about.js"; HtmlProperties.Custom ("defer", "defer") ] []
     ] |> Layout.render ctx

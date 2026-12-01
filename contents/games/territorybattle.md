@@ -4,9 +4,8 @@ title: TerritoryBattle(1 week game jam)
 published: 2021-3-31
 tags: game,altseed2,fsharp,csharp
 thumbnail: /images/games/territorybattle/territorybattle.jpg
+description: AmusementCreatorsでの1週間ゲームジャム お題「とる」にて、リアルタイム対戦・協力型の陣取りアクションゲームを開発しました。
 ---
-
-AmusementCreatorsでの1週間ゲームジャム お題「とる」にて、リアルタイム対戦・協力型の陣取りアクションゲームを開発しました。
 
 基本のゲームシステムはほぼ完成したので、引き続き夏頃の完成を目指して開発していきます。
 

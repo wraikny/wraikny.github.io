@@ -4,10 +4,8 @@ title: Shadow World
 published: 2017-12-31
 tags: game,archived,altseed,csharp
 thumbnail: /images/games/shadow_world/shadow_world_game.jpg
+description: 2D横スクロールアクションゲームです。 影に潜って敵から逃げます。
 ---
-
-2D横スクロールアクションゲームです。
-影に潜って敵から逃げます。
 
 <!--more-->
 

@@ -36,6 +36,7 @@
       });
       if (!dialog.open) dialog.showModal();
       document.documentElement.classList.add('about-modal-open');
+      dialog.dispatchEvent(new Event('about:open'));
     };
     button.addEventListener('click', open);
     dialog.addEventListener('keydown', event => {
@@ -66,96 +67,130 @@
     button.hidden = false;
   });
   container.classList.add('about-enhanced');
-  const previews = JSON.parse(document.getElementById('skill-previews').textContent);
-  container.querySelectorAll('.skill-detail-link').forEach(link => {
-    const row = link.closest('tr');
-    const dialog = link.closest('dialog');
-    if (!row || !dialog) return;
-    row.classList.add('skill-linked-row');
-    row.addEventListener('click', event => {
-      if (!event.target.closest('a, button') && !window.getSelection().toString()) link.click();
-    });
-    const data = previews[link.getAttribute('href')];
-    if (!data) return;
+  const previewPaths = JSON.parse(document.getElementById('skill-preview-paths').textContent);
+  const fragments = new Map();
+  const loadFragment = path => {
+    if (!fragments.has(path)) {
+      const request = fetch(path, { credentials: 'same-origin' })
+        .then(response => {
+          if (!response.ok) throw new Error(`Preview HTTP ${response.status}`);
+          return response.text();
+        })
+        .catch(error => { fragments.delete(path); throw error; });
+      fragments.set(path, request);
+    }
+    return fragments.get(path);
+  };
+  container.querySelectorAll('dialog').forEach(dialog => {
+    const links = [...dialog.querySelectorAll('.skill-detail-link')];
+    if (!links.length) return;
+    // Keep one ordinary overlay in the dialog. Repeated top-layer changes also
+    // repaint the blurred backdrop and can flash the whole page in Chromium.
     const preview = document.createElement('div');
     preview.className = 'skill-preview';
-    preview.id = `skill-preview-${container.querySelectorAll('.skill-preview').length}`;
+    preview.id = `${dialog.id}-preview`;
     preview.setAttribute('role', 'tooltip');
-    preview.setAttribute('popover', 'manual');
     preview.hidden = true;
-    if (data.thumbnail) {
-      const image = document.createElement('img');
-      image.src = data.thumbnail;
-      image.alt = '';
-      image.loading = 'lazy';
-      preview.append(image);
-    }
-    const title = document.createElement('strong');
-    title.textContent = data.title;
-    const summary = document.createElement('p');
-    summary.textContent = data.summary;
-    preview.append(title, summary);
     dialog.append(preview);
-    let timer;
-    let dismissed = false;
+    let showTimer;
+    let hideTimer;
+    let serial = 0;
+    let activeLink;
+    let renderedPath;
+    let dismissedLink;
     const hide = () => {
-      clearTimeout(timer);
-      if (preview.hidePopover) preview.hidePopover();
+      clearTimeout(showTimer);
+      clearTimeout(hideTimer);
+      showTimer = undefined;
+      hideTimer = undefined;
+      serial++;
       preview.hidden = true;
-      link.removeAttribute('aria-describedby');
+      if (activeLink) activeLink.removeAttribute('aria-describedby');
+      activeLink = undefined;
     };
-    const show = () => {
-      clearTimeout(timer);
-      if (dismissed || !dialog.open) return;
-      dialog.querySelectorAll('.skill-preview').forEach(other => {
-        if (other !== preview) {
-          if (other.hidePopover) other.hidePopover();
-          other.hidden = true;
+    const show = async (row, link, token) => {
+      const path = previewPaths[link.getAttribute('href')];
+      if (!path || !dialog.open || dismissedLink === link || token !== serial) return;
+      try {
+        const html = await loadFragment(path);
+        if (!dialog.open || token !== serial || dismissedLink === link) return;
+        const rect = row.getBoundingClientRect();
+        const bounds = dialog.getBoundingClientRect();
+        if (rect.bottom <= Math.max(0, bounds.top) || rect.top >= Math.min(innerHeight, bounds.bottom)) return;
+        if (renderedPath !== path) {
+          const template = document.createElement('template');
+          template.innerHTML = html;
+          preview.replaceChildren(template.content.cloneNode(true));
+          renderedPath = path;
         }
-      });
-      preview.hidden = false;
-      if (preview.showPopover) preview.showPopover();
-      link.setAttribute('aria-describedby', preview.id);
-      const rect = row.getBoundingClientRect();
-      const box = preview.getBoundingClientRect();
-      preview.style.left = `${Math.max(12, Math.min(rect.left, innerWidth - box.width - 12))}px`;
-      preview.style.top = `${rect.bottom + box.height + 8 < innerHeight ? rect.bottom + 8 : Math.max(12, rect.top - box.height - 8)}px`;
+        if (activeLink && activeLink !== link) activeLink.removeAttribute('aria-describedby');
+        activeLink = link;
+        // Measure invisibly, then reveal only at the final position. Images have
+        // a reserved frame so their later decode cannot move the popup.
+        preview.style.visibility = 'hidden';
+        preview.hidden = false;
+        const box = preview.getBoundingClientRect();
+        preview.style.left = `${Math.max(12, Math.min(rect.left, innerWidth - box.width - 12))}px`;
+        preview.style.top = `${rect.bottom + box.height + 8 < innerHeight ? rect.bottom + 8 : Math.max(12, rect.top - box.height - 8)}px`;
+        preview.style.visibility = 'visible';
+        link.setAttribute('aria-describedby', preview.id);
+      } catch {
+        if (token === serial) hide(); // The normal detail link remains usable.
+      }
     };
-    const scheduleHide = () => { clearTimeout(timer); timer = setTimeout(hide, 180); };
-    row.addEventListener('pointerenter', event => {
-      if (event.pointerType !== 'mouse') return;
-      dismissed = false;
-      clearTimeout(timer);
-      timer = setTimeout(show, 250);
+    const scheduleShow = (row, link, delay) => {
+      clearTimeout(showTimer);
+      clearTimeout(hideTimer);
+      const token = ++serial;
+      if (activeLink && activeLink !== link) {
+        activeLink.removeAttribute('aria-describedby');
+        preview.hidden = true;
+      }
+      showTimer = setTimeout(() => { showTimer = undefined; show(row, link, token); }, delay);
+    };
+    const scheduleHide = () => { clearTimeout(hideTimer); hideTimer = setTimeout(hide, 180); };
+    links.forEach(link => {
+      const row = link.closest('tr');
+      if (!row) return;
+      row.classList.add('skill-linked-row');
+      row.addEventListener('click', event => {
+        if (!event.target.closest('a, button') && !event.ctrlKey && !event.metaKey && !event.shiftKey && !window.getSelection().toString()) link.click();
+      });
+      row.addEventListener('pointerenter', event => {
+        if (event.pointerType !== 'mouse') return;
+        dismissedLink = undefined;
+        scheduleShow(row, link, 250);
+      });
+      row.addEventListener('pointerleave', scheduleHide);
+      link.addEventListener('focus', () => {
+        dismissedLink = undefined;
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+          if (document.activeElement === link) scheduleShow(row, link, 180);
+        }));
+      });
+      link.addEventListener('blur', hide);
     });
-    row.addEventListener('pointerleave', scheduleHide);
-    preview.addEventListener('pointerenter', () => clearTimeout(timer));
+    dialog.addEventListener('about:open', () => {
+      links.forEach(link => {
+        const path = previewPaths[link.getAttribute('href')];
+        if (path) loadFragment(path).catch(() => {});
+      });
+    });
+    preview.addEventListener('pointerenter', () => clearTimeout(hideTimer));
     preview.addEventListener('pointerleave', scheduleHide);
-    link.addEventListener('focus', () => {
-      dismissed = false;
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        if (document.activeElement === link) show();
-      }));
-    });
-    link.addEventListener('blur', hide);
-    dialog.addEventListener('scroll', hide);
+    dialog.addEventListener('scroll', () => { if (!preview.hidden) hide(); });
     dialog.addEventListener('close', hide);
     window.addEventListener('resize', hide);
-    dialog.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && !preview.hidden) {
+    const dismiss = event => {
+      if (!preview.hidden || showTimer) {
         event.preventDefault();
         event.stopPropagation();
-        dismissed = true;
+        dismissedLink = activeLink || document.activeElement;
         hide();
       }
-    });
-    dialog.addEventListener('cancel', event => {
-      if (!preview.hidden) {
-        event.preventDefault();
-        dismissed = true;
-        hide();
-      }
-    });
+    };
+    dialog.addEventListener('keydown', event => { if (event.key === 'Escape') dismiss(event); });
+    dialog.addEventListener('cancel', dismiss);
   });
   const openHash = () => {
     let id;

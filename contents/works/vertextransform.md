@@ -3,9 +3,8 @@ layout: post
 title: Vertex Transform Shader
 published: 2019-3-21
 tags: work,vrchat,shader
+description: 適用したメッシュの描画時の位置・大きさ・角度を変更できるシェーダです。
 ---
-
-適用したメッシュの描画時の位置・大きさ・角度を変更できるシェーダです。
 
 - [VertexTransformShader - GitHub](https://github.com/wraikny/VertexTransformShader)
 

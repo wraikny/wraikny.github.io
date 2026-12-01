@@ -27,8 +27,9 @@ dotnet fsi build.fsx --target Watch
 | `Test.Indexing` | 公開・検索非掲載ページの `noindex` を検証 | `Build` |
 | `Test.Lists` | 一覧設定・列数・画像比率・抽出と並び順を検証 | `Restore.Tools` |
 | `Test.HomeAbout` | Homeの静的ページ化・Aboutの本文保持を検証 | `Build` |
+| `Test.Embeds` | プロジェクトの説明・埋め込みHTML・詳細本文を検証 | `Build` |
 | `Test.JavaScript` | 外部リンク判定の回帰テストを実行 | なし |
-| `Check` | 公開用ビルドとテストを実行 | `Build`、`Test`、`Test.Routes`、`Test.Indexing`、`Test.Lists`、`Test.HomeAbout`、`Test.JavaScript` |
+| `Check` | 公開用ビルドとテストを実行 | `Build`、`Test`、`Test.Routes`、`Test.Indexing`、`Test.Lists`、`Test.HomeAbout`、`Test.Embeds`、`Test.JavaScript` |
 | `Clean` | `_public/`、`.sass-cache/`、watch ランナーの `bin/`・`obj/` を削除 | なし |
 
 ```sh

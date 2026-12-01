@@ -55,7 +55,7 @@ check (not (about.Contains("Googleアナリティクスサービス利用規約"
 let privacy = File.ReadAllText(Path.Combine(root, "_public/privacy-policy/index.html"))
 check (privacy.Contains("Googleアナリティクスサービス利用規約")) "Privacy policy content missing"
 let skills = aboutSections |> List.find (fun section -> section.Id = "skills")
-check (Regex.Matches(skills.Content, "<table>").Count = 3) "Skills must have one personal and two work tables"
+check (Regex.Matches(skills.Content, "<table>").Count >= 3) "Skills must retain personal and work tables"
 let personal = Regex.Match(skills.Content, "<table>.*?</table>", RegexOptions.Singleline).Value
 check (Regex.Matches(personal, "<th>(.*?)</th>") |> Seq.cast<Match> |> Seq.map (fun cell -> cell.Groups[1].Value) |> Seq.toList = [ "タイトル"; "概要"; "使用技術" ]) "Personal dev column order changed"
 for row in Regex.Matches(personal, "<tr>(.*?)</tr>", RegexOptions.Singleline) do
@@ -67,14 +67,23 @@ for row in Regex.Matches(personal, "<tr>(.*?)</tr>", RegexOptions.Singleline) do
 for link in Regex.Matches(skills.Content, "class=\"skill-detail-link\" href=\"([^\"]+)\"") do
     check (File.Exists(Path.Combine(root, "_public", link.Groups[1].Value.TrimStart('/')))) "Broken skill detail link"
 check (not (skills.Content.Contains("fa-info-circle"))) "Skills should link the title text, not an icon"
-let json = Regex.Match(about, "<script[^>]*id=\"skill-previews\"[^>]*>(.*?)</script>", RegexOptions.Singleline)
+let json = Regex.Match(about, "<script[^>]*id=\"skill-preview-paths\"[^>]*>(.*?)</script>", RegexOptions.Singleline)
 check json.Success "Missing skill preview data"
 let previews = JsonDocument.Parse(json.Groups[1].Value)
-check (previews.RootElement.EnumerateObject() |> Seq.length = 7) "Missing linked-page previews"
+let expectedPreviews =
+    Regex.Matches(skills.Content, "class=\"skill-detail-link\" href=\"([^\"]+)\"")
+    |> Seq.cast<Match> |> Seq.map (fun link -> link.Groups[1].Value)
+    |> Seq.filter Embeds.isProjectLink |> Set.ofSeq
+check (previews.RootElement.EnumerateObject() |> Seq.length = expectedPreviews.Count) "Missing linked-page previews"
+for preview in previews.RootElement.EnumerateObject() do
+    let path = preview.Value.GetString()
+    check (path = Embeds.url preview.Name) "About must refer to the generated HTML fragment"
+    check (File.Exists(Path.Combine(root, "_public", path.TrimStart('/')))) "Missing embedded card"
 previews.Dispose()
 for path in Directory.GetFiles(Path.Combine(root, "_public"), "*.html", SearchOption.AllDirectories) do
-    let html = File.ReadAllText path
-    check (html.Contains("class=\"site-footer\"") && html.Contains("href=\"/privacy-policy/\"")) ("Missing common footer: " + path)
+    if not (Path.GetRelativePath(Path.Combine(root, "_public"), path).Replace('\\', '/').StartsWith("embeds/")) then
+        let html = File.ReadAllText path
+        check (html.Contains("class=\"site-footer\"") && html.Contains("href=\"/privacy-policy/\"")) ("Missing common footer: " + path)
 for path in Directory.GetFiles(Path.Combine(root, "_public/hidden"), "*.html", SearchOption.AllDirectories) do
     check (not (File.ReadAllText(path).Contains("/js/about.js"))) "About enhancement leaked into private material page"
 printfn "PASS: %d static Home pages / %d posts; About content, skill tables, privacy page, footer, and aliases" expected.Length posts

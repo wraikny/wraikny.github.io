@@ -4,10 +4,8 @@ title: Raymarching Flower Shader
 published: 2019-3-29
 tags: work,vrchat,shader
 thumbnail: /images/works/rmflower/rmflower-1.jpg
+description: レイマーチングを用いて花をレンダリングするシェーダです。 パラメータで形状を変えられます。
 ---
-
-レイマーチングを用いて花をレンダリングするシェーダです。
-パラメータで形状を変えられます。
 
 [Raymarching Flower Shader - wraikny's shop](https://wraikny.booth.pm/items/1289241)
 

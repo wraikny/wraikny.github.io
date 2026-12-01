@@ -4,10 +4,8 @@ title: Grav1t0N Shader
 published: 2022-11-04
 tags: work,vrchat,shader
 thumbnail: /images/works/grav1t0n/grav1t0n-4.png
+description: GPUパーティクルとレイマーチングで作ったシェーダー製アクセサリー。 制御点の引力に引き寄せられます。
 ---
-
-GPUパーティクルとレイマーチングで作ったシェーダー製アクセサリー。
-制御点の引力に引き寄せられます。
 
 バリエーション
 

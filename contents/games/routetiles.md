@@ -4,10 +4,8 @@ title: RouteTiles
 published: 2020-10-1
 tags: game,altseed2,fsharp
 thumbnail: /images/games/routetiles/RouteTiles-ss-play0.jpg
+description: オリジナルパズルゲームRouteTilesです。 AmusementCreators 2020年夏休み企画として作成しました。
 ---
-
-オリジナルパズルゲームRouteTilesです。
-AmusementCreators 2020年夏休み企画として作成しました。
 
 <!--more-->
 

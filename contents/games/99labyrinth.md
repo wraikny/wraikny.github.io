@@ -4,9 +4,8 @@ title: 九十九のラビリンス 2019夏開発版
 published: 2019-10-1
 tags: game,archived,altseed,fsharp,csharp
 thumbnail: /images/games/99labyrinth/99labyrinth_2019summer_game.jpg
+description: 開発途中の、ダンジョン自動生成2D見下ろしアクションゲーム（予定）でした。
 ---
-
-開発途中の、ダンジョン自動生成2D見下ろしアクションゲーム（予定）でした。
 
 <!--more-->
 

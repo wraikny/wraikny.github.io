@@ -4,11 +4,10 @@ title: Rust Ray Tracer
 published: 2018-6-23
 tags: work
 thumbnail: /images/works/rust-ray-tracer/result1-3000-20.png
+description: Rustでレイトレーシングを実装しました。
 ---
 
 サムネイル: サンプリング 3000, 反射回数 20
-
-Rustでレイトレーシングを実装しました。
 
 <!--more-->
 
