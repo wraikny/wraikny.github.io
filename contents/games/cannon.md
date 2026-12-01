@@ -25,7 +25,3 @@ Windows/Macで動作します。
 以下のページからダウンロードできます。
 
 [Cannon - フリーゲーム夢現](https://freegame-mugen.jp/shooting/game_6935.html)
-
-ソースコード
-
-[Cannon - GitHub](https://github.com/wraikny/Cannon)

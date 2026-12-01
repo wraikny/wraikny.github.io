@@ -20,7 +20,3 @@ thumbnail: /images/games/99labyrinth/99labyrinth_2019summer_game.jpg
 F# + Altseed製です。
 
 さらに前のバージョンをC96で開発版として出展しました。
-
-ソースコード
-
-[WhiteDungeon - GitHub](https://github.com/wraikny/WhiteDungeon)
