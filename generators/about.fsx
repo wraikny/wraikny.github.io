@@ -37,10 +37,12 @@ let generate (ctx: SiteContents) (_: string) (_: string) =
                                 HtmlProperties.Custom ("type", "button")
                                 HtmlProperties.Custom ("hidden", "hidden")
                                 HtmlProperties.Custom ("aria-haspopup", "dialog")
+                                HtmlProperties.Custom ("aria-label", section.Title + "の詳細を表示")
                             ] [
                                 span [ Class "about-card-title" ] [ !! section.Title ]
-                                span [ Class "about-card-preview" ] []
-                                span [ Class "about-card-more" ] [ !! "詳しく見る" ]
+                                span [ Class "about-card-preview" ] [
+                                    !! (section.Description |> Option.defaultValue "" |> System.Net.WebUtility.HtmlEncode)
+                                ]
                             ]
                             div [ Class "about-detail" ] [
                                 h2 [ Class "title is-4"; Id (section.Id + "-title") ] [ !! section.Title ]

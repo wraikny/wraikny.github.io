@@ -12,7 +12,7 @@ function ready(fn) {
 }
 
 ready(function() {
-    var anchorEls = document.querySelectorAll('.article-body a[href]');
+    var anchorEls = document.querySelectorAll('.article-body a[href], .about-detail .content a[href]');
     for (var i = 0; i < anchorEls.length; i++) {
         var anchorEl = anchorEls[i];
         var href = anchorEl.getAttribute('href');

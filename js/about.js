@@ -11,9 +11,12 @@
     dialog.id = `${section.id}-dialog`;
     dialog.setAttribute('aria-labelledby', detail.querySelector('h2').id);
     button.setAttribute('aria-controls', dialog.id);
-    const text = detail.querySelector('.content').textContent.replace(/\s+/g, ' ').trim();
-    const chars = Array.from(text);
-    button.querySelector('.about-card-preview').textContent = chars.slice(0, 160).join('') + (chars.length > 160 ? '…' : '');
+    const previewText = button.querySelector('.about-card-preview');
+    if (!previewText.textContent.trim()) {
+      const text = detail.querySelector('.content').textContent.replace(/\s+/g, ' ').trim();
+      const chars = Array.from(text);
+      previewText.textContent = chars.slice(0, 160).join('') + (chars.length > 160 ? '…' : '');
+    }
     const close = document.createElement('button');
     close.type = 'button';
     close.className = 'button about-dialog-close';

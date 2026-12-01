@@ -1,3 +1,7 @@
+---
+description: ゲームや趣味など、好きなものを紹介します。
+---
+
 - Game
   - Magic: The Gathering
     - コマンダーを中心にリミテッド等も遊んでいます。

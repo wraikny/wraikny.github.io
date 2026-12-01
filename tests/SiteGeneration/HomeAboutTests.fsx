@@ -5,6 +5,14 @@ open System.Text.RegularExpressions
 open System.Text.Json
 
 let check condition message = if not condition then failwith message
+let metadata, body = Aboutloader.parseSource "---\r\ndescription: \"Summary: <text> & 日本語\"\r\n---\r\n\r\n### Details\r\nBody"
+check (metadata = Some "Summary: <text> & 日本語" && body = "\r\n### Details\r\nBody") "About front matter must preserve the body and quoted description"
+check (Aboutloader.parseSource "Legacy body" = (None, "Legacy body")) "Legacy About sections must remain supported"
+check (Aboutloader.parseSource "---\ndescription: \n---\nBody" = (None, "Body")) "Empty description should use the fallback"
+let invalidHeader =
+    try Aboutloader.parseSource "---\ndescription: Missing closing delimiter" |> ignore; false
+    with :? System.ArgumentException -> true
+check invalidHeader "Unclosed About metadata must fail clearly"
 for count in [ 0; 1; 9; 10; 11; 50; 101 ] do
     let items = [ 1 .. count ]
     let pages = Pagination.pages 10 items
@@ -53,10 +61,17 @@ for target in AboutSections.targets do
     check (not (File.Exists output)) "About section source leaked into standalone pages"
 for section in aboutSections do
     check (about.Contains(section.Content)) ("About content lost: " + section.Title)
+    match section.Description with
+    | Some description when section.Id <> "profile" ->
+        let label = Regex.Escape(section.Title + "の詳細を表示")
+        let card = Regex.Match(about, "<button[^>]*aria-label=\"" + label + "\"[^>]*>.*?</button>", RegexOptions.Singleline).Value
+        check (card.Contains(System.Net.WebUtility.HtmlEncode description)) ("Card description missing: " + section.Title)
+    | _ -> ()
+check (not (about.Contains("about-card-more"))) "Corner markers should replace the old card CTA"
 check (Regex.Matches(about, "class=\"about-card\"").Count = aboutSections.Length - 1) "Profile must be a large visible card"
 check (about.Contains("class=\"about-section about-profile\"")) "Missing profile card"
 check (not (about.Contains("id=\"profile-title\""))) "Profile card should not repeat a Profile heading"
-for brand in [ "x-twitter"; "instagram"; "github" ] do
+for brand in [ "x-twitter"; "instagram"; "github"; "youtube" ] do
     check (about.Contains("fa-brands fa-" + brand)) ("Missing profile social icon: " + brand)
 check (not (about.Contains("Googleアナリティクスサービス利用規約"))) "Privacy policy should live on its own page"
 let privacy = File.ReadAllText(Path.Combine(root, "_public/privacy-policy/index.html"))

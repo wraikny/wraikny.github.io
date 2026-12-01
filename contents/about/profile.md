@@ -4,9 +4,11 @@
 <p class="profile-name">wraikny</p>
 <p>pron./読み方: [reini/れいにー]</p>
 <nav class="profile-socials" aria-label="SNSプロフィール">
-<a href="https://twitter.com/wraikny" aria-label="X" title="X" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
-<a href="https://www.instagram.com/wraikny" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
-<a href="https://github.com/wraikny" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+<a class="no-icon" href="https://twitter.com/wraikny" aria-label="X" title="X" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+<a class="no-icon" href="https://www.instagram.com/wraikny" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+<a class="no-icon" href="https://github.com/wraikny" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+<a class="no-icon" href="https://wraikny.booth.pm" aria-label="BOOTH (Shop)" title="BOOTH (Shop)" target="_blank" rel="noopener noreferrer"><i class="fas fa-store" aria-hidden="true"></i></a>
+<a class="no-icon" href="https://www.youtube.com/channel/UCZ9gPqMn0Vtd0NTIAQtrt2Q" aria-label="YouTube" title="YouTube" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
 </nav>
 <p class="profile-updated">更新日：2026年11月30日</p>
 </div>
