@@ -115,7 +115,7 @@ let layoutWith (showNavBar: bool) (noIndex: bool) (ctx : SiteContents) active bo
                         |> Seq.toList)
                     ]
                 ]
-            yield! bodyCnt
+            div [ Class "site-main"; HtmlProperties.Custom ("role", "main") ] bodyCnt
             footer [ Class "site-footer" ] [
                 div [ Class "container site-footer-content" ] [
                     p [] [ !! (sprintf "© %d wraikny" System.DateTime.UtcNow.Year) ]
