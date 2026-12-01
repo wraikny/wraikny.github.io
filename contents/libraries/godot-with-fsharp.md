@@ -3,7 +3,7 @@ layout: post
 title: Godot with F#
 published: 2026-12-2
 status: active
-tags: library,fsharp,godot-engine,code-gen, codex
+tags: library,fsharp,godot-engine,code-gen,codex
 description: F#で実装したGodot NodeからC#のコード生成を行うライブラリ。
 ---
 
