@@ -5,7 +5,7 @@ published: 2026-12-11
 status: active
 tags: work,vrchat,shader,codex
 thumbnail: /images/works/sdfvolrefglass/starrystone-sample1.jpg
-description: 星空きらめくパワーストーンのシェーダーです。
+description: 表面の奥行きを感じられる、星空きらめくパワーストーンのシェーダーです。
 ---
 
 <!-- todo.later -->
