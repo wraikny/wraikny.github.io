@@ -167,8 +167,9 @@ code {
 
 .about-dialog {
   width: min(76rem, calc(100% - 2rem));
+  height: min(44rem, calc(100dvh - 4rem));
   max-width: none;
-  max-height: calc(100dvh - 2rem);
+  max-height: calc(100dvh - 4rem);
   margin: auto;
   padding: 1.5rem;
   border: 0;
