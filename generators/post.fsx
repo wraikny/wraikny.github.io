@@ -23,7 +23,6 @@ let generate' (ctx : SiteContents) (page: string) =
                 div [Class "container has-image-centered"] [
                     h1 [Class "title"] [
                         !!post.title
-                        yield! Layout.projectStatusBadge post
                     ]
                 ]
             ]

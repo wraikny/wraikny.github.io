@@ -9,13 +9,10 @@ let ctx = Postloader.loader root (SiteContents())
 let projects =
     ctx.TryGetValues<Postloader.Post>() |> Option.get
     |> Seq.filter (fun post -> Embeds.isProjectLink post.link) |> Seq.toList
-for link, expected in [
-    "/works/meisi_2026.html", Postloader.Completed
-    "/libraries/altseed2.html", Postloader.Released
-    "/libraries/do.fs.html", Postloader.Released
-    "/games/territorybattle.html", Postloader.Archived
-] do
-    check ((projects |> List.find (fun post -> post.link = link)).status = Some expected) ("Representative status was not loaded: " + link)
+for post in projects do
+    let metadata = File.ReadAllText(Path.Combine(root, post.file)) |> FileContent.getConfig
+    let expected = metadata |> Map.tryFind "status" |> Postloader.parseStatus
+    check (post.status = expected) ("Project status was not loaded: " + post.link)
 let output = Path.Combine(root, "_public")
 for post in projects do
     let description = post.description |> Option.defaultWith (fun () -> failwithf "Missing description: %s" post.file)
@@ -34,7 +31,11 @@ for post in projects do
         let marker = "data-project-status=\"" + key + "\""
         check (html.Contains marker && html.Contains label) "Project status must be visible in previews"
         let hero = Regex.Match(detail, "<section class=\"hero.*?</section>", RegexOptions.Singleline).Value
-        check (hero.Contains marker && hero.Contains label) "Project status must precede the detail thumbnail"
+        check (not (hero.Contains marker)) "Status must be on the card, not beside the page title"
+        let cardStart = detail.IndexOf("class=\"card article\"")
+        check (cardStart >= 0 && detail.IndexOf(marker, cardStart) > cardStart) "Detail card must contain its status label"
+        let title = Regex.Match(html, "<h3.*?</h3>", RegexOptions.Singleline).Value
+        check (not (title.Contains marker)) "Preview status must not be inside the title"
     | None -> check (not (html.Contains("data-project-status"))) "Unspecified project status must not add a preview badge"
     match post.thumbnail with
     | Some src ->

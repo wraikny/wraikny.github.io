@@ -37,7 +37,33 @@ code {
   overflow-wrap: anywhere;
 }
 
-.tag.project-status { margin-left: .5rem; vertical-align: middle; font-size: .75rem; font-weight: normal; }
+.card.article,
+.project-embed-card { position: relative; }
+.project-status {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  min-width: 5.5rem;
+  max-width: calc(100% - 3rem);
+  min-height: 1.75rem;
+  padding: .25rem .75rem;
+  background: #5b6470;
+  color: white;
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.project-status-active { background: #3273dc; }
+.project-status-released { background: #24704f; }
+.project-status-completed { background: #287b83; }
+.project-status-archived { background: #665347; }
+.card-content.status-card-content { padding-top: 3rem; }
+.status-embed-content { padding-top: 2.25rem; }
+.skill-preview .project-embed-card > .project-status { top: -1rem; left: -1rem; }
 
 .article-body iframe[src*="youtube.com/embed/"],
 .article-body iframe[src*="youtube-nocookie.com/embed/"] {

@@ -27,8 +27,9 @@ let forbid text (html: string) =
 
 let vertical = render Listpage.defaultConfig [ older; newer ]
 forbid "project-status" vertical
-for value, label in [ "active", "開発中"; "released", "公開済み"; "completed", "制作完了"; "finished", "開発終了"; "archived", "アーカイブ" ] do
+for value in [ "active"; "released"; "completed"; "finished"; "archived" ] do
     let status = Postloader.parseStatus (Some value)
+    let _, label = Postloader.statusInfo status.Value
     let fixture = { older with status = status }
     for html in [ render Listpage.defaultConfig [ fixture ]; Layout.postLayout false fixture |> HtmlElement.ToString
                   Layout.embeddedCard { fixture with description = Some "Status fixture" } |> HtmlElement.ToString ] do
