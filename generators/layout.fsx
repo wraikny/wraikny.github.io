@@ -61,7 +61,7 @@ let tweetButton =
 
 let layoutWith (showNavBar: bool) (noIndex: bool) (ctx : SiteContents) active bodyCnt =
     html [] [
-        let highlightjs = "10.7.2"
+        let highlightjs = "11.9.0"
 
         head [] [
             meta [CharSet "utf-8"]
@@ -80,16 +80,16 @@ let layoutWith (showNavBar: bool) (noIndex: bool) (ctx : SiteContents) active bo
                 |> Option.defaultValue ""
             )]
             link [Rel "icon"; Type "image/vnd.microsoft.icon"; Href "/images/favicon/wraikny_favicon.ico"]
-            link [Rel "stylesheet"; Href "https://use.fontawesome.com/releases/v5.5.0/css/all.css"]
+            link [Rel "stylesheet"; Href "https://use.fontawesome.com/releases/v5.15.4/css/all.css"]
 
             link [ Rel "preconnect"; Href "https://fonts.googleapis.com" ]
             link [ Rel "preconnect"; Href "https://fonts.gstatic.com"; CrossOrigin "" ]
             link [Rel "stylesheet"; Href "https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400&display=swap"]
             link [Rel "stylesheet"; Href "https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@400&display=swap"]
-            link [Rel "stylesheet"; Href "https://unpkg.com/bulma@0.9.1/css/bulma.min.css"]
+            link [Rel "stylesheet"; Href "https://unpkg.com/bulma@0.9.4/css/bulma.min.css"]
             link [Rel "stylesheet"; Type "text/css"; Href "/style/style.css"]
 
-            link [Rel "stylesheet"; Href <| sprintf "//cdnjs.cloudflare.com/ajax/libs/highlight.js/%s/styles/vs.min.css" highlightjs]
+            link [Rel "stylesheet"; Href <| sprintf "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/%s/styles/vs.min.css" highlightjs]
         ]
         body [] [
             if showNavBar then
@@ -118,9 +118,9 @@ let layoutWith (showNavBar: bool) (noIndex: bool) (ctx : SiteContents) active bo
         ]
 
         footer [] [
-            script [ Src <| sprintf "//cdnjs.cloudflare.com/ajax/libs/highlight.js/%s/highlight.min.js" highlightjs] []
+            script [ Src <| sprintf "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/%s/highlight.min.js" highlightjs] []
             for lang in [ "fsharp"; "csharp" ] do
-                script [Src <| sprintf "//cdnjs.cloudflare.com/ajax/libs/highlight.js/%s/languages/%s.min.js" highlightjs lang] []
+                script [Src <| sprintf "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/%s/languages/%s.min.js" highlightjs lang] []
 
             script [] [
                 !! "hljs.highlightAll()"
