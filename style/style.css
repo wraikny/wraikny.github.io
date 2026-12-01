@@ -94,6 +94,9 @@ code {
 }
 
 .pinned-card { position: relative; }
+.pinned-card .article-subtitle,
+.pinned-card .tags { display: none; }
+.pinned-card .article-title { margin-bottom: 0; }
 .pinned-badge {
   position: absolute;
   top: 0;
