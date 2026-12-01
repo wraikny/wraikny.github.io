@@ -2,6 +2,7 @@
 layout: post
 title: 九十九のラビリンス
 published: 2019-10-1
+status: finished
 tags: game,archived,altseed,fsharp,csharp
 thumbnail: /images/games/99labyrinth/99labyrinth_2019summer_game.jpg
 description: 開発途中の、ダンジョン自動生成2D見下ろしアクションゲーム（予定）でした。

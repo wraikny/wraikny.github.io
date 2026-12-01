@@ -2,6 +2,7 @@
 layout: post
 title: AwaitableCoroutine
 published: 2021-5-8
+status: released
 tags: library,csharp,awaitable,coroutine
 systemTags: pinned
 description: AwaitableCoroutine は、async/await 構文を使用可能にしたコルーチンを提供する C# 向けライブラリです。

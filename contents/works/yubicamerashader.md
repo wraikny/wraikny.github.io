@@ -2,6 +2,7 @@
 layout: post
 title: YubiCamera Shader 
 published: 2022-8-22
+status: completed
 tags: work,vrchat,shader
 thumbnail: /images/works/ghost/yubicamerashader-1.jpg
 description: 指で囲った四角の中で姿が見えるシェーダーです。

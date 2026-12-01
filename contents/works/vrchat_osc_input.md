@@ -2,6 +2,7 @@
 layout: post
 title: VRChat-OSC-Input
 published: 2022-4-17
+status: archived
 tags: work,vrchat,rust
 systemTags: thumbnail-trim
 description: OSCをつかってVRChatで前進するためだけのデスクトップアプリケーションです。 長距離移動が面倒だったので作りました。

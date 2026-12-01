@@ -2,6 +2,7 @@
 layout: post
 title: Quadrate
 published: 2018-8-7
+status: released
 tags: game,altseed,fsharp
 thumbnail: /images/games/quadrate/quadrate_game2.jpg
 description: オリジナルの盤面対戦ゲームです。 キャラクターを選択して、毎ターン移動と4種類のスキルを使って戦います。

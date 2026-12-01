@@ -2,6 +2,7 @@
 layout: post
 title: Cannon
 published: 2018-3-1
+status: released
 tags: game,archived,altseed,fsharp
 thumbnail: /images/games/cannon/cannon_game.jpg
 description: 音がなります。動いたりしてカラフルできれいです。

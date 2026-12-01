@@ -2,6 +2,7 @@
 layout: post
 title: GPUP Rose Circle 
 published: 2019-3-23
+status: archived
 tags: work,vrchat,shader
 thumbnail: /images/works/gpuprosecircle.jpg
 description: GPU Particleを用いた魔法陣（バラ曲線）を描画するシェーダです。

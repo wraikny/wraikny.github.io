@@ -2,6 +2,7 @@
 layout: post
 title: Simple Rankings Server
 published: 2020-4-25
+status: archived
 tags: library,server,ranking
 description: Simple Rankings Serverは、複数のゲームのオンラインランキングを単一のアプリケーションで手軽に管理することを目的としたREST-APIサーバーです。
 ---
