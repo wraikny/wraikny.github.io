@@ -23,6 +23,12 @@ let generatePage (ctx : SiteContents) current total posts =
           div [ Class "site-content-width" ] [ Layout.profileCard profile ]
         ]
       | None -> ()
+      let pinned =
+        ctx.TryGetValues<Postloader.Post>()
+        |> Option.defaultValue Seq.empty
+        |> Seq.filter (fun post -> post.systemTags |> List.contains "pinned")
+        |> Seq.toList
+      if not pinned.IsEmpty then Layout.pinnedPostcardsLayout pinned
     Layout.postcardsLayout posts
     div [ Class "container" ] [
       div [ Class "site-content-width" ] [ Layout.pagination current total ]

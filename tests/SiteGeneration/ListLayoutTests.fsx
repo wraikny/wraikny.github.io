@@ -8,6 +8,7 @@ let post title date tags thumbnail : Postloader.Post = {
     title = title
     published = Some date
     tags = tags
+    systemTags = []
     content = "<p>Full fixture content</p>"
     summary = "<p>Fixture summary</p>"
     thumbnail = thumbnail

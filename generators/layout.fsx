@@ -191,11 +191,16 @@ let externalSourceName (url: string) =
     | "wraikny.hatenablog.com" -> "はてなブログ"
     | _ -> host
 
-let private postLayoutWithThumbnail thumbnailStyle thumbnailFit (useSummary: bool) (post: Postloader.Post) =
+let private postLayoutWithThumbnail thumbnailStyle thumbnailFit (useSummary: bool) pinned (post: Postloader.Post) =
     let pageLink =
         post.externalLink |> Option.defaultValue post.link
 
-    div [Class "card article"] [
+    div [Class (if pinned then "card article pinned-card" else "card article")] [
+        if pinned then
+            span [ Class "pinned-badge"; HtmlProperties.Custom ("role", "img")
+                   HtmlProperties.Custom ("aria-label", "固定表示"); HtmlProperties.Custom ("title", "固定表示") ] [
+                i [ Class "fas fa-thumbtack"; HtmlProperties.Custom ("aria-hidden", "true") ] []
+            ]
         match post.thumbnail with
         | Some path ->
             div [Class "card-image"] [
@@ -263,7 +268,7 @@ let private postLayoutWithThumbnail thumbnailStyle thumbnailFit (useSummary: boo
     ]
 
 let postLayout useSummary post =
-    postLayoutWithThumbnail Listconfig.Original Listconfig.Fit useSummary post
+    postLayoutWithThumbnail Listconfig.Original Listconfig.Fit useSummary false post
 
 let adaptiveGridClass (config: Listconfig.AdaptiveGrid) =
     Listconfig.validateGrid config
@@ -273,40 +278,53 @@ let adaptiveGridClass (config: Listconfig.AdaptiveGrid) =
         | Listconfig.Portrait -> "portrait"
     sprintf "adaptive-card-grid card-shape-%s card-columns-%d" shape config.MaxColumns
 
-let postcardsLayoutWith (config: Listconfig.Config) (posts: #seq<Postloader.Post>) =
+let private postcardsContentWith pinned (config: Listconfig.Config) (posts: #seq<Postloader.Post>) =
     Listconfig.validate config
     let psts =
         posts
         |> Seq.sortByDescending published
         |> Seq.toList
-        |> List.map (postLayoutWithThumbnail config.Thumbnail config.ThumbnailFit true)
+        |> List.map (postLayoutWithThumbnail config.Thumbnail config.ThumbnailFit true pinned)
+
+    match config.Style with
+    | Listconfig.Vertical ->
+        div [Class "tile is-parent is-vertical"] (
+            psts |> List.map (fun card -> div [Class "tile is-child"] [card])
+        )
+    | Listconfig.Tiles columns ->
+        div [ Class "post-list-grid"; HtmlProperties.Custom ("style", sprintf "--list-columns: %d" columns) ] (
+            psts |> List.map (fun card -> div [Class "post-list-grid-item"] [card])
+        )
+    | Listconfig.AdaptiveTiles grid ->
+        div [ Class ("post-list-grid " + adaptiveGridClass grid) ] (
+            psts |> List.map (fun card -> div [Class "post-list-grid-item"] [card])
+        )
+
+let postcardsLayoutWith config posts =
     
     div [Class "container"] [
         section [Class "articles"] [
             div [ Class "site-content-width" ] [
-                match config.Style with
-                | Listconfig.Vertical ->
-                    div [Class "tile is-parent is-vertical"] (
-                        psts
-                        |> List.map(fun e -> div [Class "tile is-child"] [e])
-                    )
-                | Listconfig.Tiles columns ->
-                    div [ Class "post-list-grid"; HtmlProperties.Custom ("style", sprintf "--list-columns: %d" columns) ] (
-                        psts
-                        |> List.map(fun e -> div [Class "post-list-grid-item"] [e])
-                    )
-                | Listconfig.AdaptiveTiles grid ->
-                    div [ Class ("post-list-grid " + adaptiveGridClass grid) ] (
-                        psts
-                        |> List.map (fun card ->
-                            div [ Class "post-list-grid-item" ] [ card ])
-                    )
+                postcardsContentWith false config posts
             ]
         ]
     ]
 
 let postcardsLayout posts =
     postcardsLayoutWith Listconfig.defaultConfig posts
+
+let pinnedPostcardsLayout posts =
+    let config = {
+        Listconfig.defaultConfig with
+            Style = Listconfig.AdaptiveTiles { Listconfig.defaultAdaptiveGrid with Shape = Listconfig.Portrait }
+            Thumbnail = Listconfig.AspectRatio (16, 9)
+    }
+    section [ Class "container home-pinned"; HtmlProperties.Custom ("aria-labelledby", "home-pinned-title") ] [
+        div [ Class "site-content-width" ] [
+            h2 [ Class "title is-4"; Id "home-pinned-title" ] [ !! "Pinned Contents" ]
+            postcardsContentWith true config posts
+        ]
+    ]
 
 /// A fragment only: no page shell, scripts, analytics, or live-reload connection.
 let embeddedCard (post: Postloader.Post) =

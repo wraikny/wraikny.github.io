@@ -21,6 +21,22 @@
 
 この限定は記事の探索・生成対象に対するもので、Fornax 自体のファイル監視や全体再生成の動作は変更しない。
 
+## Homeへの固定表示（systemTags）
+
+`layout: post` のコンテンツには、通常の分類用 `tags` と別に、表示制御用の `systemTags` を任意で指定できる。
+
+```yaml
+systemTags: pinned
+```
+
+- `pinned` を含むコンテンツが1件以上あれば、Homeの1ページ目のProfile直後・通常一覧の前に「Pinned Contents」を追加する。0件なら見出し・グループとも出力しない。
+- 固定グループは公開日降順で、Gamesと同じCSSによる1〜3列・16：9の画像枠・Fit表示・最大4行の説明文を使う。各カードの右上に黄色い三角形と白いFont Awesomeのthumbtackを表示する。
+- 固定グループは追加表示であり、通常一覧・カテゴリ一覧からコンテンツを除外しない。通常一覧の並び順・1ページ10件・ページ数は維持する。Homeの2ページ目以降には固定グループを繰り返さない。
+- `systemTags` はカンマ区切り。前後の空白・外側の二重引用符・値の大文字小文字を吸収し、重複と空の値を除く。未指定・空なら固定表示しない。将来用の未知の値は保持するが、`pinned` 以外で固定表示はしない。
+- `systemTags` はカードの分類タグとして表示しない。通常の `tags: pinned` だけでは固定表示しない。既存の遷移先や外部リンクの扱いは変えない。
+
+固定表示を解除するには、対象の `systemTags` から `pinned` を削除する。現在はRouteTiles、Grav1t0N Shader、Moonlit City Night Shader、EffFs、AwaitableCoroutine、Altseed2に指定している。
+
 ## 一覧の表示設定
 
 `generators/listpage.fsx` はカテゴリ別の一覧ページを生成する。旧 `taglist.fsx` から改名し、タグによる記事の抽出と、設定による描画を分けている。Fornax本体の `config.fsx` とは別に、一覧の設定型・既定値・検証を `generators/listconfig.fsx` に定義する。

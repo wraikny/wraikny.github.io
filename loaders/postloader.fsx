@@ -14,6 +14,7 @@ type Post = {
     // author: string option
     published: DateTime option
     tags: string list
+    systemTags: string list
     content: string
     summary: string
     thumbnail: string option
@@ -59,6 +60,17 @@ let private getContent (fileContent : string) link =
 let private trimString (str : string) =
     str.Trim().TrimEnd('"').TrimStart('"')
 
+let parseSystemTags config =
+    config
+    |> Map.tryFind "systemtags"
+    |> Option.map (fun value ->
+        (trimString value).Split(',')
+        |> Array.map (fun tag -> tag.Trim().ToLowerInvariant())
+        |> Array.filter (System.String.IsNullOrWhiteSpace >> not)
+        |> Array.distinct
+        |> Array.toList)
+    |> Option.defaultValue []
+
 let private loadFile directories n =
     let text = File.ReadAllText n
 
@@ -100,6 +112,7 @@ let private loadFile directories n =
         //   author = author
           published = published
           tags = tags
+          systemTags = parseSystemTags config
           content = content
           summary = summary
           thumbnail = thumbnail
