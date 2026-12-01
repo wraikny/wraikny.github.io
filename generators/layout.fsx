@@ -11,6 +11,7 @@
 #load "./listconfig.fsx"
 #load "../utils/Pagination.fsx"
 #load "../utils/Embeds.fsx"
+#load "../utils/HtmlLinks.fsx"
 
 open Html
 
@@ -221,7 +222,16 @@ let private postLayoutWithThumbnail thumbnailStyle thumbnailFit (useSummary: boo
     let pageLink =
         post.externalLink |> Option.defaultValue post.link
 
-    div [Class (if pinned then "card article pinned-card" else "card article")] [
+    let card = if useSummary then a else div
+    card [
+        Class ((if pinned then "card article pinned-card" else "card article") + (if useSummary then " article-link no-icon" else ""))
+        if useSummary then
+            Href pageLink
+            HtmlProperties.Custom ("aria-label", post.title)
+            if post.externalLink.IsSome then
+                Target "_blank"
+                Rel "noopener noreferrer"
+    ] [
         if pinned then
             span [ Class "pinned-badge"; HtmlProperties.Custom ("role", "img")
                    HtmlProperties.Custom ("aria-label", "固定表示"); HtmlProperties.Custom ("title", "固定表示") ] [
@@ -243,7 +253,7 @@ let private postLayoutWithThumbnail thumbnailStyle thumbnailFit (useSummary: boo
                               HtmlProperties.Custom ("style", sprintf "aspect-ratio: %d / %d" width height) ]
                     figure attributes [ image [Src path] [] ]
 
-                if useSummary then a [Href pageLink; Class "no-icon"] [thumbnail] else thumbnail
+                thumbnail
             ]
         | None -> ()
 
@@ -251,7 +261,13 @@ let private postLayoutWithThumbnail thumbnailStyle thumbnailFit (useSummary: boo
             div [Class "media"] [
                 div [Class "media-content has-image-centered"] [
                     p [Class "title article-title"; ] [
-                        postLink post [!! post.title]
+                        if useSummary then
+                            !! post.title
+                            if post.externalLink.IsSome then
+                                span [] [ !! " " ]
+                                i [ Class "fas fa-external-link-alt"; HtmlProperties.Custom ("aria-hidden", "true") ] []
+                        else
+                            postLink post [!! post.title]
                     ]
                     div [ Class "article-meta-row" ] [
                         p [Class "subtitle is-6 article-subtitle"] [ !! (published post) ]
@@ -270,13 +286,13 @@ let private postLayoutWithThumbnail thumbnailStyle thumbnailFit (useSummary: boo
             div [Class "content article-body"] [
                 match post.description with
                 | Some description when useSummary ->
-                    !! (Postloader.renderDescription description)
+                    !! (Postloader.renderDescription description |> HtmlLinks.withoutLinks)
                 | _ ->
                     if not useSummary && Embeds.isProjectLink post.link then
                         match post.description with
                         | Some description -> !! (Postloader.renderDescription description)
                         | None -> ()
-                    !! (if useSummary then post.summary else post.content)
+                    !! (if useSummary then HtmlLinks.withoutLinks post.summary else post.content)
 
             ]
 

@@ -248,3 +248,13 @@ dotnet fsi build.fsx --target Test
 ## 作品の状態と本文の構成
 
 任意の `status` を一覧・固定カード・詳細カード・埋め込みプレビューの付箋風ラベルに使用する。値は `active` / `released` / `completed` / `finished` / `archived`。未指定・空の場合は表示せず、未知の値では生成エラーにする。状態の意味、確認方法、種類別の本文テンプレートは[執筆ガイド](writing-guide.md)を参照。
+
+## 一覧カードのリンク
+
+Home（固定グループ・ページ送り先を含む）、Articles、Games、Works、Librariesの一覧カードは、カード全体を一つの通常の `a.article-link` で構成する。タイトル・画像・説明文・余白のいずれも同じ遷移先を持ち、Tab・Enter・別タブで開く操作をブラウザー標準のリンクとして利用できる。詳細ページのカードとAboutのモーダルを開くカードは変更しない。
+
+内部記事は既存の `link`、外部記事は `externalLink` へ移動する。外部カードだけ `target="_blank"` と `rel="noopener noreferrer"` を付け、外部リンクアイコンはタイトル内に一つ表示する。
+
+一覧のdescriptionはMarkdownをHTML化した後、`utils/HtmlLinks.fsx` でアンカータグだけを外し、リンクのラベル・強調・コード・画像などは保持する。description未指定時のsummaryにも同じ処理を適用し、カード内に別リンクが入らないようにする。元のMarkdown、詳細ページ、埋め込みプレビューのリンクは変更しない。この処理はHTMLサニタイズを目的とせず、リポジトリ内の記述済みコンテンツから一覧内のリンクだけを取り除く。
+
+ホバー時は1px、キーボードフォーカス時は3pxの青いoutlineを表示する。outlineはボックス寸法に影響しないため、選択状態による列幅・カード高さの変化はない。説明文の最大4行の省略表示は従来どおりCSSで行う。
