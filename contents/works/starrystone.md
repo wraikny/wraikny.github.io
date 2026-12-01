@@ -4,8 +4,13 @@ title: StarryStone Shader
 published: 2026-12-11
 status: active
 tags: work,vrchat,shader,codex
-thumbnail: /images/works/sdfvolrefglass/sdfvolrefglass-sample1.jpg
-description: 星空きらめくパワーストーンのシェーダー。SDFVolRefGlass Shaderを拡張する形で実装しています。
+thumbnail: /images/works/sdfvolrefglass/starrystone-sample1.jpg
+description: 星空きらめくパワーストーンのシェーダーです。
 ---
 
-<!-- todo.later >
+<!-- todo.later -->
+
+以下のバージョンを含みます。
+
+* 不透明版
+* SDFVolRefGlass Shader を拡張した屈折表現をおこなるバージョン。
