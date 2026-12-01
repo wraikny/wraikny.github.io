@@ -38,6 +38,15 @@ code {
 }
 
 .card.article { position: relative; overflow: visible; }
+.article-link,
+.article-link:hover,
+.article-link:focus,
+.article-link:visited { display: block; color: inherit; }
+.article-link { outline: 1px solid transparent; }
+.article-link:hover { outline-color: #3273dc; }
+.article-link:focus-visible { outline: 3px solid #3273dc; outline-offset: 3px; }
+.article-link .article-title { color: #3273dc; }
+.article-link:hover .article-title { color: #22509a; }
 .article > .card-image {
   overflow: hidden;
   border-top-left-radius: inherit;
