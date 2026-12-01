@@ -10,11 +10,11 @@ open Markdig
 type ProjectStatus = Active | Released | Completed | Finished | Archived
 
 let statusInfo = function
-    | Active -> "active", "開発中"
-    | Released -> "released", "公開済み"
-    | Completed -> "completed", "制作完了"
-    | Finished -> "finished", "開発終了"
-    | Archived -> "archived", "アーカイブ"
+    | Active -> "active", "active"
+    | Released -> "released", "released"
+    | Completed -> "completed", "completed"
+    | Finished -> "finished", "finished"
+    | Archived -> "archived", "archived"
 
 type Post = {
     file: string
