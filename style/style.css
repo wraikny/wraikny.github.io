@@ -37,6 +37,8 @@ code {
   overflow-wrap: anywhere;
 }
 
+.tag.project-status { margin-left: .5rem; vertical-align: middle; font-size: .75rem; font-weight: normal; }
+
 .article-body iframe[src*="youtube.com/embed/"],
 .article-body iframe[src*="youtube-nocookie.com/embed/"] {
   display: block;

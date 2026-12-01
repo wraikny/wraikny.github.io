@@ -19,6 +19,7 @@ dotnet fsi build.fsx --target Watch
 
 - [ビルド・開発コマンド](../docs/build.md)
 - [サイト生成の仕様](../docs/site-generation.md)
+- [作品・ゲーム・ライブラリの執筆ガイド](../docs/writing-guide.md)
 
 ## 構成
 

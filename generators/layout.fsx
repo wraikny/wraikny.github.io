@@ -191,6 +191,14 @@ let externalSourceName (url: string) =
     | "wraikny.hatenablog.com" -> "はてなブログ"
     | _ -> host
 
+let projectStatusBadge (post: Postloader.Post) =
+    match post.status with
+    | None -> []
+    | Some status ->
+        let key, label = Postloader.statusInfo status
+        [ span [ Class ("tag project-status project-status-" + key)
+                 HtmlProperties.Custom ("data-project-status", key) ] [ !! label ] ]
+
 let private resolveThumbnailFit defaultFit (post: Postloader.Post) =
     match List.contains "thumbnail-fit" post.systemTags, List.contains "thumbnail-trim" post.systemTags with
     | true, true -> invalidArg "systemTags" ("Conflicting thumbnail-fit and thumbnail-trim: " + post.file)
@@ -232,7 +240,10 @@ let private postLayoutWithThumbnail thumbnailStyle thumbnailFit (useSummary: boo
         div [Class "card-content"] [
             div [Class "media"] [
                 div [Class "media-content has-image-centered"] [
-                    p [Class "title article-title"; ] [ postLink post [!! post.title]]
+                    p [Class "title article-title"; ] [
+                        postLink post [!! post.title]
+                        yield! projectStatusBadge post
+                    ]
                     p [Class "subtitle is-6 article-subtitle"] [
                         // a [Href "#"] [!! (defaultArg post.author "")]
                         !! (sprintf "on %s" (published post))
@@ -361,7 +372,10 @@ let embeddedCard (post: Postloader.Post) =
                 image [ Src src; Alt ""; HtmlProperties.Custom ("width", "320"); HtmlProperties.Custom ("height", "180") ] []
             ]
         | None -> ()
-        h3 [ Class "project-embed-title" ] [ !! (System.Net.WebUtility.HtmlEncode post.title) ]
+        h3 [ Class "project-embed-title" ] [
+            !! (System.Net.WebUtility.HtmlEncode post.title)
+            yield! projectStatusBadge post
+        ]
         div [ Class "project-embed-description content" ] [ !! (Postloader.renderDescription description) ]
     ]
 

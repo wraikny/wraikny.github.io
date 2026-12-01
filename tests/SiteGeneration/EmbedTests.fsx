@@ -9,6 +9,13 @@ let ctx = Postloader.loader root (SiteContents())
 let projects =
     ctx.TryGetValues<Postloader.Post>() |> Option.get
     |> Seq.filter (fun post -> Embeds.isProjectLink post.link) |> Seq.toList
+for link, expected in [
+    "/works/meisi_2026.html", Postloader.Completed
+    "/libraries/altseed2.html", Postloader.Released
+    "/libraries/do.fs.html", Postloader.Released
+    "/games/territorybattle.html", Postloader.Archived
+] do
+    check ((projects |> List.find (fun post -> post.link = link)).status = Some expected) ("Representative status was not loaded: " + link)
 let output = Path.Combine(root, "_public")
 for post in projects do
     let description = post.description |> Option.defaultWith (fun () -> failwithf "Missing description: %s" post.file)
@@ -21,6 +28,14 @@ for post in projects do
     check (html.Contains rendered) "Description markup lost in embed"
     let detail = File.ReadAllText(Path.Combine(output, post.link.TrimStart('/')))
     check (detail.Contains rendered && detail.Contains post.content) "Detail introduction or body lost"
+    match post.status with
+    | Some status ->
+        let key, label = Postloader.statusInfo status
+        let marker = "data-project-status=\"" + key + "\""
+        check (html.Contains marker && html.Contains label) "Project status must be visible in previews"
+        let hero = Regex.Match(detail, "<section class=\"hero.*?</section>", RegexOptions.Singleline).Value
+        check (hero.Contains marker && hero.Contains label) "Project status must precede the detail thumbnail"
+    | None -> check (not (html.Contains("data-project-status"))) "Unspecified project status must not add a preview badge"
     match post.thumbnail with
     | Some src ->
         check (File.Exists(Path.Combine(output, src.TrimStart('/')))) ("Missing thumbnail: " + src)

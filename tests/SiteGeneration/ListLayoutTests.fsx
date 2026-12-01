@@ -9,6 +9,7 @@ let post title date tags thumbnail : Postloader.Post = {
     published = Some date
     tags = tags
     systemTags = []
+    status = None
     content = "<p>Full fixture content</p>"
     summary = "<p>Fixture summary</p>"
     thumbnail = thumbnail
@@ -25,6 +26,22 @@ let forbid text (html: string) =
     if html.Contains(text: string) then failwithf "Unexpected rendered content: %s" text
 
 let vertical = render Listpage.defaultConfig [ older; newer ]
+forbid "project-status" vertical
+for value, label in [ "active", "開発中"; "released", "公開済み"; "completed", "制作完了"; "finished", "開発終了"; "archived", "アーカイブ" ] do
+    let status = Postloader.parseStatus (Some value)
+    let fixture = { older with status = status }
+    for html in [ render Listpage.defaultConfig [ fixture ]; Layout.postLayout false fixture |> HtmlElement.ToString
+                  Layout.embeddedCard { fixture with description = Some "Status fixture" } |> HtmlElement.ToString ] do
+        require ("data-project-status=\"" + value + "\"") html
+        require label html
+if Postloader.parseStatus None <> None || Postloader.parseStatus (Some " \"\" ") <> None then
+    failwith "Optional project status must preserve legacy posts"
+if Postloader.parseStatus (Some " \"RELEASED\" ") <> Some Postloader.Released then
+    failwith "Status must accept quoted case-insensitive metadata"
+let invalidStatus =
+    try Postloader.parseStatus (Some "<script>unknown</script>") |> ignore; false
+    with :? ArgumentException -> true
+if not invalidStatus then failwith "Unknown project status must fail clearly"
 require "tile is-parent is-vertical" vertical
 forbid "post-list-grid" vertical
 forbid "post-list-thumbnail" vertical

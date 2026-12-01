@@ -244,3 +244,7 @@ dotnet fsi build.fsx --target Test
 動作確認では、WebSocket 接続後の `git add` で通知・生成物の更新が発生しないことと、記事や CSS の変更で再生成が完了してから通知されることを確認する。
 
 参考: [Fornax 0.15.1 の元の監視実装](https://github.com/ionide/Fornax/blob/b9a1da015125830f900ea890f11765eb6d657082/src/Fornax/Fornax.fs#L70-L88)
+
+## 作品の状態と本文の構成
+
+任意の `status` を一覧・固定カード・詳細タイトル・埋め込みプレビューのバッジに使用する。値は `active` / `released` / `completed` / `finished` / `archived`。未指定・空の場合は表示せず、未知の値では生成エラーにする。状態の意味、確認方法、種類別の本文テンプレートは[執筆ガイド](writing-guide.md)を参照。
