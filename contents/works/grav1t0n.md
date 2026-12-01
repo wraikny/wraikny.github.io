@@ -2,7 +2,7 @@
 layout: post
 title: Grav1t0N Shader
 published: 2022-11-04
-status: completed
+status: released
 tags: work,vrchat,shader
 systemTags: pinned-0, thumbnail-trim
 thumbnail: /images/works/grav1t0n/grav1t0n-4.png
