@@ -1,5 +1,5 @@
 let targets = [
-    {| title = "プライバシーポリシー"
+    {| title = "Privacy Policy"
        filename = "contents/privacy-policy.md"
        showNavBar = true
        noIndex = false |}
