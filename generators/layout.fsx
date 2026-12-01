@@ -191,13 +191,23 @@ let externalSourceName (url: string) =
     | "wraikny.hatenablog.com" -> "はてなブログ"
     | _ -> host
 
+let private projectStatusIcon = function
+    | Postloader.Active -> "bolt"
+    | Postloader.Released | Postloader.Completed -> "circle-check"
+    | Postloader.Finished -> "circle-xmark"
+    | Postloader.Archived -> "box-archive"
+
 let projectStatusBadge (post: Postloader.Post) =
     match post.status with
     | None -> []
     | Some status ->
         let key, label = Postloader.statusInfo status
         [ span [ Class ("project-status project-status-" + key)
-                 HtmlProperties.Custom ("data-project-status", key) ] [ !! label ] ]
+                 HtmlProperties.Custom ("data-project-status", key) ] [
+            i [ Class ("fas fa-" + projectStatusIcon status)
+                HtmlProperties.Custom ("aria-hidden", "true") ] []
+            !! label
+        ] ]
 
 let private resolveThumbnailFit defaultFit (post: Postloader.Post) =
     match List.contains "thumbnail-fit" post.systemTags, List.contains "thumbnail-trim" post.systemTags with

@@ -80,6 +80,7 @@ code {
   pointer-events: none;
   box-shadow: 0 2px 4px #0002;
 }
+.project-status i { color: inherit; margin-right: .375rem; }
 .article-meta-row .project-status { margin-right: -2rem; }
 .embed-meta-row .project-status { margin-right: -.5rem; }
 .project-status-active { background: #1561db; }
