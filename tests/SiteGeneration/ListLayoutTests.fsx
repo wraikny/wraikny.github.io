@@ -9,6 +9,7 @@ let post title date tags thumbnail : Postloader.Post = {
     published = Some date
     tags = tags
     systemTags = []
+    status = None
     content = "<p>Full fixture content</p>"
     summary = "<p>Fixture summary</p>"
     thumbnail = thumbnail
@@ -25,6 +26,38 @@ let forbid text (html: string) =
     if html.Contains(text: string) then failwithf "Unexpected rendered content: %s" text
 
 let vertical = render Listpage.defaultConfig [ older; newer ]
+forbid "project-status" vertical
+for value, icon in [ "active", "bolt"; "released", "circle-check"; "completed", "circle-check"
+                     "finished", "circle-xmark"; "archived", "box-archive" ] do
+    let status = Postloader.parseStatus (Some value)
+    let _, label = Postloader.statusInfo status.Value
+    let fixture = { older with status = status }
+    let listHtml = render Listpage.defaultConfig [ fixture ]
+    let row = System.Text.RegularExpressions.Regex.Match(listHtml, "<div class=\"article-meta-row\">.*?</div>", System.Text.RegularExpressions.RegexOptions.Singleline).Value
+    require ("data-project-status=\"" + value + "\"") row
+    require (Layout.published fixture) row
+    forbid ("on " + Layout.published fixture) row
+    let pinnedHtml = Layout.pinnedPostcardsLayout [ fixture ] |> HtmlElement.ToString
+    require "article-meta-row" pinnedHtml
+    require "article-subtitle" pinnedHtml
+    require (Layout.published fixture) pinnedHtml
+    forbid ("on " + Layout.published fixture) pinnedHtml
+    for html in [ listHtml; pinnedHtml; Layout.postLayout false fixture |> HtmlElement.ToString
+                  Layout.embeddedCard { fixture with description = Some "Status fixture" } |> HtmlElement.ToString ] do
+        require ("data-project-status=\"" + value + "\"") html
+        require label html
+        require ("class=\"fas fa-" + icon + "\"") html
+        require "aria-hidden=\"true\"" html
+        if html.IndexOf("fas fa-" + icon) >= html.LastIndexOf(label) then
+            failwith "Status icon must precede the label"
+if Postloader.parseStatus None <> None || Postloader.parseStatus (Some " \"\" ") <> None then
+    failwith "Optional project status must preserve legacy posts"
+if Postloader.parseStatus (Some " \"RELEASED\" ") <> Some Postloader.Released then
+    failwith "Status must accept quoted case-insensitive metadata"
+let invalidStatus =
+    try Postloader.parseStatus (Some "<script>unknown</script>") |> ignore; false
+    with :? ArgumentException -> true
+if not invalidStatus then failwith "Unknown project status must fail clearly"
 require "tile is-parent is-vertical" vertical
 forbid "post-list-grid" vertical
 forbid "post-list-thumbnail" vertical

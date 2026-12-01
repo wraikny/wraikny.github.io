@@ -2,7 +2,8 @@
 layout: post
 title: Umbra Trial
 published: 2018-12-31
-tags: game,archived,altseed,fsharp
+status: finished
+tags: game,archived,altseed,fsharp,shader
 thumbnail: /images/games/umbra/umbra_trial_title.jpg
 description: 光と影をモチーフにした自作2Dアクションゲーム「Umbra」のC95体験版です。
 ---

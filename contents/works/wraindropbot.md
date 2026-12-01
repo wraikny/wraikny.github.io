@@ -2,6 +2,7 @@
 layout: post
 title: Wraindrop Bot
 published: 2022-1-12
+status: archived
 tags: work,discord,bot
 thumbnail: /images/works/wraindrop-banner.png
 description: よくあるDiscordの読み上げbotです。 WindowsとRaspberry Pi (Raspbian)で動作します。

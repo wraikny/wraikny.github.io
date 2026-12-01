@@ -37,6 +37,57 @@ code {
   overflow-wrap: anywhere;
 }
 
+.card.article { position: relative; overflow: visible; }
+.article > .card-image {
+  overflow: hidden;
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+}
+.article-meta-row,
+.embed-meta-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.article .article-title { margin-bottom: .75rem; }
+.article-meta-row { margin-bottom: 1.5rem; }
+.article-meta-row .article-subtitle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.75rem;
+  margin: 0;
+  padding: .25rem 0;
+  background: transparent;
+  color: #616b75;
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.pinned-card .article-meta-row { margin-bottom: 0; }
+.embed-meta-row { margin-bottom: .75rem; }
+.project-status {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  margin-left: auto;
+  min-width: 5.5rem;
+  min-height: 1.75rem;
+  padding: .25rem .75rem;
+  background: #5b6470;
+  color: white;
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 2px 4px #0002;
+}
+.project-status i { color: inherit; margin-right: .375rem; }
+.article-meta-row .project-status { margin-right: -2rem; }
+.embed-meta-row .project-status { margin-right: -.5rem; }
+.project-status-active { background: #1561db; }
+.project-status-released { background: #08c03f; }
+.project-status-completed { background: #03c3d4; }
+.project-status-archived { background: #b43434; }
+
 .article-body iframe[src*="youtube.com/embed/"],
 .article-body iframe[src*="youtube-nocookie.com/embed/"] {
   display: block;
@@ -93,11 +144,9 @@ code {
   height: 100%;
 }
 
-/* Clip the badge with the card's own corner radius. */
-.pinned-card { position: relative; overflow: hidden; }
-.pinned-card .article-subtitle,
+/* The image and pin retain the card radius while status notes extend outside. */
+.pinned-card { position: relative; }
 .pinned-card .tags { display: none; }
-.pinned-card .article-title { margin-bottom: 0; }
 .pinned-badge {
   position: absolute;
   top: 0;
@@ -105,6 +154,7 @@ code {
   z-index: 1;
   width: 3rem;
   height: 3rem;
+  border-top-right-radius: inherit;
   background: #e0ad00;
   color: white;
   clip-path: polygon(0 0, 100% 0, 100% 100%);
@@ -115,6 +165,7 @@ code {
   top: .4rem;
   right: .4rem;
   font-size: 1rem;
+  transform: rotate(45deg);
 }
 
 .post-list-grid .article-title {

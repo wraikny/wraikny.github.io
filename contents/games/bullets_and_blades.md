@@ -2,6 +2,7 @@
 layout: post
 title: Bullets&Blades
 published: 2017-5-11
+status: released
 tags: game,archived,altseed,csharp
 thumbnail: /images/games/bullets_and_blades.jpg
 description: 銃と剣で戦う，シューティング＋αなゲーム。

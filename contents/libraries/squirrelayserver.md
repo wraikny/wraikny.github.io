@@ -2,6 +2,7 @@
 layout: post
 title: SquirrelayServer
 published: 2021-10-12
+status: archived
 tags: library,server,csharp
 description: SquirrelayServer は、複数人で遊ぶリアルタイム通信のためのリレーサーバーです。
 ---

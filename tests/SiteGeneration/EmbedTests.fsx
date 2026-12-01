@@ -9,6 +9,10 @@ let ctx = Postloader.loader root (SiteContents())
 let projects =
     ctx.TryGetValues<Postloader.Post>() |> Option.get
     |> Seq.filter (fun post -> Embeds.isProjectLink post.link) |> Seq.toList
+for post in projects do
+    let metadata = File.ReadAllText(Path.Combine(root, post.file)) |> FileContent.getConfig
+    let expected = metadata |> Map.tryFind "status" |> Postloader.parseStatus
+    check (post.status = expected) ("Project status was not loaded: " + post.link)
 let output = Path.Combine(root, "_public")
 for post in projects do
     let description = post.description |> Option.defaultWith (fun () -> failwithf "Missing description: %s" post.file)
@@ -21,6 +25,18 @@ for post in projects do
     check (html.Contains rendered) "Description markup lost in embed"
     let detail = File.ReadAllText(Path.Combine(output, post.link.TrimStart('/')))
     check (detail.Contains rendered && detail.Contains post.content) "Detail introduction or body lost"
+    match post.status with
+    | Some status ->
+        let key, label = Postloader.statusInfo status
+        let marker = "data-project-status=\"" + key + "\""
+        check (html.Contains marker && html.Contains label) "Project status must be visible in previews"
+        let hero = Regex.Match(detail, "<section class=\"hero.*?</section>", RegexOptions.Singleline).Value
+        check (not (hero.Contains marker)) "Status must be on the card, not beside the page title"
+        let cardStart = detail.IndexOf("class=\"card article\"")
+        check (cardStart >= 0 && detail.IndexOf(marker, cardStart) > cardStart) "Detail card must contain its status label"
+        let title = Regex.Match(html, "<h3.*?</h3>", RegexOptions.Singleline).Value
+        check (not (title.Contains marker)) "Preview status must not be inside the title"
+    | None -> check (not (html.Contains("data-project-status"))) "Unspecified project status must not add a preview badge"
     match post.thumbnail with
     | Some src ->
         check (File.Exists(Path.Combine(output, src.TrimStart('/')))) ("Missing thumbnail: " + src)

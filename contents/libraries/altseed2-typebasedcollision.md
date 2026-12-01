@@ -2,6 +2,7 @@
 layout: post
 title: Altseed2.TypeBasedCollision
 published: 2021-5-5
+status: released
 tags: library,altseed2,csharp
 description: Altsees2.TypeBasedCollision は、型をキーとして衝突対象の管理を平易かつ高速に行うための Altseed2 拡張ライブラリです。
 ---

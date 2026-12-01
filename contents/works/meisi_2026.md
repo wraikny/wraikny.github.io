@@ -2,15 +2,31 @@
 layout: post
 title: ロゴ・名刺デザイン
 published: 2026-11-23
+status: completed
 tags: work,design
 systemTags: thumbnail-trim
 thumbnail: /images/works/meisi/wraikny_meisi_photo.jpg
 description: [Affinity](https://www.affinity.studio/ja_jp) を利用したデザイン制作です。
 ---
 
-各種SNS向けにも使用するロゴデザイン、及び名刺のデザインを新規に作成しました。
+### 概要と現在の状態
+
+各種SNS向けにも使用するロゴデザイン、及び名刺のデザインを新規に作成しました。制作・印刷を終えた作品です。
+
+### 担当・制作内容
+
+- 担当：ロゴと名刺のデザイン。
+- 使用ツール：[Affinity](https://www.affinity.studio/ja_jp)。
+- 利用先：各種SNSのロゴ画像と、印刷した名刺。
+- 印刷：[小さな箔押し工房 LEDA\[レダ\]](https://leda.jp/)様へ依頼しました。
+
+### 公開先
+
+[完成した名刺の投稿（Instagram）](https://www.instagram.com/p/DgPWMX3vtRb/)と、以下の画像・制作画面で仕上がりを確認できます。
 
 <!--more-->
+
+### 制作画像
 
 <p>
     <img src="/images/wraikny/wraikny_logo_icon.jpg" width="560" class="has-image-centered">

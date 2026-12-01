@@ -2,6 +2,7 @@
 layout: post
 title: Drops
 published: 2017-11-4
+status: released
 tags: game,archived,altseed,csharp
 thumbnail: /images/games/drops/drops_title.jpg
 description: カラフルできれいです。 大きくなったり小さくなったりします。

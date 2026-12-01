@@ -7,6 +7,15 @@ open System
 open System.IO
 open Markdig
 
+type ProjectStatus = Active | Released | Completed | Finished | Archived
+
+let statusInfo = function
+    | Active -> "active", "active"
+    | Released -> "released", "released"
+    | Completed -> "completed", "completed"
+    | Finished -> "finished", "finished"
+    | Archived -> "archived", "archived"
+
 type Post = {
     file: string
     link : string
@@ -15,6 +24,7 @@ type Post = {
     published: DateTime option
     tags: string list
     systemTags: string list
+    status: ProjectStatus option
     content: string
     summary: string
     thumbnail: string option
@@ -59,6 +69,18 @@ let private getContent (fileContent : string) link =
 
 let private trimString (str : string) =
     str.Trim().TrimEnd('"').TrimStart('"')
+
+let parseStatus value =
+    value
+    |> Option.bind (fun value ->
+        match (trimString value).ToLowerInvariant() with
+        | "" -> None
+        | "active" -> Some Active
+        | "released" -> Some Released
+        | "completed" -> Some Completed
+        | "finished" -> Some Finished
+        | "archived" -> Some Archived
+        | unknown -> invalidArg "status" ("Unknown project status: " + unknown))
 
 let parseSystemTags config =
     config
@@ -127,6 +149,7 @@ let private loadFile directories n =
           published = published
           tags = tags
           systemTags = parseSystemTags config
+          status = config |> Map.tryFind "status" |> parseStatus
           content = content
           summary = summary
           thumbnail = thumbnail
