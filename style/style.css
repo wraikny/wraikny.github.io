@@ -85,7 +85,7 @@ code {
 .article-meta-row .project-status { margin-right: -2rem; }
 .embed-meta-row .project-status { margin-right: -.5rem; }
 .project-status-active { background: #3273dc; }
-.project-status-released { background: #24704f; }
+.project-status-released { background: #648c24; }
 .project-status-completed { background: #287b83; }
 .project-status-archived { background: #665347; }
 
