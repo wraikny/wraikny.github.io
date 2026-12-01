@@ -81,7 +81,7 @@ let layoutWith (showNavBar: bool) (noIndex: bool) (ctx : SiteContents) active bo
                 |> Option.defaultValue ""
             )]
             link [Rel "icon"; Type "image/vnd.microsoft.icon"; Href "/images/favicon/wraikny_favicon.ico"]
-            link [Rel "stylesheet"; Href "https://use.fontawesome.com/releases/v5.5.0/css/all.css"]
+            link [Rel "stylesheet"; Href "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"]
 
             link [ Rel "preconnect"; Href "https://fonts.googleapis.com" ]
             link [ Rel "preconnect"; Href "https://fonts.gstatic.com"; CrossOrigin "" ]

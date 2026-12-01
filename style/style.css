@@ -147,7 +147,7 @@ code {
 .about-card-more { margin-top: auto; color: #205bbc; }
 
 .about-dialog {
-  width: min(52rem, calc(100% - 2rem));
+  width: min(76rem, calc(100% - 2rem));
   max-width: none;
   max-height: calc(100dvh - 2rem);
   margin: auto;
@@ -159,13 +159,60 @@ code {
   color: #363636;
   background: white;
   overflow-wrap: anywhere;
+  scrollbar-width: none;
 }
+.about-dialog::-webkit-scrollbar,
+.about-detail .content::-webkit-scrollbar { display: none; }
 .about-dialog:not([open]) { display: none; }
 .about-dialog::backdrop { background: #0009; }
-.about-dialog-close { display: block; margin: 0 0 1rem auto; }
-.about-detail .content { overflow-x: auto; }
+.about-dialog-close {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0 0 1rem auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f0f1f3;
+  font-size: 1.25rem;
+}
+.about-dialog-close:hover { background: #e3e6eb; }
+.about-detail .content { overflow-x: auto; scrollbar-width: none; }
 .about-detail img { max-width: 100%; height: auto; }
 .about-modal-open { overflow: hidden; }
+.about-detail .content tbody tr:nth-child(even) { background: #f2f3f5; }
+.about-detail .content tbody tr.skill-linked-row { cursor: pointer; }
+.about-detail .content tbody tr.skill-linked-row:hover,
+.about-detail .content tbody tr.skill-linked-row:focus-within { background: #e4efff; }
+
+.about-profile {
+  grid-column: 1 / -1;
+  padding: 2rem;
+  border: 1px solid #dbdbdb;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px #00000012;
+}
+.profile-layout { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; }
+.about-profile .profile-avatar { width: 12rem; height: 12rem; object-fit: contain; border-radius: 1rem; }
+.profile-intro { min-width: 0; }
+.profile-name { font-size: 2rem; font-weight: bold; }
+.profile-socials { display: flex; gap: .75rem; margin: 1.25rem 0; }
+.profile-socials a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: #f2f3f5;
+  color: #363636;
+  font-size: 1.5rem;
+}
+.profile-socials a:hover { color: #205bbc; background: #e4efff; }
+.profile-updated { color: #666; font-size: .875rem; }
 
 .site-footer {
   margin-top: 3rem;
@@ -180,10 +227,26 @@ code {
   gap: 1rem;
 }
 .skill-detail-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 2rem;
-  min-height: 2rem;
-  font-size: 1.25rem;
+  color: inherit;
 }
+.skill-detail-link:hover { text-decoration: underline; }
+.skill-preview {
+  position: fixed;
+  margin: 0;
+  width: 20rem;
+  max-width: calc(100vw - 1.5rem);
+  max-height: calc(100dvh - 1.5rem);
+  padding: 1rem;
+  border: 1px solid #d6dce5;
+  border-radius: 8px;
+  background: white;
+  color: #363636;
+  box-shadow: 0 6px 24px #0003;
+  font-size: .875rem;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  scrollbar-width: none;
+}
+.skill-preview[hidden] { display: none; }
+.skill-preview img { display: block; width: 100%; max-height: 8rem; object-fit: contain; margin-bottom: .75rem; }
+.skill-preview p { margin-top: .5rem; }

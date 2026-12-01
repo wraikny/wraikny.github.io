@@ -3,7 +3,7 @@
   const container = document.querySelector('.about-sections');
   if (!container) return;
   const dialogs = new Map();
-  container.querySelectorAll('.about-section').forEach(section => {
+  container.querySelectorAll('.about-section:not(.about-profile)').forEach(section => {
     const button = section.querySelector('.about-card');
     const detail = section.querySelector('.about-detail');
     const dialog = document.createElement('dialog');
@@ -17,7 +17,12 @@
     const close = document.createElement('button');
     close.type = 'button';
     close.className = 'button about-dialog-close';
-    close.textContent = '閉じる';
+    close.setAttribute('aria-label', '閉じる');
+    close.title = '閉じる';
+    const closeIcon = document.createElement('i');
+    closeIcon.className = 'fas fa-times';
+    closeIcon.setAttribute('aria-hidden', 'true');
+    close.append(closeIcon);
     close.autofocus = true;
     close.addEventListener('click', () => dialog.close());
     dialog.append(close, detail);
@@ -58,6 +63,97 @@
     button.hidden = false;
   });
   container.classList.add('about-enhanced');
+  const previews = JSON.parse(document.getElementById('skill-previews').textContent);
+  container.querySelectorAll('.skill-detail-link').forEach(link => {
+    const row = link.closest('tr');
+    const dialog = link.closest('dialog');
+    if (!row || !dialog) return;
+    row.classList.add('skill-linked-row');
+    row.addEventListener('click', event => {
+      if (!event.target.closest('a, button') && !window.getSelection().toString()) link.click();
+    });
+    const data = previews[link.getAttribute('href')];
+    if (!data) return;
+    const preview = document.createElement('div');
+    preview.className = 'skill-preview';
+    preview.id = `skill-preview-${container.querySelectorAll('.skill-preview').length}`;
+    preview.setAttribute('role', 'tooltip');
+    preview.setAttribute('popover', 'manual');
+    preview.hidden = true;
+    if (data.thumbnail) {
+      const image = document.createElement('img');
+      image.src = data.thumbnail;
+      image.alt = '';
+      image.loading = 'lazy';
+      preview.append(image);
+    }
+    const title = document.createElement('strong');
+    title.textContent = data.title;
+    const summary = document.createElement('p');
+    summary.textContent = data.summary;
+    preview.append(title, summary);
+    dialog.append(preview);
+    let timer;
+    let dismissed = false;
+    const hide = () => {
+      clearTimeout(timer);
+      if (preview.hidePopover) preview.hidePopover();
+      preview.hidden = true;
+      link.removeAttribute('aria-describedby');
+    };
+    const show = () => {
+      clearTimeout(timer);
+      if (dismissed || !dialog.open) return;
+      dialog.querySelectorAll('.skill-preview').forEach(other => {
+        if (other !== preview) {
+          if (other.hidePopover) other.hidePopover();
+          other.hidden = true;
+        }
+      });
+      preview.hidden = false;
+      if (preview.showPopover) preview.showPopover();
+      link.setAttribute('aria-describedby', preview.id);
+      const rect = row.getBoundingClientRect();
+      const box = preview.getBoundingClientRect();
+      preview.style.left = `${Math.max(12, Math.min(rect.left, innerWidth - box.width - 12))}px`;
+      preview.style.top = `${rect.bottom + box.height + 8 < innerHeight ? rect.bottom + 8 : Math.max(12, rect.top - box.height - 8)}px`;
+    };
+    const scheduleHide = () => { clearTimeout(timer); timer = setTimeout(hide, 180); };
+    row.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'mouse') return;
+      dismissed = false;
+      clearTimeout(timer);
+      timer = setTimeout(show, 250);
+    });
+    row.addEventListener('pointerleave', scheduleHide);
+    preview.addEventListener('pointerenter', () => clearTimeout(timer));
+    preview.addEventListener('pointerleave', scheduleHide);
+    link.addEventListener('focus', () => {
+      dismissed = false;
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (document.activeElement === link) show();
+      }));
+    });
+    link.addEventListener('blur', hide);
+    dialog.addEventListener('scroll', hide);
+    dialog.addEventListener('close', hide);
+    window.addEventListener('resize', hide);
+    dialog.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !preview.hidden) {
+        event.preventDefault();
+        event.stopPropagation();
+        dismissed = true;
+        hide();
+      }
+    });
+    dialog.addEventListener('cancel', event => {
+      if (!preview.hidden) {
+        event.preventDefault();
+        dismissed = true;
+        hide();
+      }
+    });
+  });
   const openHash = () => {
     let id;
     try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }

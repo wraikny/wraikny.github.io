@@ -3,6 +3,7 @@
 
 open System.IO
 open System.Text.RegularExpressions
+open System.Text.Json
 
 let check condition message = if not condition then failwith message
 for count in [ 0; 1; 9; 10; 11; 50; 101 ] do
@@ -44,7 +45,10 @@ let source = context.TryGetValues<Singlepageloader.SinglePage>() |> Option.get |
 let _, aboutSections = AboutSections.split source.content
 for section in aboutSections do
     check (about.Contains(section.Content)) ("About content lost: " + section.Title)
-check (Regex.Matches(about, "class=\"about-card\"").Count = aboutSections.Length) "Missing About card"
+check (Regex.Matches(about, "class=\"about-card\"").Count = aboutSections.Length - 1) "Profile must be a large visible card"
+check (about.Contains("class=\"about-section about-profile\"")) "Missing profile card"
+for brand in [ "x-twitter"; "instagram"; "github" ] do
+    check (about.Contains("fa-brands fa-" + brand)) ("Missing profile social icon: " + brand)
 check (not (about.Contains("Googleアナリティクスサービス利用規約"))) "Privacy policy should live on its own page"
 let privacy = File.ReadAllText(Path.Combine(root, "_public/privacy-policy/index.html"))
 check (privacy.Contains("Googleアナリティクスサービス利用規約")) "Privacy policy content missing"
@@ -52,6 +56,12 @@ let skills = aboutSections |> List.find (fun section -> section.Id = "skills")
 check (Regex.Matches(skills.Content, "<table>").Count = 3) "Skills must have one personal and two work tables"
 for link in Regex.Matches(skills.Content, "class=\"skill-detail-link\" href=\"([^\"]+)\"") do
     check (File.Exists(Path.Combine(root, "_public", link.Groups[1].Value.TrimStart('/')))) "Broken skill detail link"
+check (not (skills.Content.Contains("fa-info-circle"))) "Skills should link the overview text, not an icon"
+let json = Regex.Match(about, "<script[^>]*id=\"skill-previews\"[^>]*>(.*?)</script>", RegexOptions.Singleline)
+check json.Success "Missing skill preview data"
+let previews = JsonDocument.Parse(json.Groups[1].Value)
+check (previews.RootElement.EnumerateObject() |> Seq.length = 7) "Missing linked-page previews"
+previews.Dispose()
 for path in Directory.GetFiles(Path.Combine(root, "_public"), "*.html", SearchOption.AllDirectories) do
     let html = File.ReadAllText path
     check (html.Contains("class=\"site-footer\"") && html.Contains("href=\"/privacy-policy/\"")) ("Missing common footer: " + path)
