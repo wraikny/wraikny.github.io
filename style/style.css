@@ -43,8 +43,7 @@ code {
   border-top-left-radius: inherit;
   border-top-right-radius: inherit;
 }
-.article-meta-row,
-.embed-meta-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.article-meta-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
 .article .article-title { margin-bottom: .75rem; }
 .article-meta-row { margin-bottom: 1.5rem; }
 .article-meta-row .article-subtitle {
@@ -61,7 +60,6 @@ code {
   white-space: nowrap;
 }
 .pinned-card .article-meta-row { margin-bottom: 0; }
-.embed-meta-row { margin-bottom: .75rem; }
 .project-status {
   position: relative;
   z-index: 1;
@@ -82,7 +80,6 @@ code {
 }
 .project-status i { color: inherit; margin-right: .375rem; }
 .article-meta-row .project-status { margin-right: -2rem; }
-.embed-meta-row .project-status { margin-right: -.5rem; }
 .project-status-active { background: #1561db; }
 .project-status-released { background: #08c03f; }
 .project-status-completed { background: #03c3d4; }
@@ -393,6 +390,7 @@ code {
 .skill-detail-link:hover { text-decoration: underline; }
 .skill-preview {
   position: fixed;
+  z-index: 2;
   margin: 0;
   width: 20rem;
   max-width: calc(100vw - 1.5rem);
