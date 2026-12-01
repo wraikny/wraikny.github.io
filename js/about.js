@@ -31,11 +31,15 @@
     dialog.append(header, detail);
     section.append(dialog);
     const open = () => {
+      const root = document.documentElement;
+      if (!root.classList.contains('about-modal-open')) {
+        root.style.setProperty('--about-scrollbar-width', `${innerWidth - root.clientWidth}px`);
+        root.classList.add('about-modal-open');
+      }
       container.querySelectorAll('dialog[open]').forEach(other => {
         if (other !== dialog) other.close();
       });
       if (!dialog.open) dialog.showModal();
-      document.documentElement.classList.add('about-modal-open');
       dialog.dispatchEvent(new Event('about:open'));
     };
     button.addEventListener('click', open);
@@ -60,6 +64,7 @@
     dialog.addEventListener('close', () => {
       if (!container.querySelector('dialog[open]')) {
         document.documentElement.classList.remove('about-modal-open');
+        document.documentElement.style.removeProperty('--about-scrollbar-width');
         button.focus({ preventScroll: true });
       }
     });

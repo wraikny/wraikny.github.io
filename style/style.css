@@ -201,7 +201,20 @@ code {
 .about-dialog-close:hover { background: #e3e6eb; }
 .about-detail .content { overflow-x: auto; scrollbar-width: none; }
 .about-detail img { max-width: 100%; height: auto; }
-.about-modal-open { overflow: hidden; }
+.about-modal-open {
+  overflow: hidden;
+  scrollbar-gutter: auto;
+}
+.about-modal-open body { padding-right: var(--about-scrollbar-width, 0px); }
+/* Keep foreground geometry while letting full-bleed backgrounds and the
+   dialog backdrop cover the former scrollbar area. */
+.about-modal-open body > .navbar,
+.about-modal-open .site-main > .hero,
+.about-modal-open .site-footer {
+  margin-right: calc(-1 * var(--about-scrollbar-width, 0px));
+  padding-right: var(--about-scrollbar-width, 0px);
+}
+.about-modal-open .site-footer { padding-right: calc(1.5rem + var(--about-scrollbar-width, 0px)); }
 .about-detail .content tbody tr:nth-child(even) { background: #f2f3f5; }
 .about-detail .content tbody tr.skill-linked-row { cursor: pointer; }
 .about-detail .content tbody tr.skill-linked-row:hover,
