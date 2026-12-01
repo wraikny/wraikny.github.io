@@ -12,13 +12,13 @@ wraikny (pron./読み方: \[reini/れいにー\])
 
 | 概要 | 使用技術 |
 | --- | --- |
-| 2Dゲーム実装（RouteTiles） <a class="skill-detail-link" href="/games/routetiles.html" aria-label="RouteTilesの詳細" title="RouteTilesの詳細"><span aria-hidden="true">ⓘ</span></a> | F#、Altseed2 |
-| 汎用ライブラリ実装（EffFs） <a class="skill-detail-link" href="/libraries/efffs.html" aria-label="EffFsの詳細" title="EffFsの詳細"><span aria-hidden="true">ⓘ</span></a> | F# |
-| Discord bot実装（Wraindrop Bot） <a class="skill-detail-link" href="/works/wraindropbot.html" aria-label="Wraindrop Botの詳細" title="Wraindrop Botの詳細"><span aria-hidden="true">ⓘ</span></a> | F#、DSharpPlus、SQLite |
-| REST API・DBサーバー（Simple Rankings Server） <a class="skill-detail-link" href="/libraries/simple-rankings-server.html" aria-label="Simple Rankings Serverの詳細" title="Simple Rankings Serverの詳細"><span aria-hidden="true">ⓘ</span></a> | F#、Suave、Dapper、SQLite |
-| 2Dゲームエンジン Altseed2（チーム開発） <a class="skill-detail-link" href="/libraries/altseed2.html" aria-label="Altseed2の詳細" title="Altseed2の詳細"><span aria-hidden="true">ⓘ</span></a> | C#、C++ |
-| ゲーム開発向けライブラリ（AwaitableCoroutine） <a class="skill-detail-link" href="/libraries/awaitablecoroutine.html" aria-label="AwaitableCoroutineの詳細" title="AwaitableCoroutineの詳細"><span aria-hidden="true">ⓘ</span></a> | C# |
-| Altseed2向けライブラリ（Altseed2.BoxUI） <a class="skill-detail-link" href="/libraries/altseed2-boxui.html" aria-label="Altseed2.BoxUIの詳細" title="Altseed2.BoxUIの詳細"><span aria-hidden="true">ⓘ</span></a> | C# |
+| 2Dゲーム実装（RouteTiles） <a class="skill-detail-link" href="/games/routetiles.html" aria-label="RouteTilesの詳細" title="RouteTilesの詳細"><i class="fas fa-info-circle" aria-hidden="true"></i></a> | F#、Altseed2 |
+| 汎用ライブラリ実装（EffFs） <a class="skill-detail-link" href="/libraries/efffs.html" aria-label="EffFsの詳細" title="EffFsの詳細"><i class="fas fa-info-circle" aria-hidden="true"></i></a> | F# |
+| Discord bot実装（Wraindrop Bot） <a class="skill-detail-link" href="/works/wraindropbot.html" aria-label="Wraindrop Botの詳細" title="Wraindrop Botの詳細"><i class="fas fa-info-circle" aria-hidden="true"></i></a> | F#、DSharpPlus、SQLite |
+| REST API・DBサーバー（Simple Rankings Server） <a class="skill-detail-link" href="/libraries/simple-rankings-server.html" aria-label="Simple Rankings Serverの詳細" title="Simple Rankings Serverの詳細"><i class="fas fa-info-circle" aria-hidden="true"></i></a> | F#、Suave、Dapper、SQLite |
+| 2Dゲームエンジン Altseed2（チーム開発） <a class="skill-detail-link" href="/libraries/altseed2.html" aria-label="Altseed2の詳細" title="Altseed2の詳細"><i class="fas fa-info-circle" aria-hidden="true"></i></a> | C#、C++ |
+| ゲーム開発向けライブラリ（AwaitableCoroutine） <a class="skill-detail-link" href="/libraries/awaitablecoroutine.html" aria-label="AwaitableCoroutineの詳細" title="AwaitableCoroutineの詳細"><i class="fas fa-info-circle" aria-hidden="true"></i></a> | C# |
+| Altseed2向けライブラリ（Altseed2.BoxUI） <a class="skill-detail-link" href="/libraries/altseed2-boxui.html" aria-label="Altseed2.BoxUIの詳細" title="Altseed2.BoxUIの詳細"><i class="fas fa-info-circle" aria-hidden="true"></i></a> | C# |
 | REST APIサーバー | Rust |
 | 習作としての簡単なCLIゲーム・GUIアプリケーション | Rust |
 
