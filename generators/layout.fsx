@@ -192,6 +192,14 @@ let externalSourceName (url: string) =
     | _ -> host
 
 let private postLayoutWithThumbnail thumbnailStyle thumbnailFit (useSummary: bool) pinned (post: Postloader.Post) =
+    let thumbnailFit =
+        if useSummary then
+            match List.contains "thumbnail-fit" post.systemTags, List.contains "thumbnail-trim" post.systemTags with
+            | true, true -> invalidArg "systemTags" ("Conflicting thumbnail-fit and thumbnail-trim: " + post.file)
+            | true, false -> Listconfig.Fit
+            | false, true -> Listconfig.Trim
+            | false, false -> thumbnailFit
+        else thumbnailFit
     let pageLink =
         post.externalLink |> Option.defaultValue post.link
 
@@ -280,9 +288,19 @@ let adaptiveGridClass (config: Listconfig.AdaptiveGrid) =
 
 let private postcardsContentWith pinned (config: Listconfig.Config) (posts: #seq<Postloader.Post>) =
     Listconfig.validate config
+    let ordered =
+        if pinned then
+            let rank post =
+                Postloader.pinPriority post
+                |> Option.map (fun priority -> 0, priority)
+                |> Option.defaultValue (1, 0)
+            posts |> Seq.sortWith (fun left right ->
+                match compare (rank left) (rank right) with
+                | 0 -> compare (published right) (published left)
+                | order -> order)
+        else posts |> Seq.sortByDescending published
     let psts =
-        posts
-        |> Seq.sortByDescending published
+        ordered
         |> Seq.toList
         |> List.map (postLayoutWithThumbnail config.Thumbnail config.ThumbnailFit true pinned)
 

@@ -71,6 +71,20 @@ let parseSystemTags config =
         |> Array.toList)
     |> Option.defaultValue []
 
+let pinPriority (post: Post) =
+    post.systemTags
+    |> List.choose (fun tag ->
+        if tag.StartsWith("pinned-", StringComparison.Ordinal) then
+            match Int32.TryParse(tag.Substring(7), Globalization.NumberStyles.AllowLeadingSign, Globalization.CultureInfo.InvariantCulture) with
+            | true, priority -> Some priority
+            | _ -> None
+        else None)
+    |> List.sort
+    |> List.tryHead
+
+let isPinned (post: Post) =
+    List.contains "pinned" post.systemTags || (pinPriority post |> Option.isSome)
+
 let private loadFile directories n =
     let text = File.ReadAllText n
 

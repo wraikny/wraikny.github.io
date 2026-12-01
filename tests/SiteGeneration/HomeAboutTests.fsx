@@ -35,7 +35,9 @@ let context =
     |> Singlepageloader.loader root
     |> Aboutloader.loader root
 let allPosts = context.TryGetValues<Postloader.Post>() |> Option.get |> Seq.toList
-let pinnedPosts = allPosts |> List.filter (fun post -> List.contains "pinned" post.systemTags) |> List.sortByDescending Layout.published
+let pinnedPosts =
+    allPosts |> List.filter Postloader.isPinned |> List.sortByDescending Layout.published
+    |> List.sortBy (fun post -> Postloader.pinPriority post |> Option.map (fun n -> 0, n) |> Option.defaultValue (1, 0))
 let expected = Index.generate context root ""
 let mutable cardCount = 0
 for index, (path, html) in List.indexed expected do
@@ -59,7 +61,7 @@ for index, (path, html) in List.indexed expected do
             check (not (pinnedGroup.Contains("class=\"tag is-primary\">pinned"))) "System tags must not become public tags"
             let titles = pinnedPosts |> List.map (fun post -> pinnedGroup.IndexOf(post.title))
             check (titles |> List.forall ((<=) 0)) "Pinned group lost a title"
-            check (titles = List.sort titles) "Pinned group must retain publication ordering"
+            check (titles = List.sort titles) "Pinned group must follow priority, then publication ordering"
     else
         check (profileIndex = -1) "Archive pages must not repeat the introductory profile"
         check (pinnedIndex = -1) "Archive pages must not repeat pinned contents"
@@ -77,7 +79,8 @@ let contextWith posts =
     let ctx = SiteContents() |> Globalloader.loader root |> Pageloader.loader root |> Aboutloader.loader root
     posts |> List.iter (fun (post: Postloader.Post) -> ctx.Add post)
     ctx
-let unpinned = allPosts |> List.map (fun post -> { post with systemTags = [] })
+let unpinned = allPosts |> List.map (fun post ->
+    { post with systemTags = post.systemTags |> List.filter (fun tag -> tag <> "pinned" && not (tag.StartsWith("pinned-"))) })
 let normalSection html = Regex.Match(html, "<section class=\"articles\">.*?</section>", RegexOptions.Singleline).Value
 let noPins = Index.generate (contextWith unpinned) root ""
 check (noPins.Length = expected.Length) "Pins changed pagination length"
@@ -92,6 +95,32 @@ check (Regex.Matches(firstPin, "fa-thumbtack").Count = 1 && firstPin.Contains("h
 let publicTagOnly = unpinned |> List.map (fun post -> { post with tags = "pinned" :: post.tags; systemTags = [ "future" ] })
 check (Index.generate (contextWith publicTagOnly) root "" |> List.forall (fun (_, html) -> not (html.Contains("home-pinned")))) "Public or unknown system tags must not pin a post"
 check (Index.generate (contextWith []) root "" |> List.forall (fun (_, html) -> not (html.Contains("home-pinned")))) "Empty contents must not render a pinned group"
+
+let pinFixture title year systemTags =
+    { oldest with title = title; file = "contents/" + title + ".md"; link = "/" + title + ".html"
+                  published = Some (System.DateTime(year, 1, 1)); tags = []; systemTags = systemTags; externalLink = None }
+for tag in [ "pinned-"; "pinned-x"; "pinned-1x"; "pinned- 1"; "pinned-2147483648"; "pinned--2147483649" ] do
+    check (not (Postloader.isPinned (pinFixture "invalid" 2020 [ tag ]))) ("Invalid priority must not pin a post: " + tag)
+check (Postloader.pinPriority (pinFixture "minimum" 2020 [ "pinned--2147483648" ]) = Some System.Int32.MinValue) "Signed Int32 minimum priority must work"
+let orderedFixtures = [
+    pinFixture "unranked" 2026 [ "pinned" ]
+    pinFixture "one-old" 2020 [ "pinned-1" ]
+    pinFixture "zero-old" 2019 [ "pinned-0" ]
+    pinFixture "one-new" 2023 [ "pinned-1" ]
+    pinFixture "zero-new" 2024 [ "pinned-0" ]
+    pinFixture "maximum" 2025 [ "pinned-2147483647" ]
+    pinFixture "negative" 2018 [ "pinned--1" ]
+    pinFixture "multiple" 2017 [ "pinned"; "pinned-4"; "pinned-2" ]
+]
+check (Postloader.pinPriority orderedFixtures[7] = Some 2) "Multiple priorities must use the smallest number"
+let orderedHtml = Index.generate (contextWith orderedFixtures) root "" |> List.head |> snd
+let orderedGroup = Regex.Match(orderedHtml, "<section[^>]*class=\"container home-pinned\".*?</section>", RegexOptions.Singleline).Value
+let expectedOrder = [ "negative"; "zero-new"; "zero-old"; "one-new"; "one-old"; "multiple"; "maximum"; "unranked" ]
+let positions = expectedOrder |> List.map (fun title -> orderedGroup.IndexOf("href=\"/" + title + ".html\""))
+check (positions |> List.forall ((<=) 0)) "Priority pins without plain pinned must be selected"
+check (positions = List.sort positions) "Priority pins must sort numerically, break ties by publication, and put unranked pins last"
+let ordinary = normalSection orderedHtml
+check (ordinary.IndexOf("href=\"/unranked.html\"") < ordinary.IndexOf("href=\"/negative.html\"")) "Pin priority must not reorder the normal list"
 let about = File.ReadAllText(Path.Combine(root, "_public/about.html"))
 check (File.ReadAllText(Path.Combine(root, "_public/about/index.html")) = about) "About alias differs"
 let aboutSections = context.TryGetValues<Aboutloader.Section>() |> Option.get |> Seq.toList

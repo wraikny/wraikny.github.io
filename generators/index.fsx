@@ -26,7 +26,7 @@ let generatePage (ctx : SiteContents) current total posts =
       let pinned =
         ctx.TryGetValues<Postloader.Post>()
         |> Option.defaultValue Seq.empty
-        |> Seq.filter (fun post -> post.systemTags |> List.contains "pinned")
+        |> Seq.filter Postloader.isPinned
         |> Seq.toList
       if not pinned.IsEmpty then Layout.pinnedPostcardsLayout pinned
     Layout.postcardsLayout posts
