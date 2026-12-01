@@ -53,6 +53,7 @@ for index, (path, html) in List.indexed expected do
         check (not (html.Contains("/js/about.js"))) "Home profile must not initialize About modals"
         if not pinnedPosts.IsEmpty then
             check (profileIndex < pinnedIndex && pinnedIndex < html.IndexOf("class=\"articles\"")) "Pinned group must follow Profile and precede the normal list"
+            check (not (pinnedGroup.Contains("Pinned Contents")) && not (pinnedGroup.Contains("aria-labelledby"))) "Pinned group should have no visible heading or dangling heading reference"
             check (pinnedGroup.Contains("card-shape-portrait card-columns-3") && pinnedGroup.Contains("post-list-thumbnail")) "Pinned cards must use the Games layout"
             check (Regex.Matches(pinnedGroup, "fa-thumbtack").Count = pinnedPosts.Length) "Each pinned card needs a thumbtack"
             check (not (pinnedGroup.Contains("class=\"tag is-primary\">pinned"))) "System tags must not become public tags"

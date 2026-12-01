@@ -156,6 +156,10 @@ code {
 .site-banner-content { padding-top: 0; padding-bottom: 0; }
 .site-content-width > .tile.is-parent { padding: 0; }
 
+.home-profile .about-profile { margin-bottom: 0; }
+.home-profile .site-content-width,
+.home-pinned .site-content-width { padding-bottom: 0; }
+
 .about-section {
   min-width: 0;
   margin-bottom: 2rem;

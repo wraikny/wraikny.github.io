@@ -319,9 +319,8 @@ let pinnedPostcardsLayout posts =
             Style = Listconfig.AdaptiveTiles { Listconfig.defaultAdaptiveGrid with Shape = Listconfig.Portrait }
             Thumbnail = Listconfig.AspectRatio (16, 9)
     }
-    section [ Class "container home-pinned"; HtmlProperties.Custom ("aria-labelledby", "home-pinned-title") ] [
+    section [ Class "container home-pinned"; HtmlProperties.Custom ("aria-label", "固定コンテンツ") ] [
         div [ Class "site-content-width" ] [
-            h2 [ Class "title is-4"; Id "home-pinned-title" ] [ !! "Pinned Contents" ]
             postcardsContentWith true config posts
         ]
     ]
