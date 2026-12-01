@@ -3,7 +3,7 @@ layout: post
 title: ロゴ・名刺デザイン
 published: 2026-11-23
 status: completed
-tags: work,design
+tags: work,design,affinity
 systemTags: thumbnail-trim
 thumbnail: /images/works/meisi/wraikny_meisi_photo.jpg
 description: [Affinity](https://www.affinity.studio/ja_jp) を利用したデザイン制作です。

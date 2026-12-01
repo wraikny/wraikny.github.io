@@ -3,7 +3,7 @@ layout: post
 title: Raymarching Cube Shader 
 published: 2018-11-17
 status: completed
-tags: work,vrchat,shader
+tags: work,vrchat,shader,ray-marching
 thumbnail: /images/works/rmcubes/rmcubes-1.jpg
 description: レイマーチングを使用してキューブを描画するシェーダー(Unity)です。
 ---

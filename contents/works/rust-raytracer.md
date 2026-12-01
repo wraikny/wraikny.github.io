@@ -2,7 +2,7 @@
 layout: post
 title: Rust Ray Tracer
 published: 2018-6-23
-tags: work
+tags: work,rust,cg
 thumbnail: /images/works/rust-ray-tracer/result1-3000-20.png
 description: Rustでレイトレーシングを実装しました。
 ---

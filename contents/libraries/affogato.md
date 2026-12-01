@@ -3,7 +3,7 @@ layout: post
 title: Affogato
 published: 2019-10-14
 status: released
-tags: library,fsharp
+tags: library,fsharp,vector
 description: Affogato は F# でのゲームプログラミングを目的とした、SRTP によるベクトル型と、いくつかのアルゴリズムのためのライブラリです。
 ---
 

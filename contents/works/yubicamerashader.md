@@ -1,6 +1,6 @@
 ---
 layout: post
-title: YubiCamera Shader 
+title: YubiCamera Shader
 published: 2022-8-22
 tags: work,vrchat,shader
 thumbnail: /images/works/ghost/yubicamerashader-1.jpg
