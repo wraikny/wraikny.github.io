@@ -165,6 +165,7 @@ code {
   top: .4rem;
   right: .4rem;
   font-size: 1rem;
+  transform: rotate(45deg);
 }
 
 .post-list-grid .article-title {
