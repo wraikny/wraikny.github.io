@@ -8,6 +8,7 @@
 
 #load "./const.fsx"
 #load "./listconfig.fsx"
+#load "../utils/Pagination.fsx"
 
 open Html
 
@@ -115,19 +116,22 @@ let layoutWith (showNavBar: bool) (noIndex: bool) (ctx : SiteContents) active bo
                     ]
                 ]
             yield! bodyCnt
-        ]
+            footer [ Class "site-footer" ] [
+                div [ Class "container site-footer-content" ] [
+                    p [] [ !! (sprintf "© %d wraikny" System.DateTime.UtcNow.Year) ]
+                    a [ Href "/privacy-policy/" ] [ !! "プライバシーポリシー" ]
+                ]
+                script [ Src <| sprintf "//cdnjs.cloudflare.com/ajax/libs/highlight.js/%s/highlight.min.js" highlightjs] []
+                for lang in [ "fsharp"; "csharp" ] do
+                    script [Src <| sprintf "//cdnjs.cloudflare.com/ajax/libs/highlight.js/%s/languages/%s.min.js" highlightjs lang] []
 
-        footer [] [
-            script [ Src <| sprintf "//cdnjs.cloudflare.com/ajax/libs/highlight.js/%s/highlight.min.js" highlightjs] []
-            for lang in [ "fsharp"; "csharp" ] do
-                script [Src <| sprintf "//cdnjs.cloudflare.com/ajax/libs/highlight.js/%s/languages/%s.min.js" highlightjs lang] []
+                script [] [
+                    !! "hljs.highlightAll()"
+                ]
 
-            script [] [
-                !! "hljs.highlightAll()"
+                script [ Type "text/javascript"; Src "/js/navbar_burger.js" ] []
+                script [ Type "text/javascript"; Src "/js/external_a.js" ] []
             ]
-
-            script [ Type "text/javascript"; Src "/js/navbar_burger.js" ] []
-            script [ Type "text/javascript"; Src "/js/external_a.js" ] []
         ]
     ]
 
@@ -267,3 +271,20 @@ let postcardsLayoutWith (config: Listconfig.Config) (posts: #seq<Postloader.Post
 
 let postcardsLayout posts =
     postcardsLayoutWith Listconfig.defaultConfig posts
+
+let pagination current total =
+    nav [ Class "pagination home-pagination"; HtmlProperties.Custom ("aria-label", "記事一覧のページ") ] [
+        if current > 1 then
+            a [ Class "pagination-previous"; Href (Pagination.url (current - 1)); Rel "prev" ] [ !! "前へ" ]
+        if current < total then
+            a [ Class "pagination-next"; Href (Pagination.url (current + 1)); Rel "next" ] [ !! "次へ" ]
+        ul [ Class "pagination-list" ] [
+            for page in 1 .. total do
+                li [] [
+                    a [ Class (if page = current then "pagination-link is-current" else "pagination-link")
+                        Href (Pagination.url page)
+                        HtmlProperties.Custom ("aria-label", sprintf "%dページ目" page)
+                        if page = current then HtmlProperties.Custom ("aria-current", "page") ] [ !! (page.ToString()) ]
+                ]
+        ]
+    ]

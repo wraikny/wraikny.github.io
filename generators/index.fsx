@@ -3,8 +3,7 @@
 
 open Html
 
-let generate' (ctx : SiteContents) (_: string) =
-  let posts = ctx.TryGetValues<Postloader.Post> () |> Option.defaultValue Seq.empty
+let generatePage (ctx : SiteContents) current total posts =
   let siteInfo = ctx.TryGetValue<Globalloader.SiteInfo> ()
   let desc =
     siteInfo
@@ -20,8 +19,19 @@ let generate' (ctx : SiteContents) (_: string) =
       ]
     ]
     Layout.postcardsLayout posts
+    div [ Class "container" ] [
+      div [ Class "column is-10 is-offset-1" ] [ Layout.pagination current total ]
+    ]
   ]
 
 let generate (ctx : SiteContents) (projectRoot: string) (page: string) =
-  generate' ctx page
-  |> Layout.render ctx
+  let pages =
+    ctx.TryGetValues<Postloader.Post> ()
+    |> Option.defaultValue Seq.empty
+    |> Seq.sortByDescending Layout.published
+    |> Seq.toList
+    |> Pagination.pages Pagination.pageSize
+  pages
+  |> List.mapi (fun index posts ->
+      let current = index + 1
+      Pagination.outputPath current, (generatePage ctx current pages.Length posts |> Layout.render ctx))

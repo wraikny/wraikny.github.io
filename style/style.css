@@ -71,3 +71,106 @@ code {
 .post-list-thumbnail-trim img {
   object-fit: cover;
 }
+
+.home-pagination {
+  margin: 1.5rem 0 3rem;
+}
+
+.about-container {
+  padding: 1.5rem;
+}
+
+.about-section {
+  min-width: 0;
+  margin-bottom: 2rem;
+  scroll-margin-top: 1rem;
+}
+
+.about-enhanced {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+@media screen and (min-width: 769px) {
+  .about-enhanced {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.about-enhanced .about-section {
+  margin-bottom: 0;
+}
+
+.about-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  height: 100%;
+  min-height: 15rem;
+  padding: 1.5rem;
+  border: 1px solid #dbdbdb;
+  border-radius: 6px;
+  background: white;
+  color: #363636;
+  box-shadow: 0 2px 8px #00000012;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.about-card[hidden] { display: none; }
+.about-card:hover { border-color: #3273dc; }
+.about-card:focus-visible { outline: 3px solid #3273dc; outline-offset: 3px; }
+.about-card-title { font-size: 1.4rem; font-weight: bold; }
+.about-card-preview {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.about-card-more { margin-top: auto; color: #205bbc; }
+
+.about-dialog {
+  width: min(52rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 1.5rem;
+  border: 0;
+  border-radius: 6px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: #363636;
+  background: white;
+  overflow-wrap: anywhere;
+}
+.about-dialog:not([open]) { display: none; }
+.about-dialog::backdrop { background: #0009; }
+.about-dialog-close { display: block; margin: 0 0 1rem auto; }
+.about-detail .content { overflow-x: auto; }
+.about-detail img { max-width: 100%; height: auto; }
+.about-modal-open { overflow: hidden; }
+
+.site-footer {
+  margin-top: 3rem;
+  padding: 2rem 1.5rem;
+  border-top: 1px solid #dbdbdb;
+  background: #fafafa;
+}
+.site-footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.skill-detail-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  min-height: 2rem;
+  font-size: 1.25rem;
+}

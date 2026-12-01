@@ -98,10 +98,27 @@ Works・Librariesは3列・16:9の枠で `ThumbnailFit = Listconfig.Trim` を指
 | Games | `games.html` | `games/index.html` |
 | Works | `works.html` | `works/index.html` |
 | Libraries | `libraries.html` | `libraries/index.html` |
+| プライバシーポリシー | `privacy-policy.html` | `privacy-policy/index.html` |
 
-`generators/about.fsx` は固定ページ生成処理を再利用し、本文・共通レイアウト・開発時の更新通知を両方の出力で一致させる。`dotnet fsi build.fsx --target Test.Routes` で生成物の存在と内容の一致を検証し、CI の `Check` でも実行する。
+`generators/about.fsx` はAbout専用の生成処理を使い、本文・共通レイアウト・開発時の更新通知を両方の出力で一致させる。`dotnet fsi build.fsx --target Test.Routes` で生成物の存在と内容の一致を検証し、CI の `Check` でも実行する。
 
-開発用 watch サーバーも `about`、`articles`、`games`、`works`、`libraries` の各ページについて、末尾スラッシュの有無の両方を対応する `index.html` に対応付け、公開時と同じ内容を表示する。回帰テストでは5ページすべての出力を比較する。
+## Homeのページ化とAboutのカード表示
+
+Homeは公開日降順の一覧を1ページ10件に分割する。1ページ目は `/`、2ページ目以降は `/page/2/` のようなURLに出力する。`utils/Pagination.fsx` で件数とURLを定義し、Fornaxの `MultipleFiles` で必要なページだけを生成する。記事が0件でもHomeは生成し、記事数が増えてもページ数の固定上限は設けない。ページ移動は通常のリンクなのでJavaScript不要。開発サーバーも `/page/2/` と `/page/2` に対応する。
+
+Aboutは `contents/about.md` から生成されたHTMLを `##` 見出し単位で分割する。URLは `/about`、`/about/`、`/about.html` を維持し、見出し・小見出しへのアンカーも利用できる。
+
+SkillsのPersonal devは「概要／使用技術」の表とし、詳細ページが存在する項目の概要名の横にinfoアイコンのリンクを付ける。For workは「プログラミング言語（言語／期間／用途）」と「開発内容（開発したもの／期間／使用技術）」の2表に分ける。期間の既存情報を維持し、未記載は「—」とする。
+
+プライバシーポリシーは `contents/privacy-policy.md` に分離し、`/privacy-policy/`（`/privacy-policy`、`/privacy-policy.html` も対応）で通常表示する。共通フッターにCopyrightとポリシーへのリンクを表示し、Home・About・記事・資料ページから移動できる。
+
+JavaScript対応環境ではPC（769px以上）3列、スマートフォン（768px以下）1列のカードを表示する。カードの省略表示は見出しと本文冒頭160文字以内、最大4行とし、「詳しく見る」から全文を読める。画像・表・リストはモーダル内で元の内容を維持する。省略表示の文字量は今後調整可能。
+
+モーダルは標準の `dialog` を使用し、閉じるボタン・Esc・背景クリックで閉じる。開くと閉じるボタンへフォーカスし、閉じるとカードへ戻す。Tab移動はモーダル内に制限し、長い本文はモーダル内でスクロールする。JavaScript無効・`dialog` 未対応環境では全セクションを通常表示する。同じ本文DOMをモーダルへ移動し、全文の二重管理を避ける。資料ページは従来の固定ページ生成のまま。
+
+`Test.HomeAbout` は分割境界、全記事の収録、生成URL、About本文とアンカー用IDの保持を検証し、`Check` に含める。画面とモーダル操作は320・390・768・1024・1440px、およびJavaScript無効時に確認する。
+
+開発用 watch サーバーも `about`、`articles`、`games`、`works`、`libraries`、`privacy-policy` の各ページについて、末尾スラッシュの有無の両方を対応する `index.html` に対応付け、公開時と同じ内容を表示する。回帰テストでは6ページすべての出力を比較する。
 
 ## 開発時のファイル監視
 

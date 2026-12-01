@@ -10,46 +10,51 @@ wraikny (pron./読み方: \[reini/れいにー\])
 
 ### Personal dev
 
-- F#
-  - Altseed2 を利用した2Dゲーム実装
-  - 汎用ライブラリ実装
-  - Discord bot 実装
-  - REST API ・ DB サーバー
-- C#
-  - 2Dゲームエンジン Altseed2 (チーム開発)
-  - ゲーム開発向けのライブラリ実装
-  - Altseed2 向けライブラリ実装
-- Rust
-  - REST API サーバー
-  - 習作として、簡単な CLI ゲーム / GUI アプリケーション
-- C++
-  - 2Dゲームエンジン Altseed2
+| 概要 | 使用技術 |
+| --- | --- |
+| 2Dゲーム実装（RouteTiles） <a class="skill-detail-link" href="/games/routetiles.html" aria-label="RouteTilesの詳細" title="RouteTilesの詳細"><span aria-hidden="true">ⓘ</span></a> | F#、Altseed2 |
+| 汎用ライブラリ実装（EffFs） <a class="skill-detail-link" href="/libraries/efffs.html" aria-label="EffFsの詳細" title="EffFsの詳細"><span aria-hidden="true">ⓘ</span></a> | F# |
+| Discord bot実装（Wraindrop Bot） <a class="skill-detail-link" href="/works/wraindropbot.html" aria-label="Wraindrop Botの詳細" title="Wraindrop Botの詳細"><span aria-hidden="true">ⓘ</span></a> | F#、DSharpPlus、SQLite |
+| REST API・DBサーバー（Simple Rankings Server） <a class="skill-detail-link" href="/libraries/simple-rankings-server.html" aria-label="Simple Rankings Serverの詳細" title="Simple Rankings Serverの詳細"><span aria-hidden="true">ⓘ</span></a> | F#、Suave、Dapper、SQLite |
+| 2Dゲームエンジン Altseed2（チーム開発） <a class="skill-detail-link" href="/libraries/altseed2.html" aria-label="Altseed2の詳細" title="Altseed2の詳細"><span aria-hidden="true">ⓘ</span></a> | C#、C++ |
+| ゲーム開発向けライブラリ（AwaitableCoroutine） <a class="skill-detail-link" href="/libraries/awaitablecoroutine.html" aria-label="AwaitableCoroutineの詳細" title="AwaitableCoroutineの詳細"><span aria-hidden="true">ⓘ</span></a> | C# |
+| Altseed2向けライブラリ（Altseed2.BoxUI） <a class="skill-detail-link" href="/libraries/altseed2-boxui.html" aria-label="Altseed2.BoxUIの詳細" title="Altseed2.BoxUIの詳細"><span aria-hidden="true">ⓘ</span></a> | C# |
+| REST APIサーバー | Rust |
+| 習作としての簡単なCLIゲーム・GUIアプリケーション | Rust |
+
 
 ### For work
 
 期間は目安です。
 並行して開発を行っている場合が多いため、フルコミットしている期間ではありません。
 
-- OCaml
-  - ライブラリ開発 (2年+)
-  - REST APIサーバ開発 (2年+)
-- TypeScript
-  - Webフロントエンド開発 (4年+)
-  - REST APIサーバ開発 (3年+)
-- React Native を利用したモバイルアプリケーション開発 (4年+)
-  - TypeScript
-  - Android (Java, Kotlin)
-  - iOS (Swift)
-- C# (少し)
-- SQL (2年+)
-  - SQLite
-  - PostgreSQL
-- Cloudflare (1年+)
-  - Cloudflare Worker
-  - Cloudflare D1
-- CI/CD
-  - GitHub Actions
-- Docker
+#### プログラミング言語
+
+| 言語 | 期間 | 用途 |
+| --- | --- | --- |
+| OCaml | 2年+ | ライブラリ・REST APIサーバー開発 |
+| TypeScript | 4年+ | Webフロントエンド・REST APIサーバー・モバイルアプリ開発 |
+| Java | — | Androidアプリ開発 |
+| Kotlin | — | Androidアプリ開発 |
+| Swift | — | iOSアプリ開発 |
+| C# | 少し | — |
+| SQL | 2年+ | SQLite・PostgreSQLを利用した開発 |
+
+#### 開発内容
+
+| 開発したもの | 期間 | 使用技術 |
+| --- | --- | --- |
+| ライブラリ | 2年+ | OCaml |
+| REST APIサーバー | 2年+ | OCaml |
+| Webフロントエンド | 4年+ | TypeScript |
+| REST APIサーバー | 3年+ | TypeScript |
+| モバイルアプリケーション | 4年+ | React Native、TypeScript、Android（Java・Kotlin）、iOS（Swift） |
+| データベースを利用した開発 | 2年+ | SQL、SQLite、PostgreSQL |
+| Cloudflareを利用した開発 | 1年+ | Cloudflare Workers、Cloudflare D1 |
+| CI/CD | — | GitHub Actions |
+| コンテナを利用した開発 | — | Docker |
+
+期間・用途が未記載の項目は「—」としています。
 
 ## Brief History
 
@@ -100,16 +105,3 @@ wraikny (pron./読み方: \[reini/れいにー\])
 - [フリーゲーム夢現](https://freegame-mugen.jp/cms/mt-cp.fcgi?__mode=view&blog_id=1&id=4393)
 - [Scrapbox](https://scrapbox.io/wraikny/)
 - [AmusementCreators](https://www.amusement-creators.info/authors/wraikny/)
-
-## プライバシーポリシー
-
-当サイトでは、Googleによるアクセス解析ツール「Googleアナリティクス」を使用しています。
-このGoogleアナリティクスはデータの収集のためにCookieを使用しています。
-このデータは匿名で収集されており、個人を特定するものではありません。
-
-この機能はCookieを無効にすることで収集を拒否することが出来ますので、お使いのブラウザの設定をご確認ください。
-この規約に関しての詳細は
-[Googleアナリティクスサービス利用規約](https://marketingplatform.google.com/about/analytics/terms/jp/)
-のページや
-[Googleポリシーと規約ページ](https://policies.google.com/technologies/ads?hl=ja)
-をご覧ください。
