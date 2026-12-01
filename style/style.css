@@ -429,15 +429,17 @@ code {
 /* Site theme: keep Bulma overrides together and layout rules above unchanged. */
 :root {
   color-scheme: dark;
-  --site-canvas: #0b1423;
+  --site-canvas: #0d1320;
   --site-text: #edf2fa;
   --site-muted: #b9c6d8;
-  --site-link: #8dd9ee;
-  --site-link-hover: #c5f2ff;
-  --site-border: rgba(206, 227, 255, .18);
-  --site-surface: rgba(255, 255, 255, .07);
-  --site-solid-surface: #18283c;
-  --site-raised-surface: #20344c;
+  --site-link: #b2d5ed;
+  --site-link-hover: #e1e4fb;
+  --site-border: rgba(202, 216, 240, .19);
+  --site-surface: rgba(232, 238, 255, .065);
+  --site-solid-surface: #1c2638;
+  --site-raised-surface: #29364b;
+  --site-focus: #d9cdf4;
+  --site-iridescent-edge: linear-gradient(120deg, #83c8bd, #9099d3 22%, #c5a4cf 42%, #d7aabb 57%, #dbca9c 74%, #9dceb3 90%, #83c8bd);
   --site-glass-blur: 12px;
 }
 
@@ -450,9 +452,10 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 8% 0%, rgba(40, 112, 130, .32), transparent 55%),
-    radial-gradient(ellipse at 100% 38%, rgba(75, 80, 145, .23), transparent 60%),
-    linear-gradient(155deg, #101e30, var(--site-canvas) 65%, #101c2b);
+    radial-gradient(ellipse at 8% 0%, rgba(55, 116, 112, .18), transparent 55%),
+    radial-gradient(ellipse at 100% 30%, rgba(112, 91, 143, .16), transparent 60%),
+    radial-gradient(ellipse at 35% 100%, rgba(153, 127, 92, .06), transparent 55%),
+    linear-gradient(155deg, #141e2d, var(--site-canvas) 65%, #151c2b);
 }
 
 .card,
@@ -500,6 +503,8 @@ a,
 a:hover,
 a:focus-visible,
 .content a:hover strong { color: var(--site-link-hover); }
+.article-link .article-title { color: var(--site-link); }
+.article-link:hover .article-title { color: var(--site-link-hover); }
 .article-meta-row .article-subtitle,
 .profile-reading,
 .profile-updated,
@@ -559,10 +564,44 @@ a.navbar-item.is-active {
   background: var(--site-solid-surface);
   color: var(--site-muted);
 }
+.article-link:hover { outline-color: var(--site-link); }
 .about-card:hover { border-color: var(--site-link); }
-.about-card::after { border-bottom-color: #477d9c; }
+.about-card::after { border-bottom-color: #777fa9; }
 :where(a, button):focus-visible,
-.about-card:focus-visible { outline: 2px solid var(--site-link); outline-offset: 3px; }
+.article-link:focus-visible,
+.about-card:focus-visible { outline: 2px solid var(--site-focus); outline-offset: 3px; }
+
+/* A fine iridescent edge, independent of the glass and text layers. */
+@supports ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
+  :is(.article-link, .about-card, .profile-socials a, .pagination-link, .pagination-next, .pagination-previous, .about-dialog-close) {
+    position: relative;
+  }
+  :is(.article-link, .about-card, .profile-socials a, .pagination-link, .pagination-next, .pagination-previous, .about-dialog-close)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    padding: 1px;
+    border-radius: inherit;
+    background: var(--site-iridescent-edge);
+    background-size: 180% 180%;
+    background-position: 0% 50%;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .18s ease, background-position .8s ease;
+  }
+  :is(.article-link, .about-card)::before { padding: 2px; }
+  :is(.article-link, .about-card, .profile-socials a, .pagination-link, .pagination-next, .pagination-previous, .about-dialog-close):is(:hover, :focus-visible)::before {
+    opacity: 1;
+    background-position: 100% 50%;
+  }
+  .article-link:hover:not(:focus-visible) { outline-color: transparent; }
+  .about-card:hover { border-color: var(--site-border); }
+}
 
 /* These overlays need a denser surface over arbitrary page content. */
 .about-dialog,
@@ -606,12 +645,14 @@ code { background: #102131; color: #bce8dd; }
   .about-card,
   .profile-socials a,
   .navbar-item { animation: none; transition: none; }
+  :is(.article-link, .about-card, .profile-socials a, .pagination-link, .pagination-next, .pagination-previous, .about-dialog-close)::before { animation: none; transition: none; }
 }
 @media print {
   :root { color-scheme: light; --site-text: #222; --site-muted: #444; --site-link: #174a73; --site-border: #aaa; }
   html,
   body { background: white; color: #222; }
   body::before { display: none; }
+  :is(.article-link, .about-card, .profile-socials a, .pagination-link, .pagination-next, .pagination-previous, .about-dialog-close)::before { display: none; }
   .card,
   .about-profile,
   .about-card,
