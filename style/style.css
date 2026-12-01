@@ -93,7 +93,8 @@ code {
   height: 100%;
 }
 
-.pinned-card { position: relative; }
+/* Clip the badge with the card's own corner radius. */
+.pinned-card { position: relative; overflow: hidden; }
 .pinned-card .article-subtitle,
 .pinned-card .tags { display: none; }
 .pinned-card .article-title { margin-bottom: 0; }
@@ -104,7 +105,6 @@ code {
   z-index: 1;
   width: 3rem;
   height: 3rem;
-  border-top-right-radius: 6px;
   background: #e0ad00;
   color: white;
   clip-path: polygon(0 0, 100% 0, 100% 100%);
