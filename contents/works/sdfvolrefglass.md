@@ -1,7 +1,7 @@
 ---
 layout: post
 title: SDFVolRefGlass Shader
-published: 2026-12-10
+published: 2026-11-21
 status: active
 tags: work,unity,vrchat,shader,glass,cg,ray-marching,codex
 thumbnail: /images/works/sdfvolrefglass/sdfvolrefglass-sample1.jpg

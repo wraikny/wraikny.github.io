@@ -1,7 +1,7 @@
 ---
 layout: post
 title: StarryStone Shader
-published: 2026-12-11
+published: 2026-11-16
 status: active
 tags: work,vrchat,shader,codex
 thumbnail: /images/works/sdfvolrefglass/starrystone-sample1.jpg
