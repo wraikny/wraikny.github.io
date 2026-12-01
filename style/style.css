@@ -418,3 +418,205 @@ code {
 
 /* Keep external-link indicators secondary to the link text. */
 .fa-external-link-alt { font-size: .8em; }
+
+/* Site theme: keep Bulma overrides together and layout rules above unchanged. */
+:root {
+  color-scheme: dark;
+  --site-canvas: #0b1423;
+  --site-text: #edf2fa;
+  --site-muted: #b9c6d8;
+  --site-link: #8dd9ee;
+  --site-link-hover: #c5f2ff;
+  --site-border: rgba(206, 227, 255, .18);
+  --site-surface: rgba(255, 255, 255, .07);
+  --site-solid-surface: #18283c;
+  --site-raised-surface: #20344c;
+  --site-glass-blur: 12px;
+}
+
+html { background: var(--site-canvas); }
+body { isolation: isolate; color: var(--site-text); }
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 8% 0%, rgba(40, 112, 130, .32), transparent 55%),
+    radial-gradient(ellipse at 100% 38%, rgba(75, 80, 145, .23), transparent 60%),
+    linear-gradient(155deg, #101e30, var(--site-canvas) 65%, #101c2b);
+}
+
+.card,
+.about-profile,
+.about-card,
+.navbar,
+.hero.is-info.is-bold,
+.site-footer {
+  background: var(--site-surface);
+  border: 1px solid var(--site-border);
+  color: var(--site-text);
+  box-shadow: 0 8px 28px #0003;
+  -webkit-backdrop-filter: blur(var(--site-glass-blur)) saturate(140%);
+  backdrop-filter: blur(var(--site-glass-blur)) saturate(140%);
+}
+.card,
+.about-profile,
+.about-card { border-radius: 10px; }
+.navbar { border-width: 0 0 1px; }
+.hero.is-info.is-bold { border-width: 0 0 1px; background-image: none; }
+.site-footer { border-width: 1px 0 0; box-shadow: none; }
+
+.title,
+.subtitle,
+.content h1,
+.content h2,
+.content h3,
+.content h4,
+.content h5,
+.content h6,
+.content strong,
+.content table th,
+.content table td,
+.content table thead th,
+.content table tfoot th,
+.content table tfoot td,
+.hero.is-info .title,
+.hero.is-info .subtitle { color: var(--site-text); }
+.content,
+.about-card,
+.about-dialog,
+.skill-preview { color: var(--site-text); }
+a,
+.content a strong { color: var(--site-link); }
+a:hover,
+a:focus-visible,
+.content a:hover strong { color: var(--site-link-hover); }
+.article-meta-row .article-subtitle,
+.profile-reading,
+.profile-updated,
+.site-footer { color: var(--site-muted); }
+
+.navbar-menu { background: transparent; box-shadow: none; }
+.navbar-item,
+.navbar-burger { color: var(--site-muted); }
+a.navbar-item:hover,
+a.navbar-item:focus,
+a.navbar-item:focus-within,
+a.navbar-item.is-active {
+  background: rgba(141, 217, 238, .10);
+  color: var(--site-link-hover);
+}
+.tag:not(body).is-primary {
+  background: #183b46;
+  color: #a0eadb;
+  border: 1px solid rgba(160, 234, 219, .20);
+}
+.post-list-thumbnail,
+.project-embed-image { background: rgba(5, 13, 24, .28); }
+
+.profile-socials a,
+.about-dialog-close.button,
+.about-dialog-close.button:focus,
+.pagination-link,
+.pagination-next,
+.pagination-previous,
+.button {
+  background: var(--site-solid-surface);
+  border-color: var(--site-border);
+  color: var(--site-text);
+}
+.profile-socials a:hover,
+.about-dialog-close.button:hover,
+.pagination-link:hover,
+.pagination-link:focus-visible,
+.pagination-next:hover,
+.pagination-next:focus-visible,
+.pagination-previous:hover,
+.pagination-previous:focus-visible,
+.button:hover {
+  background: var(--site-raised-surface);
+  border-color: var(--site-link);
+  color: var(--site-link-hover);
+}
+.pagination-link.is-current {
+  background: #255c73;
+  border-color: var(--site-link);
+  color: var(--site-text);
+}
+.pagination-ellipsis { color: var(--site-muted); }
+.pagination-next[disabled],
+.pagination-previous[disabled] {
+  opacity: 1;
+  background: var(--site-solid-surface);
+  color: var(--site-muted);
+}
+.about-card:hover { border-color: var(--site-link); }
+.about-card::after { border-bottom-color: #477d9c; }
+:where(a, button):focus-visible,
+.about-card:focus-visible { outline: 2px solid var(--site-link); outline-offset: 3px; }
+
+/* These overlays need a denser surface over arbitrary page content. */
+.about-dialog,
+.skill-preview {
+  background: var(--site-solid-surface);
+  border: 1px solid var(--site-border);
+  box-shadow: 0 20px 64px #0008;
+}
+.about-dialog-header {
+  background: var(--site-solid-surface);
+  top: -1.5rem;
+  margin-top: -1.5rem;
+  padding-top: 1.5rem;
+}
+.about-dialog::backdrop { background: rgba(4, 10, 20, .65); }
+.content table td,
+.content table th { border-color: var(--site-border); }
+.about-detail .content tbody tr:nth-child(even) { background: rgba(185, 198, 216, .07); }
+.about-detail .content tbody tr.skill-linked-row:hover,
+.about-detail .content tbody tr.skill-linked-row:focus-within { background: #29445f; }
+.content blockquote {
+  background: rgba(185, 198, 216, .06);
+  border-left-color: #63879f;
+}
+hr { background: var(--site-border); }
+code { background: #102131; color: #bce8dd; }
+.content pre { background: #1e1e1e; color: #dcdcdc; border-radius: 6px; }
+.content pre code { background: transparent; color: inherit; }
+/* Keep the chosen bright status colors with a readable foreground. */
+.project-status-released,
+.project-status-completed { color: #071b23; }
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --site-surface: var(--site-solid-surface); }
+}
+@media screen and (max-width: 768px) {
+  :root { --site-glass-blur: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .about-card,
+  .profile-socials a,
+  .navbar-item { animation: none; transition: none; }
+}
+@media print {
+  :root { color-scheme: light; --site-text: #222; --site-muted: #444; --site-link: #174a73; --site-border: #aaa; }
+  html,
+  body { background: white; color: #222; }
+  body::before { display: none; }
+  .card,
+  .about-profile,
+  .about-card,
+  .navbar,
+  .hero.is-info.is-bold,
+  .site-footer,
+  .about-dialog,
+  .about-dialog-header,
+  .skill-preview,
+  .profile-socials a,
+  .tag:not(body).is-primary { background: white; color: #222; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .content pre,
+  .content pre code,
+  .content pre code * { background: #f5f5f5; color: #222; }
+}
