@@ -8,6 +8,7 @@ let post title date tags thumbnail : Postloader.Post = {
     title = title
     published = Some date
     tags = tags
+    systemTags = []
     content = "<p>Full fixture content</p>"
     summary = "<p>Fixture summary</p>"
     thumbnail = thumbnail
@@ -71,6 +72,19 @@ require "aspect-ratio: 16 / 9" thumbnailHtml
 forbid "post-list-thumbnail-trim" thumbnailHtml
 let trimConfig = { thumbnailConfig with ThumbnailFit = Listconfig.Trim }
 require "post-list-thumbnail-trim" (render trimConfig [ older ])
+let forceTrim = { older with systemTags = [ "thumbnail-trim" ] }
+let forceFit = { older with systemTags = [ "thumbnail-fit" ] }
+require "post-list-thumbnail-trim" (render thumbnailConfig [ forceTrim ])
+forbid "post-list-thumbnail-trim" (render trimConfig [ forceFit ])
+require "post-list-thumbnail-trim" (Layout.pinnedPostcardsLayout [ forceTrim ] |> HtmlElement.ToString)
+forbid "post-list-thumbnail-trim" (Layout.pinnedPostcardsLayout [ forceFit ] |> HtmlElement.ToString)
+forbid "post-list-thumbnail" (render Listpage.defaultConfig [ forceTrim ])
+forbid "post-list-thumbnail" (Layout.postLayout false forceTrim |> HtmlElement.ToString)
+let conflicting = { older with systemTags = [ "thumbnail-fit"; "thumbnail-trim" ] }
+let conflictRejected =
+    try render thumbnailConfig [ conflicting ] |> ignore; false
+    with :? ArgumentException -> true
+if not conflictRejected then failwith "Conflicting thumbnail overrides must fail clearly"
 forbid "post-list-thumbnail" (render trimConfig [ newer ])
 forbid "post-list-thumbnail" (render { trimConfig with Thumbnail = Listconfig.Original } [ older ])
 forbid "post-list-thumbnail" (render thumbnailConfig [ newer ])

@@ -21,6 +21,34 @@
 
 この限定は記事の探索・生成対象に対するもので、Fornax 自体のファイル監視や全体再生成の動作は変更しない。
 
+## Homeへの固定表示（systemTags）
+
+`layout: post` のコンテンツには、通常の分類用 `tags` と別に、表示制御用の `systemTags` を任意で指定できる。
+
+```yaml
+systemTags: pinned
+```
+
+- `pinned` または `pinned-N` を含むコンテンツが1件以上あれば、Homeの1ページ目のProfile直後・通常一覧の前に固定グループを追加する。見出しは表示しない。0件ならグループを出力しない。Profileと固定グループ、固定グループと通常一覧の間隔は、AboutのProfileと詳細カード間と同じ1.5remに揃える。
+- 固定グループはGamesと同じCSSによる1〜3列・16：9の画像枠・既定のFit表示・最大4行の説明文を使う。各カードの右上に黄色い三角形と白いFont Awesomeのthumbtackを表示する。固定カードの公開日とタグは非表示とし、通常一覧と個別ページでは従来どおり表示する。
+- 固定グループは追加表示であり、通常一覧・カテゴリ一覧からコンテンツを除外しない。通常一覧の並び順・1ページ10件・ページ数は維持する。Homeの2ページ目以降には固定グループを繰り返さない。
+- `systemTags` はカンマ区切り。前後の空白・外側の二重引用符・値の大文字小文字を吸収し、重複と空の値を除く。未指定・空なら固定表示しない。将来用の未知の値は保持するが、`pinned` と有効な `pinned-N` 以外で固定表示はしない。
+- `systemTags` はカードの分類タグとして表示しない。通常の `tags: pinned` だけでは固定表示しない。既存の遷移先や外部リンクの扱いは変えない。
+
+固定表示を解除するには、対象の `systemTags` から `pinned` と `pinned-N` をすべて削除する。現在はRouteTiles、Grav1t0N Shader、Moonlit City Night Shader、EffFs、AwaitableCoroutine、Altseed2に指定している。
+
+### 固定表示の優先度とサムネイルの上書き
+
+```yaml
+systemTags: pinned-0, thumbnail-trim
+```
+
+- `pinned-0`、`pinned-1` のように書くと、それだけで固定対象になる。番号の小さいものを先頭へ並べ、同じ番号では通常どおり公開日降順にする。番号なしの `pinned` はすべての番号付きより後に、公開日降順で並べる。通常一覧やカテゴリ一覧の並び順は変えない。
+- 複数の `pinned-N` がある場合は最小値を採用する。`pinned` と番号指定が併存する場合も番号を使う。NはInt32範囲の符号付き整数（負数の例は `pinned--1`）。不正な値・範囲外の番号だけでは固定対象にならない。
+- `thumbnail-trim` は切り抜き、`thumbnail-fit` は全体表示を指定する。固定グループだけでなくGames・Works・Librariesなどの一覧でも上書きし、未指定なら各表示の標準設定を使う。既定値は固定グループ・GamesがFit、Works・LibrariesがTrim。
+- `thumbnail-trim` と `thumbnail-fit` の同時指定は、どちらかを暗黙に優先せず、対象ファイル名付きの生成エラーにする。
+- サムネイルの枠が `Original` の一覧では元画像比率を維持するため、Fit／Trimによる切り抜きは発生しない。詳細ページの画像表示は変更しない。サムネイル用タグだけでは固定対象にならない。
+
 ## 一覧の表示設定
 
 `generators/listpage.fsx` はカテゴリ別の一覧ページを生成する。旧 `taglist.fsx` から改名し、タグによる記事の抽出と、設定による描画を分けている。Fornax本体の `config.fsx` とは別に、一覧の設定型・既定値・検証を `generators/listconfig.fsx` に定義する。

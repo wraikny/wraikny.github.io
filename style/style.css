@@ -93,6 +93,30 @@ code {
   height: 100%;
 }
 
+/* Clip the badge with the card's own corner radius. */
+.pinned-card { position: relative; overflow: hidden; }
+.pinned-card .article-subtitle,
+.pinned-card .tags { display: none; }
+.pinned-card .article-title { margin-bottom: 0; }
+.pinned-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  width: 3rem;
+  height: 3rem;
+  background: #e0ad00;
+  color: white;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  pointer-events: none;
+}
+.pinned-badge i {
+  position: absolute;
+  top: .4rem;
+  right: .4rem;
+  font-size: 1rem;
+}
+
 .post-list-grid .article-title {
   font-size: 1.25rem;
   line-height: 1.4;
@@ -134,6 +158,10 @@ code {
 .site-banner.hero.is-small .hero-body { padding-left: 0; padding-right: 0; }
 .site-banner-content { padding-top: 0; padding-bottom: 0; }
 .site-content-width > .tile.is-parent { padding: 0; }
+
+.home-profile .about-profile { margin-bottom: 0; }
+.home-profile .site-content-width,
+.home-pinned .site-content-width { padding-bottom: 0; }
 
 .about-section {
   min-width: 0;

@@ -3,6 +3,7 @@ layout: post
 title: EffFs
 published: 2021-4-9
 tags: library,fsharp,effect-system
+systemTags: pinned
 description: EffFsは、SRTP を用いた F# の Effect System ライブラリです。
 ---
 

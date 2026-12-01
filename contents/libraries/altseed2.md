@@ -3,6 +3,7 @@ layout: post
 title: Altseed2 (OSS, 複数人開発)
 published: 2021-4-30
 tags: library,altseed2,cpp,csharp
+systemTags: pinned-1
 description: Altseed2 は画面描画・音・入力・衝突判定などの機能をまとめたゲームエンジンです。 筑波大学ゲーム制作サークル Amusement Creators のメンバーと卒業生によるチーム開発を行いました。
 ---
 
