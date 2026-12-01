@@ -42,14 +42,20 @@ for value, icon in [ "active", "bolt"; "released", "circle-check"; "completed", 
     require "article-subtitle" pinnedHtml
     require (Layout.published fixture) pinnedHtml
     forbid ("on " + Layout.published fixture) pinnedHtml
-    for html in [ listHtml; pinnedHtml; Layout.postLayout false fixture |> HtmlElement.ToString
-                  Layout.embeddedCard { fixture with description = Some "Status fixture" } |> HtmlElement.ToString ] do
+    for html in [ listHtml; pinnedHtml; Layout.postLayout false fixture |> HtmlElement.ToString ] do
         require ("data-project-status=\"" + value + "\"") html
         require label html
         require ("class=\"fas fa-" + icon + "\"") html
         require "aria-hidden=\"true\"" html
         if html.IndexOf("fas fa-" + icon) >= html.LastIndexOf(label) then
             failwith "Status icon must precede the label"
+    let embedHtml = Layout.embeddedCard { fixture with description = Some "Status fixture" } |> HtmlElement.ToString
+    forbid "project-status" embedHtml
+    forbid "article-subtitle" embedHtml
+    forbid (Layout.published fixture) embedHtml
+let embedWithoutStatus = Layout.embeddedCard { older with description = Some "Date fixture" } |> HtmlElement.ToString
+forbid (Layout.published older) embedWithoutStatus
+forbid "project-status" embedWithoutStatus
 if Postloader.parseStatus None <> None || Postloader.parseStatus (Some " \"\" ") <> None then
     failwith "Optional project status must preserve legacy posts"
 if Postloader.parseStatus (Some " \"RELEASED\" ") <> Some Postloader.Released then
