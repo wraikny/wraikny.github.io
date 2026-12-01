@@ -120,8 +120,8 @@ let layoutWith (showNavBar: bool) (noIndex: bool) (ctx : SiteContents) active bo
             div [ Class "site-main"; HtmlProperties.Custom ("role", "main") ] bodyCnt
             footer [ Class "site-footer" ] [
                 div [ Class "container site-footer-content" ] [
-                    p [] [ !! (sprintf "© %d wraikny" System.DateTime.UtcNow.Year) ]
-                    a [ Href "/privacy-policy/" ] [ !! "プライバシーポリシー" ]
+                    p [] [ !! (sprintf "© %d wraikny All Rights Reserved." System.DateTime.UtcNow.Year) ]
+                    a [ Href "/privacy-policy/" ] [ !! "Privacy Policy" ]
                 ]
                 script [ Src <| sprintf "//cdnjs.cloudflare.com/ajax/libs/highlight.js/%s/highlight.min.js" highlightjs] []
                 for lang in [ "fsharp"; "csharp" ] do
