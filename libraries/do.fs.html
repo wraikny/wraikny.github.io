@@ -78,9 +78,15 @@
                         Do.fs
                       </a>
                     </p>
-                    <p class="subtitle is-6 article-subtitle">
-                      on 2022-10-11
-                    </p>
+                    <div class="article-meta-row">
+                      <p class="subtitle is-6 article-subtitle">
+                        2022-10-11
+                      </p>
+                      <span class="project-status project-status-released" data-project-status="released">
+                        <i class="fas fa-circle-check" aria-hidden="true"></i>
+                        released
+                      </span>
+                    </div>
                     <p class="tags">
                       <span class="tag is-primary">
                         library
@@ -94,7 +100,24 @@
                 <div class="content article-body">
                   <p><code>InlineIfLambda</code>属性を利用して最適化された、F#のコンピューテーション式のビルダーの実装です。 MITライセンスで単一ファイルで実装しています。</p>
 
-                  <p>以下の型のビルダーを提供しています。</p>
+                  <h3 id="section">対象者と現在の状態</h3>
+<p>F#で<code>Option</code>・<code>ValueOption</code>・<code>Result</code>・<code>Lazy</code>をコンピュテーション式で扱いたい方向けのライブラリです。GitHubで単一のソースファイルとして公開しています。</p>
+<h3 id="section-1">公開先・対応環境・導入</h3>
+<p><a href="https://github.com/wraikny/Do.fs">wraikny/Do.fs - GitHub</a>から<code>Do.fs</code>を取得し、利用するコードより前にコンパイルされるようプロジェクトへ追加します。スクリプトからは<code>#load &quot;Do.fs&quot;</code>で読み込めます。ソース内のMITライセンス表記を保持して利用してください。</p>
+<p><code>InlineIfLambda</code>を扱えるF#環境が必要です。公開プロジェクトでは<a href="https://github.com/wraikny/Do.fs/blob/master/Do.fs.fsproj">.NET Standard 2.0 / 2.1をターゲット</a>にしています。</p>
+<h3 id="section-2">最小例</h3>
+<p><code>Do.fs</code>と同じディレクトリに次の<code>Example.fsx</code>を置き、<code>dotnet fsi Example.fsx</code>で実行します。</p>
+<pre><code class="language-fsharp">#load &quot;Do.fs&quot;
+
+let result = Do.option {
+    let! value = Some 41
+    return value + 1
+}
+
+printfn &quot;%A&quot; result // Some 42
+</code></pre>
+<h3 id="section-3">提供するビルダー</h3>
+<p>以下の型のビルダーを提供しています。</p>
 <ul>
 <li><code>Option&lt;'t&gt;</code></li>
 <li><code>ValueOption&lt;'t&gt;</code></li>
@@ -103,6 +126,8 @@
 </ul>
 <p><a href="https://github.com/wraikny/Do.fs">wraikny/Do.fs - GitHub</a></p>
 <!--more-->
+<h3 id="section-4">担当と工夫</h3>
+<p>コンピュテーション式ビルダーの実装を公開しました。単一ファイルで組み込める構成にし、<code>InlineIfLambda</code>を利用した最適化を取り入れています。参考にした記事は末尾に記載しています。</p>
 <h3 id="examples">Examples</h3>
 <pre><code class="language-fsharp">Do.voption {
   let! x = Some 40

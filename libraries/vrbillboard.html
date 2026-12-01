@@ -12,7 +12,7 @@
 </script>    <meta charSet="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title>
-      Vertex Transform Shader - wraikny's
+      VR Billboard Shader - wraikny's
     </title>
     <link rel="icon" type="image/vnd.microsoft.icon" href="/images/favicon/wraikny_favicon.ico"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
@@ -61,7 +61,7 @@
         <div class="hero-body">
           <div class="container has-image-centered">
             <h1 class="title">
-              Vertex Transform Shader
+              VR Billboard Shader
             </h1>
           </div>
         </div>
@@ -74,35 +74,41 @@
                 <div class="media">
                   <div class="media-content has-image-centered">
                     <p class="title article-title">
-                      <a href="/works/vertextransform.html">
-                        Vertex Transform Shader
+                      <a href="/libraries/vrbillboard.html">
+                        VR Billboard Shader
                       </a>
                     </p>
-                    <p class="subtitle is-6 article-subtitle">
-                      on 2019-03-21
-                    </p>
+                    <div class="article-meta-row">
+                      <p class="subtitle is-6 article-subtitle">
+                        2019-03-20
+                      </p>
+                      <span class="project-status project-status-archived" data-project-status="archived">
+                        <i class="fas fa-box-archive" aria-hidden="true"></i>
+                        archived
+                      </span>
+                    </div>
                     <p class="tags">
                       <span class="tag is-primary">
-                        work
-                      </span>
-                      <span class="tag is-primary">
-                        vrchat
+                        library
                       </span>
                       <span class="tag is-primary">
                         shader
+                      </span>
+                      <span class="tag is-primary">
+                        unity
+                      </span>
+                      <span class="tag is-primary">
+                        vrchat
                       </span>
                     </p>
                   </div>
                 </div>
                 <div class="content article-body">
-                  <p>適用したメッシュの描画時の位置・大きさ・角度を変更できるシェーダです。</p>
+                  <p>VR向けのBillboardライクなシェーダ(Unity)です。 VR状態で頭を振ってもくるくると回転しません。</p>
 
-                  <ul>
-<li><a href="https://github.com/wraikny/VertexTransformShader">VertexTransformShader - GitHub</a></li>
-</ul>
+                  <p><a href="https://wraikny.booth.pm/items/1196602">VR Billboard Shader</a></p>
 <!--more-->
-<p>Unityでのメッシュのレンダリングのための情報は主にShaderにより決定され、基本的にはvertex shaderによってオブジェクト座標系からワールド座標系、View座標系、Clipping座標系へと座標変換を行って3次元空間内での位置が決定され、fragment shaderによって描画する色が決定されます。本Shaderでは通常の行列変換に加えて、Materialで指定したPropertyをもとにvertex shader内でPosition(平行移動)、Scale(拡大)、Rotation(回転)による変換を与えることで、メッシュのTransformを柔軟に制御可能にしました。</p>
-<p><a href="https://wraikny.booth.pm/items/1222332">VertexTransformShader - wraikny's shop</a></p>
+<p>通常のパーティクル等に利用されるビルボードシェーダの実装としては、座標変換の際にCameraのView座標系を基準にして頂点位置を指定することでカメラに水平方向にメッシュを貼ります。しかしVR内においては、その実装だと首を回した際にカメラの動きに追従してメッシュが回転する様子が露骨にわかってしまい、ゲーム内での体験を損なってしまいます。そこで本Shaderではオブジェクトから両眼の中点の方向に垂直な面にメッシュを貼ることで常にカメラの方向に向くようにしました。</p>
 
                 </div>
                 <div class="content article-footer">

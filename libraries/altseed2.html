@@ -78,9 +78,15 @@
                         Altseed2 (OSS, 複数人開発)
                       </a>
                     </p>
-                    <p class="subtitle is-6 article-subtitle">
-                      on 2021-04-30
-                    </p>
+                    <div class="article-meta-row">
+                      <p class="subtitle is-6 article-subtitle">
+                        2021-04-30
+                      </p>
+                      <span class="project-status project-status-released" data-project-status="released">
+                        <i class="fas fa-circle-check" aria-hidden="true"></i>
+                        released
+                      </span>
+                    </div>
                     <p class="tags">
                       <span class="tag is-primary">
                         library
@@ -100,11 +106,39 @@
                 <div class="content article-body">
                   <p>Altseed2 は画面描画・音・入力・衝突判定などの機能をまとめたゲームエンジンです。 筑波大学ゲーム制作サークル Amusement Creators のメンバーと卒業生によるチーム開発を行いました。</p>
 
-                  <ul>
+                  <h3 id="section">対象者と現在の状態</h3>
+<p>C# / .NETで2Dゲームを作る方向けのゲームエンジンです。公開済みのOSSで、私はチームの一員としてフォント・文字描画、入力、ポストエフェクト、ツールなどの開発を担当しました。</p>
+<h3 id="section-1">公開先・対応環境・導入</h3>
+<ul>
 <li><a href="http://altseed.github.io">Altseed2</a></li>
 <li><a href="https://www.nuget.org/packages/Altseed2/">Altseed2 - NuGet Gallery</a></li>
+<li><a href="https://github.com/altseed/Altseed2-csharp">C#版のソースコード・README</a></li>
 </ul>
+<p>公式案内の対象はWindows・macOS・Linuxです。必要なOSバージョンや描画環境は、<a href="https://altseed.github.io/#%E5%BF%85%E8%A6%81%E3%81%AA%E7%92%B0%E5%A2%83">公式サイトの必要な環境</a>を確認してください。</p>
+<p>C#のコンソールプロジェクトへNuGetパッケージを追加して利用します。</p>
+<pre><code class="language-sh">dotnet add package Altseed2
+</code></pre>
+<p>導入の詳細は<a href="https://altseed.github.io/Tutorials/Chap0/index.html">公式チュートリアル</a>を参照してください。</p>
+<h3 id="section-2">最小例：ウィンドウを開く</h3>
+<p>以下を<code>Program.cs</code>に記述すると、ウィンドウを開いて閉じるまで更新します。</p>
+<pre><code class="language-csharp">using Altseed2;
+
+class Program
+{
+    static void Main()
+    {
+        if (!Engine.Initialize(&quot;Altseed2 example&quot;, 640, 480)) return;
+        while (Engine.DoEvents())
+        {
+            Engine.Update();
+        }
+        Engine.Terminate();
+    }
+}
+</code></pre>
+<p>利用した作品として、<a href="/games/routetiles.html">RouteTiles</a>や<a href="/games/territorybattle.html">TerritoryBattle</a>も掲載しています。</p>
 <!--more-->
+<h3 id="section-3">自分の担当</h3>
 <p>メインコミッターの一人として、主に以下の機能の開発に関わりました。</p>
 <ul>
 <li>フォント・文字描画 (C++, medfgen)</li>
