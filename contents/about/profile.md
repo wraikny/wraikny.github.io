@@ -9,7 +9,7 @@
 <a class="no-icon" href="https://github.com/wraikny" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
 <a class="no-icon" href="https://wraikny.booth.pm" aria-label="BOOTH (Shop)" title="BOOTH (Shop)" target="_blank" rel="noopener noreferrer"><i class="fas fa-store" aria-hidden="true"></i></a>
 <a class="no-icon" href="https://www.youtube.com/channel/UCZ9gPqMn0Vtd0NTIAQtrt2Q" aria-label="YouTube" title="YouTube" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
-<a class="no-icon" href="mailto:wraikny@gmail.com" aria-label="メール" title="wraikny@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+<a class="no-icon" href="mailto:wraikny@gmail.com" target="_blank" rel="noopener noreferrer" aria-label="メール" title="wraikny@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i></a>
 </nav>
 <p class="profile-updated">更新日：2026年11月30日</p>
 </div>
