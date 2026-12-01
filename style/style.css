@@ -53,8 +53,6 @@ code {
   min-height: 1.75rem;
   margin: 0;
   padding: .25rem .5rem;
-  border: 1px solid #dbdbdb;
-  border-radius: 4px;
   background: transparent;
   color: #616b75;
   font-size: .75rem;
@@ -84,10 +82,10 @@ code {
 }
 .article-meta-row .project-status { margin-right: -2rem; }
 .embed-meta-row .project-status { margin-right: -.5rem; }
-.project-status-active { background: #3273dc; }
-.project-status-released { background: #648c24; }
-.project-status-completed { background: #287b83; }
-.project-status-archived { background: #665347; }
+.project-status-active { background: #1561db; }
+.project-status-released { background: #08c03f; }
+.project-status-completed { background: #03c3d4; }
+.project-status-archived { background: #b43434; }
 
 .article-body iframe[src*="youtube.com/embed/"],
 .article-body iframe[src*="youtube-nocookie.com/embed/"] {
