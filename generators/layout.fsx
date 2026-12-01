@@ -400,8 +400,6 @@ let embeddedCard (post: Postloader.Post) =
         h3 [ Class "project-embed-title" ] [
             !! (System.Net.WebUtility.HtmlEncode post.title)
         ]
-        if post.status.IsSome then
-            div [ Class "embed-meta-row" ] [ yield! projectStatusBadge post ]
         div [ Class "project-embed-description content" ] [ !! (Postloader.renderDescription description) ]
     ]
 

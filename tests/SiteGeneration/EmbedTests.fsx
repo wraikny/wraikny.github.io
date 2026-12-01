@@ -23,13 +23,13 @@ for post in projects do
         check (not (html.Contains forbidden)) ("Unexpected page content in fragment: " + post.link)
     let rendered = Postloader.renderDescription description
     check (html.Contains rendered) "Description markup lost in embed"
+    check (not (html.Contains("data-project-status") || html.Contains("article-subtitle") || html.Contains("embed-meta-row"))) "Preview must omit status and publication metadata"
     let detail = File.ReadAllText(Path.Combine(output, post.link.TrimStart('/')))
     check (detail.Contains rendered && detail.Contains post.content) "Detail introduction or body lost"
     match post.status with
     | Some status ->
         let key, label = Postloader.statusInfo status
         let marker = "data-project-status=\"" + key + "\""
-        check (html.Contains marker && html.Contains label) "Project status must be visible in previews"
         let hero = Regex.Match(detail, "<section class=\"hero.*?</section>", RegexOptions.Singleline).Value
         check (not (hero.Contains marker)) "Status must be on the card, not beside the page title"
         let cardStart = detail.IndexOf("class=\"card article\"")
