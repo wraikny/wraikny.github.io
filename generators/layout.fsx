@@ -93,7 +93,7 @@ let layoutWith (showNavBar: bool) (noIndex: bool) (ctx : SiteContents) active bo
             link [Rel "stylesheet"; Href "https://unpkg.com/bulma@0.9.1/css/bulma.min.css"]
             link [Rel "stylesheet"; Type "text/css"; Href "/style/style.css"]
 
-            link [Rel "stylesheet"; Href <| sprintf "//cdnjs.cloudflare.com/ajax/libs/highlight.js/%s/styles/vs.min.css" highlightjs]
+            link [Rel "stylesheet"; Href <| sprintf "https://cdnjs.cloudflare.com/ajax/libs/highlight.js/%s/styles/vs2015.min.css" highlightjs]
         ]
         body [] [
             if showNavBar then
