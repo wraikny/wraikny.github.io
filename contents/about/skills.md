@@ -7,6 +7,7 @@ description: 個人開発・業務で使用してきた技術や、開発内容�
 | タイトル | 概要 | 使用技術 |
 | --- | --- | --- |
 | <a class="skill-detail-link" href="/games/routetiles.html" aria-label="RouteTilesの詳細">RouteTiles</a> | 2Dパズルゲーム | F# / Altseed2 |
+| <a class="skill-detail-link" href="/works/grav1t0n.html" aria-label="Grav1t0N Shaderの詳細">Grav1t0N Shader</a> | VRChat向けシェーダー製アクセサリー | GPUパーティクル / レイマーチング |
 | <a class="skill-detail-link" href="/libraries/efffs.html" aria-label="EffFsの詳細">EffFs</a> | エフェクトシステム（DI）ライブラリ | F# |
 | <a class="skill-detail-link" href="/libraries/simple-rankings-server.html" aria-label="Simple Rankings Serverの詳細">Simple Rankings Server</a> | REST API・DBサーバー | F# / Suave / Dapper / SQLite |
 | <a class="skill-detail-link" href="/libraries/altseed2.html" aria-label="Altseed2の詳細">Altseed2</a> | 2Dゲームエンジン（チーム開発） | C++ / C# |
