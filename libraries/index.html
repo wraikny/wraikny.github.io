@@ -15,7 +15,7 @@
       Libraries - wraikny's
     </title>
     <link rel="icon" type="image/vnd.microsoft.icon" href="/images/favicon/wraikny_favicon.ico"/>
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin=""/>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400&display=swap"/>
@@ -56,433 +56,377 @@
         </div>
       </div>
     </nav>
-    <section class="hero is-info is-small is-bold">
-      <div class="hero-body">
-        <div class="container has-image-centered">
-          <h1 class="title">
-            Libraries
-          </h1>
+    <div class="site-main" role="main">
+      <section class="hero is-info is-small is-bold site-banner">
+        <div class="hero-body">
+          <div class="container">
+            <div class="site-content-width site-banner-content">
+              <h1 class="title">
+                Libraries
+              </h1>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
-    <div class="container">
-      <section class="articles">
-        <div class="column is-10 is-offset-1">
-          <div class="post-list-grid" style="--list-columns: 3">
-            <div class="post-list-grid-item">
-              <div class="card article">
-                <div class="card-content">
-                  <div class="media">
-                    <div class="media-content has-image-centered">
-                      <p class="title article-title">
-                        <a href="/libraries/do.fs.html">
-                          Do.fs
-                        </a>
-                      </p>
-                      <p class="subtitle is-6 article-subtitle">
-                        on 2022-10-11
-                      </p>
-                      <p class="tags">
-                        <span class="tag is-primary">
-                          library
-                        </span>
-                        <span class="tag is-primary">
-                          fsharp
-                        </span>
-                      </p>
+      </section>
+      <div class="container">
+        <section class="articles">
+          <div class="site-content-width">
+            <div class="post-list-grid adaptive-card-grid card-shape-portrait card-columns-3">
+              <div class="post-list-grid-item">
+                <div class="card article">
+                  <div class="card-content">
+                    <div class="media">
+                      <div class="media-content has-image-centered">
+                        <p class="title article-title">
+                          <a href="/libraries/do.fs.html">
+                            Do.fs
+                          </a>
+                        </p>
+                        <p class="subtitle is-6 article-subtitle">
+                          on 2022-10-11
+                        </p>
+                        <p class="tags">
+                          <span class="tag is-primary">
+                            library
+                          </span>
+                          <span class="tag is-primary">
+                            fsharp
+                          </span>
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                  <div class="content article-body">
-                    <p><code>InlineIfLambda</code>属性を利用して最適化された、F#のコンピューテーション式のビルダーの実装です。<br />
-MITライセンスで単一ファイルで実装しています。
-以下の型のビルダーを提供しています。</p>
-<ul>
-<li><code>Option&lt;'t&gt;</code></li>
-<li><code>ValueOption&lt;'t&gt;</code></li>
-<li><code>Result&lt;'t, 'e&gt;</code></li>
-<li><code>Lazy&lt;'t&gt;</code></li>
-</ul>
-<p><a href="https://github.com/wraikny/Do.fs">wraikny/Do.fs - GitHub</a></p>
-<p><a href="/libraries/do.fs.html" class="button">More</a></p>
+                    <div class="content article-body">
+                      <p><code>InlineIfLambda</code>属性を利用して最適化された、F#のコンピューテーション式のビルダーの実装です。 MITライセンスで単一ファイルで実装しています。</p>
 
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-            <div class="post-list-grid-item">
-              <div class="card article">
-                <div class="card-content">
-                  <div class="media">
-                    <div class="media-content has-image-centered">
-                      <p class="title article-title">
-                        <a href="/libraries/squirrelayserver.html">
-                          SquirrelayServer
-                        </a>
-                      </p>
-                      <p class="subtitle is-6 article-subtitle">
-                        on 2021-10-12
-                      </p>
-                      <p class="tags">
-                        <span class="tag is-primary">
-                          library
-                        </span>
-                        <span class="tag is-primary">
-                          server
-                        </span>
-                        <span class="tag is-primary">
-                          csharp
-                        </span>
-                      </p>
+              <div class="post-list-grid-item">
+                <div class="card article">
+                  <div class="card-content">
+                    <div class="media">
+                      <div class="media-content has-image-centered">
+                        <p class="title article-title">
+                          <a href="/libraries/squirrelayserver.html">
+                            SquirrelayServer
+                          </a>
+                        </p>
+                        <p class="subtitle is-6 article-subtitle">
+                          on 2021-10-12
+                        </p>
+                        <p class="tags">
+                          <span class="tag is-primary">
+                            library
+                          </span>
+                          <span class="tag is-primary">
+                            server
+                          </span>
+                          <span class="tag is-primary">
+                            csharp
+                          </span>
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                  <div class="content article-body">
-                    <p>SquirrelayServer は、複数人で遊ぶリアルタイム通信のためのリレーサーバーです。 設定ファイルを記述するだけで色々な種類のゲームで利用できることを目指しています。</p>
-<ul>
-<li><a href="https://github.com/wraikny/SquirrelayServer">wraikny/SquirrelayServer - GitHub</a></li>
-</ul>
-<p><a href="/libraries/squirrelayserver.html" class="button">More</a></p>
+                    <div class="content article-body">
+                      <p>SquirrelayServer は、複数人で遊ぶリアルタイム通信のためのリレーサーバーです。</p>
 
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-            <div class="post-list-grid-item">
-              <div class="card article">
-                <div class="card-content">
-                  <div class="media">
-                    <div class="media-content has-image-centered">
-                      <p class="title article-title">
-                        <a href="/libraries/awaitablecoroutine.html">
-                          AwaitableCoroutine
-                        </a>
-                      </p>
-                      <p class="subtitle is-6 article-subtitle">
-                        on 2021-05-08
-                      </p>
-                      <p class="tags">
-                        <span class="tag is-primary">
-                          library
-                        </span>
-                        <span class="tag is-primary">
-                          csharp
-                        </span>
-                        <span class="tag is-primary">
-                          awaitable
-                        </span>
-                        <span class="tag is-primary">
-                          coroutine
-                        </span>
-                      </p>
+              <div class="post-list-grid-item">
+                <div class="card article">
+                  <div class="card-content">
+                    <div class="media">
+                      <div class="media-content has-image-centered">
+                        <p class="title article-title">
+                          <a href="/libraries/awaitablecoroutine.html">
+                            AwaitableCoroutine
+                          </a>
+                        </p>
+                        <p class="subtitle is-6 article-subtitle">
+                          on 2021-05-08
+                        </p>
+                        <p class="tags">
+                          <span class="tag is-primary">
+                            library
+                          </span>
+                          <span class="tag is-primary">
+                            csharp
+                          </span>
+                          <span class="tag is-primary">
+                            awaitable
+                          </span>
+                          <span class="tag is-primary">
+                            coroutine
+                          </span>
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                  <div class="content article-body">
-                    <p>AwaitableCoroutine は、async/await 構文を使用可能にしたコルーチンを提供する C# 向けライブラリです。 内部的にはTask-Like、Awaitable パターン、AsyncMethodBuilder が使われています。</p>
-<ul>
-<li><a href="https://github.com/wraikny/AwaitableCoroutine">AwaitableCoroutine - GitHub</a></li>
-</ul>
-<p><a href="/libraries/awaitablecoroutine.html" class="button">More</a></p>
+                    <div class="content article-body">
+                      <p>AwaitableCoroutine は、async/await 構文を使用可能にしたコルーチンを提供する C# 向けライブラリです。</p>
 
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-            <div class="post-list-grid-item">
-              <div class="card article">
-                <div class="card-content">
-                  <div class="media">
-                    <div class="media-content has-image-centered">
-                      <p class="title article-title">
-                        <a href="/libraries/altseed2-typebasedcollision.html">
-                          Altseed2.TypeBasedCollision
-                        </a>
-                      </p>
-                      <p class="subtitle is-6 article-subtitle">
-                        on 2021-05-05
-                      </p>
-                      <p class="tags">
-                        <span class="tag is-primary">
-                          library
-                        </span>
-                        <span class="tag is-primary">
-                          altseed2
-                        </span>
-                        <span class="tag is-primary">
-                          csharp
-                        </span>
-                      </p>
+              <div class="post-list-grid-item">
+                <div class="card article">
+                  <div class="card-content">
+                    <div class="media">
+                      <div class="media-content has-image-centered">
+                        <p class="title article-title">
+                          <a href="/libraries/altseed2-typebasedcollision.html">
+                            Altseed2.TypeBasedCollision
+                          </a>
+                        </p>
+                        <p class="subtitle is-6 article-subtitle">
+                          on 2021-05-05
+                        </p>
+                        <p class="tags">
+                          <span class="tag is-primary">
+                            library
+                          </span>
+                          <span class="tag is-primary">
+                            altseed2
+                          </span>
+                          <span class="tag is-primary">
+                            csharp
+                          </span>
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                  <div class="content article-body">
-                    <p>Altsees2.TypeBasedCollision は、型をキーとして衝突対象の管理を平易かつ高速に行うための Altseed2 拡張ライブラリです。</p>
-<ul>
-<li><a href="https://github.com/wraikny/Altseed2.TypeBasedCollision">wraikny/Altseed2.TypeBasedCollision - GitHub</a></li>
-<li><a href="https://www.nuget.org/packages/Altseed2.TypeBasedCollision/2.0.0">Altseed2.TypeBasedCollision - NuGet Gallery</a></li>
-</ul>
-<p><a href="/libraries/altseed2-typebasedcollision.html" class="button">More</a></p>
+                    <div class="content article-body">
+                      <p>Altsees2.TypeBasedCollision は、型をキーとして衝突対象の管理を平易かつ高速に行うための Altseed2 拡張ライブラリです。</p>
 
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-            <div class="post-list-grid-item">
-              <div class="card article">
-                <div class="card-content">
-                  <div class="media">
-                    <div class="media-content has-image-centered">
-                      <p class="title article-title">
-                        <a href="/libraries/altseed2.html">
-                          Altseed2 (OSS, 複数人開発)
-                        </a>
-                      </p>
-                      <p class="subtitle is-6 article-subtitle">
-                        on 2021-04-30
-                      </p>
-                      <p class="tags">
-                        <span class="tag is-primary">
-                          library
-                        </span>
-                        <span class="tag is-primary">
-                          altseed2
-                        </span>
-                        <span class="tag is-primary">
-                          cpp
-                        </span>
-                        <span class="tag is-primary">
-                          csharp
-                        </span>
-                      </p>
+              <div class="post-list-grid-item">
+                <div class="card article">
+                  <div class="card-content">
+                    <div class="media">
+                      <div class="media-content has-image-centered">
+                        <p class="title article-title">
+                          <a href="/libraries/altseed2.html">
+                            Altseed2 (OSS, 複数人開発)
+                          </a>
+                        </p>
+                        <p class="subtitle is-6 article-subtitle">
+                          on 2021-04-30
+                        </p>
+                        <p class="tags">
+                          <span class="tag is-primary">
+                            library
+                          </span>
+                          <span class="tag is-primary">
+                            altseed2
+                          </span>
+                          <span class="tag is-primary">
+                            cpp
+                          </span>
+                          <span class="tag is-primary">
+                            csharp
+                          </span>
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                  <div class="content article-body">
-                    <p>Altseed2 は画面描画・音・入力・衝突判定などの機能をまとめたゲームエンジンです。
-筑波大学ゲーム制作サークル Amusement Creators のメンバーと卒業生によるチーム開発を行いました。</p>
-<ul>
-<li><a href="http://altseed.github.io">Altseed2</a></li>
-<li><a href="https://www.nuget.org/packages/Altseed2/">Altseed2 - NuGet Gallery</a></li>
-</ul>
-<p><a href="/libraries/altseed2.html" class="button">More</a></p>
+                    <div class="content article-body">
+                      <p>Altseed2 は画面描画・音・入力・衝突判定などの機能をまとめたゲームエンジンです。 筑波大学ゲーム制作サークル Amusement Creators のメンバーと卒業生によるチーム開発を行いました。</p>
 
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-            <div class="post-list-grid-item">
-              <div class="card article">
-                <div class="card-content">
-                  <div class="media">
-                    <div class="media-content has-image-centered">
-                      <p class="title article-title">
-                        <a href="/libraries/messagepack-altseed2.html">
-                          MessagePack.Altseed2
-                        </a>
-                      </p>
-                      <p class="subtitle is-6 article-subtitle">
-                        on 2021-04-30
-                      </p>
-                      <p class="tags">
-                        <span class="tag is-primary">
-                          library
-                        </span>
-                        <span class="tag is-primary">
-                          altseed2
-                        </span>
-                        <span class="tag is-primary">
-                          csharp
-                        </span>
-                        <span class="tag is-primary">
-                          messagepack
-                        </span>
-                      </p>
+              <div class="post-list-grid-item">
+                <div class="card article">
+                  <div class="card-content">
+                    <div class="media">
+                      <div class="media-content has-image-centered">
+                        <p class="title article-title">
+                          <a href="/libraries/messagepack-altseed2.html">
+                            MessagePack.Altseed2
+                          </a>
+                        </p>
+                        <p class="subtitle is-6 article-subtitle">
+                          on 2021-04-30
+                        </p>
+                        <p class="tags">
+                          <span class="tag is-primary">
+                            library
+                          </span>
+                          <span class="tag is-primary">
+                            altseed2
+                          </span>
+                          <span class="tag is-primary">
+                            csharp
+                          </span>
+                          <span class="tag is-primary">
+                            messagepack
+                          </span>
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                  <div class="content article-body">
-                    <p>MessagePack.Altseed2 は、ゲームエンジン <a href="https://altseed.github.io/">Altseed2</a> 向けの <a href="https://github.com/MessagePack-CSharp/MessagePack-CSharp">MessagePack-CSharp</a> 拡張ライブラリです。
-Altseed2 の <code>Vector2F</code> や <code>Vector3F</code> などの型を、MessagePack でシリアライズできるようになります。NuGet で公開しています。</p>
-<ul>
-<li><a href="https://github.com/wraikny/MessagePack.Altseed2">wraikny/MessagePack.Altseed2 - GitHub</a></li>
-<li><a href="https://www.nuget.org/packages/MessagePack.Altseed2/">MessagePack.Altseed2 - NuGet Gallery</a></li>
-</ul>
-<p>対応する型は <code>Vector2F</code>／<code>Vector3F</code>／<code>Vector4F</code>、<code>Vector2I</code>／<code>Vector3I</code>／<code>Vector4I</code>、<code>Matrix33F</code>／<code>Matrix44F</code>、<code>Matrix33I</code>／<code>Matrix44I</code>、<code>RectF</code>／<code>RectI</code>、<code>Color</code> です。
-<code>Altseed2Resolver</code> を標準のリゾルバと組み合わせて使います。</p>
+                    <div class="content article-body">
+                      <p>MessagePack.Altseed2 は、ゲームエンジン <a href="https://altseed.github.io/">Altseed2</a> 向けの <a href="https://github.com/MessagePack-CSharp/MessagePack-CSharp">MessagePack-CSharp</a> 拡張ライブラリです。</p>
 
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-            <div class="post-list-grid-item">
-              <div class="card article">
-                <div class="card-content">
-                  <div class="media">
-                    <div class="media-content has-image-centered">
-                      <p class="title article-title">
-                        <a href="/libraries/efffs.html">
-                          EffFs
-                        </a>
-                      </p>
-                      <p class="subtitle is-6 article-subtitle">
-                        on 2021-04-09
-                      </p>
-                      <p class="tags">
-                        <span class="tag is-primary">
-                          library
-                        </span>
-                        <span class="tag is-primary">
-                          fsharp
-                        </span>
-                        <span class="tag is-primary">
-                          effect-system
-                        </span>
-                      </p>
+              <div class="post-list-grid-item">
+                <div class="card article">
+                  <div class="card-content">
+                    <div class="media">
+                      <div class="media-content has-image-centered">
+                        <p class="title article-title">
+                          <a href="/libraries/efffs.html">
+                            EffFs
+                          </a>
+                        </p>
+                        <p class="subtitle is-6 article-subtitle">
+                          on 2021-04-09
+                        </p>
+                        <p class="tags">
+                          <span class="tag is-primary">
+                            library
+                          </span>
+                          <span class="tag is-primary">
+                            fsharp
+                          </span>
+                          <span class="tag is-primary">
+                            effect-system
+                          </span>
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                  <div class="content article-body">
-                    <p>EffFsは、SRTP を用いた F# の Effect System ライブラリです。</p>
-<p>SideEffect や Dependency を静的に解決することができます。</p>
-<ul>
-<li><a href="https://github.com/wraikny/EffFs">wraikny/EffFs - GitHub</a></li>
-<li><a href="https://www.nuget.org/packages/EffFs/">EffFs - NuGet Gallery</a></li>
-</ul>
-<p><a href="/libraries/efffs.html" class="button">More</a></p>
+                    <div class="content article-body">
+                      <p>EffFsは、SRTP を用いた F# の Effect System ライブラリです。</p>
 
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-            <div class="post-list-grid-item">
-              <div class="card article">
-                <div class="card-content">
-                  <div class="media">
-                    <div class="media-content has-image-centered">
-                      <p class="title article-title">
-                        <a href="/libraries/altseed2-boxui.html">
-                          Altseed2.BoxUI
-                        </a>
-                      </p>
-                      <p class="subtitle is-6 article-subtitle">
-                        on 2020-12-25
-                      </p>
-                      <p class="tags">
-                        <span class="tag is-primary">
-                          library
-                        </span>
-                        <span class="tag is-primary">
-                          altseed2
-                        </span>
-                        <span class="tag is-primary">
-                          csharp
-                        </span>
-                      </p>
+              <div class="post-list-grid-item">
+                <div class="card article">
+                  <div class="card-content">
+                    <div class="media">
+                      <div class="media-content has-image-centered">
+                        <p class="title article-title">
+                          <a href="/libraries/altseed2-boxui.html">
+                            Altseed2.BoxUI
+                          </a>
+                        </p>
+                        <p class="subtitle is-6 article-subtitle">
+                          on 2020-12-25
+                        </p>
+                        <p class="tags">
+                          <span class="tag is-primary">
+                            library
+                          </span>
+                          <span class="tag is-primary">
+                            altseed2
+                          </span>
+                          <span class="tag is-primary">
+                            csharp
+                          </span>
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                  <div class="content article-body">
-                    <p>Altseed2.BoxUI は、ゲームエンジン <a href="https://altseed.github.io/">Altseed2</a> を使って宣言的UIを軽量に作成することを支援するライブラリです。
-<code>Element</code> による再帰的な矩形領域の計算と、オブジェクトプーリングによるキャッシュがポイントです。</p>
-<ul>
-<li><a href="https://github.com/wraikny/Altseed2.BoxUI">wraikny/Altseed2.BoxUI - GitHub</a></li>
-<li><a href="https://www.nuget.org/packages/Altseed2.BoxUI/">Altseed2.BoxUI - NuGet Gallery</a></li>
-</ul>
-<p>解説記事を書きました。</p>
-<p><a href="https://www.amusement-creators.info/articles/advent_calendar/2020/25/">Altseed2で軽量な宣言的UIを支援するライブラリAltseed2.BoxUIの紹介</a></p>
+                    <div class="content article-body">
+                      <p>Altseed2.BoxUI は、ゲームエンジン <a href="https://altseed.github.io/">Altseed2</a> を使って宣言的UIを軽量に作成することを支援するライブラリです。</p>
 
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-            <div class="post-list-grid-item">
-              <div class="card article">
-                <div class="card-content">
-                  <div class="media">
-                    <div class="media-content has-image-centered">
-                      <p class="title article-title">
-                        <a href="/libraries/simple-rankings-server.html">
-                          Simple Rankings Server
-                        </a>
-                      </p>
-                      <p class="subtitle is-6 article-subtitle">
-                        on 2020-04-25
-                      </p>
-                      <p class="tags">
-                        <span class="tag is-primary">
-                          library
-                        </span>
-                        <span class="tag is-primary">
-                          server
-                        </span>
-                        <span class="tag is-primary">
-                          ranking
-                        </span>
-                      </p>
+              <div class="post-list-grid-item">
+                <div class="card article">
+                  <div class="card-content">
+                    <div class="media">
+                      <div class="media-content has-image-centered">
+                        <p class="title article-title">
+                          <a href="/libraries/simple-rankings-server.html">
+                            Simple Rankings Server
+                          </a>
+                        </p>
+                        <p class="subtitle is-6 article-subtitle">
+                          on 2020-04-25
+                        </p>
+                        <p class="tags">
+                          <span class="tag is-primary">
+                            library
+                          </span>
+                          <span class="tag is-primary">
+                            server
+                          </span>
+                          <span class="tag is-primary">
+                            ranking
+                          </span>
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                  <div class="content article-body">
-                    <p>Simple Rankings Serverは、複数のゲームのオンラインランキングを単一のアプリケーションで手軽に管理することを目的としたREST-APIサーバーです。</p>
-<p>主にF# + Suave + Dapper + SQLiteという技術構成です。</p>
-<ul>
-<li><a href="https://www.amusement-creators.info/articles/simple-rankings-server/">自作ゲームに手軽にオンラインランキングを導入しよう！ </a></li>
-<li><a href="https://github.com/wraikny/simple-rankings-server">wraikny/simple-rankings-server - GitHub</a></li>
-</ul>
+                    <div class="content article-body">
+                      <p>Simple Rankings Serverは、複数のゲームのオンラインランキングを単一のアプリケーションで手軽に管理することを目的としたREST-APIサーバーです。</p>
 
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-            <div class="post-list-grid-item">
-              <div class="card article">
-                <div class="card-content">
-                  <div class="media">
-                    <div class="media-content has-image-centered">
-                      <p class="title article-title">
-                        <a href="/libraries/affogato.html">
-                          Affogato
-                        </a>
-                      </p>
-                      <p class="subtitle is-6 article-subtitle">
-                        on 2019-10-14
-                      </p>
-                      <p class="tags">
-                        <span class="tag is-primary">
-                          library
-                        </span>
-                        <span class="tag is-primary">
-                          fsharp
-                        </span>
-                      </p>
+              <div class="post-list-grid-item">
+                <div class="card article">
+                  <div class="card-content">
+                    <div class="media">
+                      <div class="media-content has-image-centered">
+                        <p class="title article-title">
+                          <a href="/libraries/affogato.html">
+                            Affogato
+                          </a>
+                        </p>
+                        <p class="subtitle is-6 article-subtitle">
+                          on 2019-10-14
+                        </p>
+                        <p class="tags">
+                          <span class="tag is-primary">
+                            library
+                          </span>
+                          <span class="tag is-primary">
+                            fsharp
+                          </span>
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                  <div class="content article-body">
-                    <p>Affogato は F# でのゲームプログラミングを目的とした、SRTP によるベクトル型と、いくつかのアルゴリズムのためのライブラリです。</p>
-<ul>
-<li><a href="https://github.com/wraikny/Affogato">Affogato - GitHub</a></li>
-<li><a href="https://www.nuget.org/packages/Affogato/">Affogato - NuGet Gallery</a></li>
-</ul>
-<!-- more -->
-<h3 id="example">Example</h3>
-<pre><code class="language-fsharp">open Affogato
-let v1 = Vector2.init 1 0 // int Vector2
-let v2 = Vector2.init 2.1f 3.4f // float32 Vector2
-let v3 = v1 |&gt; Vector.map float32 // float32 Vector2
-let v4 = v2 / v3 .* 2.0f * v2.yy + v3.xx // float32 Vector2
-let r1 = Rectangle.init v3 v4 // float32 Vector2 Rectangle
-let k = Vector.dot v2 v3 // float32
-</code></pre>
+                    <div class="content article-body">
+                      <p>Affogato は F# でのゲームプログラミングを目的とした、SRTP によるベクトル型と、いくつかのアルゴリズムのためのライブラリです。</p>
 
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
+    <footer class="site-footer">
+      <div class="container site-footer-content">
+        <p>
+          © 2026 wraikny All Rights Reserved.
+        </p>
+        <a href="/privacy-policy/">
+          Privacy Policy
+        </a>
+      </div>
+      <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/highlight.min.js"></script>
+      <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/languages/fsharp.min.js"></script>
+      <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/languages/csharp.min.js"></script>
+      <script>
+        hljs.highlightAll()
+      </script>
+      <script type="text/javascript" src="/js/navbar_burger.js"></script>
+      <script type="text/javascript" src="/js/external_a.js"></script>
+    </footer>
   </body>
-  <footer>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/highlight.min.js"></script>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/languages/fsharp.min.js"></script>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/languages/csharp.min.js"></script>
-    <script>
-      hljs.highlightAll()
-    </script>
-    <script type="text/javascript" src="/js/navbar_burger.js"></script>
-    <script type="text/javascript" src="/js/external_a.js"></script>
-  </footer>
 </html>

@@ -15,7 +15,7 @@
       Do.fs - wraikny's
     </title>
     <link rel="icon" type="image/vnd.microsoft.icon" href="/images/favicon/wraikny_favicon.ico"/>
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin=""/>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400&display=swap"/>
@@ -56,44 +56,45 @@
         </div>
       </div>
     </nav>
-    <section class="hero is-info is-small is-bold">
-      <div class="hero-body">
-        <div class="container has-image-centered">
-          <h1 class="title">
-            Do.fs
-          </h1>
+    <div class="site-main" role="main">
+      <section class="hero is-info is-small is-bold">
+        <div class="hero-body">
+          <div class="container has-image-centered">
+            <h1 class="title">
+              Do.fs
+            </h1>
+          </div>
         </div>
-      </div>
-    </section>
-    <div class="container">
-      <section class="articles">
-        <div class="column is-10 is-offset-1">
-          <div class="card article">
-            <div class="card-content">
-              <div class="media">
-                <div class="media-content has-image-centered">
-                  <p class="title article-title">
-                    <a href="/libraries/do.fs.html">
-                      Do.fs
-                    </a>
-                  </p>
-                  <p class="subtitle is-6 article-subtitle">
-                    on 2022-10-11
-                  </p>
-                  <p class="tags">
-                    <span class="tag is-primary">
-                      library
-                    </span>
-                    <span class="tag is-primary">
-                      fsharp
-                    </span>
-                  </p>
+      </section>
+      <div class="container">
+        <section class="articles">
+          <div class="column is-10 is-offset-1">
+            <div class="card article">
+              <div class="card-content">
+                <div class="media">
+                  <div class="media-content has-image-centered">
+                    <p class="title article-title">
+                      <a href="/libraries/do.fs.html">
+                        Do.fs
+                      </a>
+                    </p>
+                    <p class="subtitle is-6 article-subtitle">
+                      on 2022-10-11
+                    </p>
+                    <p class="tags">
+                      <span class="tag is-primary">
+                        library
+                      </span>
+                      <span class="tag is-primary">
+                        fsharp
+                      </span>
+                    </p>
+                  </div>
                 </div>
-              </div>
-              <div class="content article-body">
-                <p><code>InlineIfLambda</code>属性を利用して最適化された、F#のコンピューテーション式のビルダーの実装です。<br />
-MITライセンスで単一ファイルで実装しています。
-以下の型のビルダーを提供しています。</p>
+                <div class="content article-body">
+                  <p><code>InlineIfLambda</code>属性を利用して最適化された、F#のコンピューテーション式のビルダーの実装です。 MITライセンスで単一ファイルで実装しています。</p>
+
+                  <p>以下の型のビルダーを提供しています。</p>
 <ul>
 <li><code>Option&lt;'t&gt;</code></li>
 <li><code>ValueOption&lt;'t&gt;</code></li>
@@ -116,29 +117,38 @@ MITライセンスで単一ファイルで実装しています。
 <p>Gnicoさんのこちらの記事が参考になりました、ありがとうございます。</p>
 <p><a href="https://zenn.dev/gnico/articles/5f133dac0585f5">InlineIfLambdaを用いて効率の良いコンピュテーション式ビルダを作成する by Gnico - Zenn</a></p>
 
-              </div>
-              <div class="content article-footer">
-                <div>
-                  <a href="https://twitter.com/share?ref_src=twsrc%5Etfw" class="twitter-share-button" data-show-count="false">
-                    Tweet
-                  </a>
-                  <script async="true" src="https://platform.twitter.com/widgets.js" charSet="utf-8"></script>
+                </div>
+                <div class="content article-footer">
+                  <div>
+                    <a href="https://twitter.com/share?ref_src=twsrc%5Etfw" class="twitter-share-button" data-show-count="false">
+                      Tweet
+                    </a>
+                    <script async="true" src="https://platform.twitter.com/widgets.js" charSet="utf-8"></script>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </div>
     </div>
+    <footer class="site-footer">
+      <div class="container site-footer-content">
+        <p>
+          © 2026 wraikny All Rights Reserved.
+        </p>
+        <a href="/privacy-policy/">
+          Privacy Policy
+        </a>
+      </div>
+      <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/highlight.min.js"></script>
+      <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/languages/fsharp.min.js"></script>
+      <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/languages/csharp.min.js"></script>
+      <script>
+        hljs.highlightAll()
+      </script>
+      <script type="text/javascript" src="/js/navbar_burger.js"></script>
+      <script type="text/javascript" src="/js/external_a.js"></script>
+    </footer>
   </body>
-  <footer>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/highlight.min.js"></script>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/languages/fsharp.min.js"></script>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/languages/csharp.min.js"></script>
-    <script>
-      hljs.highlightAll()
-    </script>
-    <script type="text/javascript" src="/js/navbar_burger.js"></script>
-    <script type="text/javascript" src="/js/external_a.js"></script>
-  </footer>
 </html>

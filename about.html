@@ -15,7 +15,7 @@
       About - wraikny's
     </title>
     <link rel="icon" type="image/vnd.microsoft.icon" href="/images/favicon/wraikny_favicon.ico"/>
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
     <link rel="preconnect" href="https://fonts.googleapis.com"/>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin=""/>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400&display=swap"/>
@@ -56,100 +56,261 @@
         </div>
       </div>
     </nav>
-    <section class="hero is-info is-small is-bold">
-      <div class="hero-body">
-        <div class="container has-image-centered">
-          <h1 class="title">
-            About
-          </h1>
+    <div class="site-main" role="main">
+      <section class="hero is-info is-small is-bold site-banner">
+        <div class="hero-body">
+          <div class="container">
+            <div class="site-content-width site-banner-content">
+              <h1 class="title">
+                About
+              </h1>
+            </div>
+          </div>
         </div>
-      </div>
-    </section>
-    <div class="container">
-      <section class="articles">
-        <div class="column is-10 is-offset-1">
-          <div class="card article">
-            <div class="card-content">
-              <div class="content article-body">
-                <h2 id="profile">Profile</h2>
-<p>wraikny (pron./読み方: [reini/れいにー])</p>
-<img src="../images/wraikny/wraikny_logo_icon.jpg" height="256px">
-<p>更新日：2026年11月30日</p>
-<h2 id="skills">Skills</h2>
-<h3 id="personal-dev">Personal dev</h3>
-<ul>
-<li>F#
-<ul>
-<li>Altseed2 を利用した2Dゲーム実装</li>
-<li>汎用ライブラリ実装</li>
-<li>Discord bot 実装</li>
-<li>REST API ・ DB サーバー</li>
-</ul>
-</li>
-<li>C#
-<ul>
-<li>2Dゲームエンジン Altseed2 (チーム開発)</li>
-<li>ゲーム開発向けのライブラリ実装</li>
-<li>Altseed2 向けライブラリ実装</li>
-</ul>
-</li>
-<li>Rust
-<ul>
-<li>REST API サーバー</li>
-<li>習作として、簡単な CLI ゲーム / GUI アプリケーション</li>
-</ul>
-</li>
-<li>C++
-<ul>
-<li>2Dゲームエンジン Altseed2</li>
-</ul>
-</li>
-</ul>
-<h3 id="for-work">For work</h3>
+      </section>
+      <div class="container">
+        <div class="site-content-width">
+          <div class="about-sections adaptive-card-grid card-shape-square card-columns-3">
+            <div class="about-section about-profile" id="profile">
+              <div class="about-detail">
+                <div class="content">
+                  <div class="profile-layout">
+    <a class="profile-avatar-link no-icon" href="/about" aria-label="Aboutを見る"><img class="profile-avatar" src="/images/wraikny/wraikny_logo_icon.jpg" width="192" height="192" alt="wraiknyのプロフィール画像"></a>
+    <div class="profile-intro">
+        <div class="profile-identity">
+            <p class="profile-name">wraikny</p>
+            <p class="profile-reading">れいにー</p>
+        </div>
+        <p>wraikny@gmail.com</p>
+        <nav class="profile-socials" aria-label="SNSプロフィール">
+            <a class="no-icon" href="https://twitter.com/wraikny" aria-label="X" title="X" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+            <a class="no-icon" href="https://www.instagram.com/wraikny" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
+            <a class="no-icon" href="https://github.com/wraikny" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+            <a class="no-icon" href="https://wraikny.booth.pm" aria-label="BOOTH (Shop)" title="BOOTH (Shop)" target="_blank" rel="noopener noreferrer"><i class="fas fa-store" aria-hidden="true"></i></a>
+            <a class="no-icon" href="https://www.youtube.com/channel/UCZ9gPqMn0Vtd0NTIAQtrt2Q" aria-label="YouTube" title="YouTube" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-youtube" aria-hidden="true"></i></a>
+        </nav>
+    </div>
+</div>
+
+                </div>
+              </div>
+            </div>
+            <div class="about-section" id="skills">
+              <button class="about-card" type="button" hidden="hidden" aria-haspopup="dialog" aria-label="Skillsの詳細を表示">
+                <span class="about-card-title">
+                  Skills
+                </span>
+                <span class="about-card-preview">
+                  個人開発・業務で使用してきた技術や、開発内容をまとめています。
+                </span>
+              </button>
+              <div class="about-detail">
+                <h2 class="title is-4" id="skills-title">
+                  Skills
+                </h2>
+                <div class="content">
+                  <h3 id="section">個人での開発</h3>
+<table>
+<thead>
+<tr>
+<th>タイトル</th>
+<th>概要</th>
+<th>使用技術</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="skill-detail-link" href="/games/routetiles.html" aria-label="RouteTilesの詳細">RouteTiles</a></td>
+<td>2Dパズルゲーム</td>
+<td>F# / Altseed2</td>
+</tr>
+<tr>
+<td><a class="skill-detail-link" href="/libraries/efffs.html" aria-label="EffFsの詳細">EffFs</a></td>
+<td>エフェクトシステム（DI）ライブラリ</td>
+<td>F#</td>
+</tr>
+<tr>
+<td><a class="skill-detail-link" href="/libraries/simple-rankings-server.html" aria-label="Simple Rankings Serverの詳細">Simple Rankings Server</a></td>
+<td>REST API・DBサーバー</td>
+<td>F# / Suave / Dapper / SQLite</td>
+</tr>
+<tr>
+<td><a class="skill-detail-link" href="/libraries/altseed2.html" aria-label="Altseed2の詳細">Altseed2</a></td>
+<td>2Dゲームエンジン（チーム開発）</td>
+<td>C++ / C#</td>
+</tr>
+<tr>
+<td><a class="skill-detail-link" href="/libraries/altseed2-boxui.html" aria-label="Altseed2.BoxUIの詳細">Altseed2.BoxUI</a></td>
+<td>Altseed2向け宣言的UIライブラリ</td>
+<td>C#</td>
+</tr>
+<tr>
+<td><a class="skill-detail-link" href="/libraries/awaitablecoroutine.html" aria-label="AwaitableCoroutineの詳細">AwaitableCoroutine</a></td>
+<td>ゲーム開発向けコルーチンライブラリ</td>
+<td>C#</td>
+</tr>
+<tr>
+<td><a class="skill-detail-link" href="/works/wraindropbot.html" aria-label="Wraindrop Botの詳細">Wraindrop Bot</a></td>
+<td>Discord bot実装</td>
+<td>F# / DSharpPlus / SQLite</td>
+</tr>
+<tr>
+<td>—</td>
+<td>WEBページ用REST APIサーバー・習作のCUI/GUIアプリケーション</td>
+<td>Rust</td>
+</tr>
+</tbody>
+</table>
+<h3 id="section-1">業務での開発</h3>
 <p>期間は目安です。
 並行して開発を行っている場合が多いため、フルコミットしている期間ではありません。</p>
-<ul>
-<li>OCaml
-<ul>
-<li>ライブラリ開発 (2年+)</li>
-<li>REST APIサーバ開発 (2年+)</li>
-</ul>
-</li>
-<li>TypeScript
-<ul>
-<li>Webフロントエンド開発 (4年+)</li>
-<li>REST APIサーバ開発 (3年+)</li>
-</ul>
-</li>
-<li>React Native を利用したモバイルアプリケーション開発 (4年+)
-<ul>
-<li>TypeScript</li>
-<li>Android (Java, Kotlin)</li>
-<li>iOS (Swift)</li>
-</ul>
-</li>
-<li>C# (少し)</li>
-<li>SQL (2年+)
-<ul>
-<li>SQLite</li>
-<li>PostgreSQL</li>
-</ul>
-</li>
-<li>Cloudflare (1年+)
-<ul>
-<li>Cloudflare Worker</li>
-<li>Cloudflare D1</li>
-</ul>
-</li>
-<li>CI/CD
-<ul>
-<li>GitHub Actions</li>
-</ul>
-</li>
-<li>Docker</li>
-</ul>
-<h2 id="brief-history">Brief History</h2>
+<h4 id="section-2">使用技術</h4>
+<p>並行して開発しており期間が被っているものも含みます。</p>
 <table>
+<thead>
+<tr>
+<th>技術</th>
+<th>期間</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OCaml</td>
+<td>2年+</td>
+<td>コード生成ライブラリ・REST APIサーバー開発</td>
+</tr>
+<tr>
+<td>TypeScript</td>
+<td>4年+</td>
+<td>Webフロントエンド・REST APIサーバー・モバイルアプリ開発</td>
+</tr>
+<tr>
+<td>Java</td>
+<td>3年+</td>
+<td>Android・Webサーバー開発</td>
+</tr>
+<tr>
+<td>Kotlin</td>
+<td>~1年</td>
+<td>Android</td>
+</tr>
+<tr>
+<td>Swift</td>
+<td>3年+</td>
+<td>iOSアプリ開発</td>
+</tr>
+<tr>
+<td>SQL</td>
+<td>3年+</td>
+<td>SQLite・PostgreSQLを利用した開発</td>
+</tr>
+<tr>
+<td>Cloudflare</td>
+<td>3年+</td>
+<td>Pages / Workers / D1 / Hono / DurableObjects</td>
+</tr>
+</tbody>
+</table>
+<h4 id="section-3">開発内容</h4>
+<p>並行して開発しており期間が被っているものも含みます。</p>
+<table>
+<thead>
+<tr>
+<th>開発したもの</th>
+<th>期間</th>
+<th>使用技術</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ライブラリ</td>
+<td>3年+</td>
+<td>OCaml / js_of_ocaml / Melange / alcotest</td>
+</tr>
+<tr>
+<td>REST APIサーバー</td>
+<td>2年+</td>
+<td>OCaml / js_of_ocaml / SQLite / TypeScript</td>
+</tr>
+<tr>
+<td>Webフロントエンド</td>
+<td>1年+</td>
+<td>TypeScript / Cycle.js / fp-ts</td>
+</tr>
+<tr>
+<td>Webフロントエンド</td>
+<td>2年+</td>
+<td>TypeScript</td>
+</tr>
+<tr>
+<td>REST APIサーバー</td>
+<td>3年+</td>
+<td>TypeScript / SQLite / Hono</td>
+</tr>
+<tr>
+<td>モバイルアプリケーション</td>
+<td>4年+</td>
+<td>React Native / TypeScript / Android（Java / Kotlin） / iOS（Swift）</td>
+</tr>
+</tbody>
+</table>
+<h4 id="section-4">開発環境</h4>
+<table>
+<thead>
+<tr>
+<th>使用しているもの</th>
+<th>期間</th>
+<th>補足</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VSCode</td>
+<td>5年+</td>
+<td></td>
+</tr>
+<tr>
+<td>Claude Code</td>
+<td>1年</td>
+<td></td>
+</tr>
+<tr>
+<td>Git・GitHub</td>
+<td>5年+</td>
+<td></td>
+</tr>
+<tr>
+<td>CI / CD (GitHub Actions)</td>
+<td>5年+</td>
+<td>更新作業等はたまに行う程度です</td>
+</tr>
+<tr>
+<td>Docker</td>
+<td>4年+</td>
+<td>メンテナンスの頻度は低い</td>
+</tr>
+</tbody>
+</table>
+
+                </div>
+              </div>
+            </div>
+            <div class="about-section" id="brief-history">
+              <button class="about-card" type="button" hidden="hidden" aria-haspopup="dialog" aria-label="Brief Historyの詳細を表示">
+                <span class="about-card-title">
+                  Brief History
+                </span>
+                <span class="about-card-preview">
+                  学歴や職歴、開発に関わってきた活動の経歴です。
+                </span>
+              </button>
+              <div class="about-detail">
+                <h2 class="title is-4" id="brief-history-title">
+                  Brief History
+                </h2>
+                <div class="content">
+                  <table>
 <thead>
 <tr>
 <th>yyyy-MM</th>
@@ -187,24 +348,37 @@
 </tr>
 <tr>
 <td>2022-10</td>
-<td style="text-align: left;">合同会社コトイコンサルタンシー 入社（非常勤有期時短勤務, 80h~100h/月）</td>
+<td style="text-align: left;">合同会社コトイコンサルタンシー 入社（アルバイト）</td>
 </tr>
 <tr>
 <td>2024-01</td>
-<td style="text-align: left;">合同会社コトイコンサルタンシー 契約更新（常勤有期時短勤務, 100h~120h/月）</td>
+<td style="text-align: left;">合同会社コトイコンサルタンシー 契約更新（契約社員）</td>
 </tr>
 <tr>
 <td>2024-09</td>
 <td style="text-align: left;">筑波大学 中途退学</td>
 </tr>
-<tr>
-<td>2026-01</td>
-<td style="text-align: left;">合同会社コトイコンサルタンシー 契約更新（120h~140h/月）</td>
-</tr>
 </tbody>
 </table>
-<h2 id="favorites">Favorites</h2>
-<ul>
+
+                </div>
+              </div>
+            </div>
+            <div class="about-section" id="favorites">
+              <button class="about-card" type="button" hidden="hidden" aria-haspopup="dialog" aria-label="Favoritesの詳細を表示">
+                <span class="about-card-title">
+                  Favorites
+                </span>
+                <span class="about-card-preview">
+                  ゲームや趣味など、好きなものを紹介します。
+                </span>
+              </button>
+              <div class="about-detail">
+                <h2 class="title is-4" id="favorites-title">
+                  Favorites
+                </h2>
+                <div class="content">
+                  <ul>
 <li>Game
 <ul>
 <li>Magic: The Gathering
@@ -249,44 +423,58 @@
 </ul>
 </li>
 </ul>
-<h2 id="link">Link</h2>
-<ul>
-<li><a href="https://twitter.com/wraikny">Twitter</a></li>
-<li><a href="https://www.instagram.com/wraikny">Instagram</a></li>
-<li><a href="https://github.com/wraikny">GitHub</a></li>
-<li><a href="https://wraikny.booth.pm">BOOTH</a></li>
+
+                </div>
+              </div>
+            </div>
+            <div class="about-section" id="link">
+              <button class="about-card" type="button" hidden="hidden" aria-haspopup="dialog" aria-label="Linkの詳細を表示">
+                <span class="about-card-title">
+                  Link
+                </span>
+                <span class="about-card-preview">
+                  制作物や記事の公開先、コミュニティなどへのリンクです。
+                </span>
+              </button>
+              <div class="about-detail">
+                <h2 class="title is-4" id="link-title">
+                  Link
+                </h2>
+                <div class="content">
+                  <ul>
 <li><a href="https://zenn.dev/wraikny">Zenn</a></li>
-<li><a href="https://www.youtube.com/channel/UCZ9gPqMn0Vtd0NTIAQtrt2Q">YouTube</a></li>
 <li><a href="https://freegame-mugen.jp/cms/mt-cp.fcgi?__mode=view&amp;blog_id=1&amp;id=4393">フリーゲーム夢現</a></li>
-<li><a href="https://scrapbox.io/wraikny/">Scrapbox</a></li>
 <li><a href="https://www.amusement-creators.info/authors/wraikny/">AmusementCreators</a></li>
 </ul>
-<h2 id="section">プライバシーポリシー</h2>
-<p>当サイトでは、Googleによるアクセス解析ツール「Googleアナリティクス」を使用しています。
-このGoogleアナリティクスはデータの収集のためにCookieを使用しています。
-このデータは匿名で収集されており、個人を特定するものではありません。</p>
-<p>この機能はCookieを無効にすることで収集を拒否することが出来ますので、お使いのブラウザの設定をご確認ください。
-この規約に関しての詳細は
-<a href="https://marketingplatform.google.com/about/analytics/terms/jp/">Googleアナリティクスサービス利用規約</a>
-のページや
-<a href="https://policies.google.com/technologies/ads?hl=ja">Googleポリシーと規約ページ</a>
-をご覧ください。</p>
 
+                </div>
               </div>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+      <script type="application/json" id="skill-preview-paths">
+        {"/libraries/awaitablecoroutine.html":"/embeds/libraries/awaitablecoroutine.html","/libraries/altseed2-boxui.html":"/embeds/libraries/altseed2-boxui.html","/libraries/altseed2.html":"/embeds/libraries/altseed2.html","/libraries/efffs.html":"/embeds/libraries/efffs.html","/libraries/simple-rankings-server.html":"/embeds/libraries/simple-rankings-server.html","/games/routetiles.html":"/embeds/games/routetiles.html","/works/wraindropbot.html":"/embeds/works/wraindropbot.html"}
+      </script>
+      <script src="/js/about.js" defer="defer"></script>
     </div>
+    <footer class="site-footer">
+      <div class="container site-footer-content">
+        <p>
+          © 2026 wraikny All Rights Reserved.
+        </p>
+        <a href="/privacy-policy/">
+          Privacy Policy
+        </a>
+      </div>
+      <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/highlight.min.js"></script>
+      <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/languages/fsharp.min.js"></script>
+      <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/languages/csharp.min.js"></script>
+      <script>
+        hljs.highlightAll()
+      </script>
+      <script type="text/javascript" src="/js/navbar_burger.js"></script>
+      <script type="text/javascript" src="/js/external_a.js"></script>
+    </footer>
   </body>
-  <footer>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/highlight.min.js"></script>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/languages/fsharp.min.js"></script>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/languages/csharp.min.js"></script>
-    <script>
-      hljs.highlightAll()
-    </script>
-    <script type="text/javascript" src="/js/navbar_burger.js"></script>
-    <script type="text/javascript" src="/js/external_a.js"></script>
-  </footer>
 </html>
