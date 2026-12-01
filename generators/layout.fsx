@@ -191,15 +191,15 @@ let externalSourceName (url: string) =
     | "wraikny.hatenablog.com" -> "はてなブログ"
     | _ -> host
 
+let private resolveThumbnailFit defaultFit (post: Postloader.Post) =
+    match List.contains "thumbnail-fit" post.systemTags, List.contains "thumbnail-trim" post.systemTags with
+    | true, true -> invalidArg "systemTags" ("Conflicting thumbnail-fit and thumbnail-trim: " + post.file)
+    | true, false -> Listconfig.Fit
+    | false, true -> Listconfig.Trim
+    | false, false -> defaultFit
+
 let private postLayoutWithThumbnail thumbnailStyle thumbnailFit (useSummary: bool) pinned (post: Postloader.Post) =
-    let thumbnailFit =
-        if useSummary then
-            match List.contains "thumbnail-fit" post.systemTags, List.contains "thumbnail-trim" post.systemTags with
-            | true, true -> invalidArg "systemTags" ("Conflicting thumbnail-fit and thumbnail-trim: " + post.file)
-            | true, false -> Listconfig.Fit
-            | false, true -> Listconfig.Trim
-            | false, false -> thumbnailFit
-        else thumbnailFit
+    let thumbnailFit = if useSummary then resolveThumbnailFit thumbnailFit post else thumbnailFit
     let pageLink =
         post.externalLink |> Option.defaultValue post.link
 
@@ -345,6 +345,7 @@ let pinnedPostcardsLayout posts =
 
 /// A fragment only: no page shell, scripts, analytics, or live-reload connection.
 let embeddedCard (post: Postloader.Post) =
+    let thumbnailFit = resolveThumbnailFit Listconfig.Fit post
     let description =
         post.description
         |> Option.filter (System.String.IsNullOrWhiteSpace >> not)
@@ -352,7 +353,11 @@ let embeddedCard (post: Postloader.Post) =
     div [ Class "project-embed-card" ] [
         match post.thumbnail with
         | Some src ->
-            figure [ Class "project-embed-image" ] [
+            let imageClass =
+                match thumbnailFit with
+                | Listconfig.Fit -> "project-embed-image"
+                | Listconfig.Trim -> "project-embed-image project-embed-image-trim"
+            figure [ Class imageClass ] [
                 image [ Src src; Alt ""; HtmlProperties.Custom ("width", "320"); HtmlProperties.Custom ("height", "180") ] []
             ]
         | None -> ()

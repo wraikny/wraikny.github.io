@@ -45,7 +45,7 @@ systemTags: pinned-0, thumbnail-trim
 
 - `pinned-0`、`pinned-1` のように書くと、それだけで固定対象になる。番号の小さいものを先頭へ並べ、同じ番号では通常どおり公開日降順にする。番号なしの `pinned` はすべての番号付きより後に、公開日降順で並べる。通常一覧やカテゴリ一覧の並び順は変えない。
 - 複数の `pinned-N` がある場合は最小値を採用する。`pinned` と番号指定が併存する場合も番号を使う。NはInt32範囲の符号付き整数（負数の例は `pinned--1`）。不正な値・範囲外の番号だけでは固定対象にならない。
-- `thumbnail-trim` は切り抜き、`thumbnail-fit` は全体表示を指定する。固定グループだけでなくGames・Works・Librariesなどの一覧でも上書きし、未指定なら各表示の標準設定を使う。既定値は固定グループ・GamesがFit、Works・LibrariesがTrim。
+- `thumbnail-trim` は切り抜き、`thumbnail-fit` は全体表示を指定する。固定グループだけでなくGames・Works・Librariesなどの一覧と、Skillsのポップアップ用埋め込みカードでも上書きし、未指定なら各表示の標準設定を使う。既定値は固定グループ・Games・ポップアップがFit、Works・LibrariesがTrim。
 - `thumbnail-trim` と `thumbnail-fit` の同時指定は、どちらかを暗黙に優先せず、対象ファイル名付きの生成エラーにする。
 - サムネイルの枠が `Original` の一覧では元画像比率を維持するため、Fit／Trimによる切り抜きは発生しない。詳細ページの画像表示は変更しない。サムネイル用タグだけでは固定対象にならない。
 
