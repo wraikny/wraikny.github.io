@@ -163,4 +163,38 @@ require "Fixture external description" externalHtml
 require "掲載先： Zenn" externalHtml
 forbid "Fixture summary" externalHtml
 
-printfn "PASS: default layout, configurable columns, thumbnail ratio and fit/trim, filtering, ordering, invalid settings, and external description"
+let descriptionWithLinks =
+    "Use [**label** with `code`](https://example.com/docs), <https://example.com/auto>, <a href='https://example.com/raw' title='a > b'><em>raw label</em></a>, and `<a>` as code."
+let linked = { older with link = "/works/linked.html"; description = Some descriptionWithLinks }
+let anchorCount html = System.Text.RegularExpressions.Regex.Matches(html, "<a(?=\\s|>)").Count
+for html in [ render Listpage.defaultConfig [ linked ]; render thumbnailConfig [ linked ]
+              render adaptive [ linked ]; Layout.pinnedPostcardsLayout [ linked ] |> HtmlElement.ToString ] do
+    if anchorCount html <> 1 then failwith "A list card must have exactly one link"
+    require "article-link no-icon" html
+    require ("href=\"" + linked.link + "\"") html
+    forbid "<a href=\"https://example.com" html
+    require "<strong>label</strong> with <code>code</code>" html
+    require "<em>raw label</em>" html
+    require "&lt;a&gt;" html
+    require "https://example.com/auto" html
+    forbid "fa-external-link-alt" html
+let detailHtml = Layout.postLayout false linked |> HtmlElement.ToString
+require "href=\"https://example.com/docs\"" detailHtml
+require "href='https://example.com/raw'" detailHtml
+forbid "article-link" detailHtml
+let fallback = { older with summary = "<p>Read <a href='/other.html'><em>the summary</em></a>.</p>" }
+let fallbackHtml = render Listpage.defaultConfig [ fallback ]
+if anchorCount fallbackHtml <> 1 then failwith "Summary fallback must not nest links"
+require "<em>the summary</em>" fallbackHtml
+let externalLinked = render Listpage.defaultConfig [ { linked with externalLink = external.externalLink } ]
+if anchorCount externalLinked <> 1 then failwith "An external card must have one link"
+require "href=\"https://zenn.dev/wraikny/articles/example\"" externalLinked
+require "target=\"_blank\"" externalLinked
+require "rel=\"noopener noreferrer\"" externalLinked
+if System.Text.RegularExpressions.Regex.Matches(externalLinked, "fa-external-link-alt").Count <> 1 then
+    failwith "Only the external card title should display an external icon"
+let preservedHtml = "<abbr title='abbreviation'>A</abbr><a-note>Note</a-note><A HREF=\"/x\" title=\"x > y\">Label</A>"
+if HtmlLinks.withoutLinks preservedHtml <> "<abbr title='abbreviation'>A</abbr><a-note>Note</a-note>Label" then
+    failwith "Removing anchor tags must preserve other elements and handle quoted attributes"
+
+printfn "PASS: list layouts, thumbnail overrides, filtering, ordering, one-link cards, and linked descriptions"
