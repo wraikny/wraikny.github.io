@@ -50,7 +50,8 @@ let generate (ctx: SiteContents) (_: string) (_: string) =
                                 span [ Class "about-card-more" ] [ !! "詳しく見る" ]
                             ]
                         div [ Class "about-detail" ] [
-                            h2 [ Class "title is-4"; Id (section.Id + "-title") ] [ !! section.Title ]
+                            if not profile then
+                                h2 [ Class "title is-4"; Id (section.Id + "-title") ] [ !! section.Title ]
                             div [ Class "content" ] [ !! section.Content ]
                         ]
                     ]

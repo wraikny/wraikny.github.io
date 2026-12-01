@@ -164,15 +164,30 @@ code {
 .about-dialog::-webkit-scrollbar,
 .about-detail .content::-webkit-scrollbar { display: none; }
 .about-dialog:not([open]) { display: none; }
-.about-dialog::backdrop { background: #0009; }
-.about-dialog-close {
-  display: block;
+.about-dialog::backdrop {
+  background: #0007;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.about-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
   position: sticky;
   top: 0;
   z-index: 1;
+  margin-bottom: .75rem;
+  padding-bottom: .75rem;
+  background: white;
+}
+.about-dialog-header .title { margin: 0; min-width: 0; }
+.about-dialog-close {
+  display: block;
+  flex-shrink: 0;
   width: 2.5rem;
   height: 2.5rem;
-  margin: 0 0 1rem auto;
+  margin: 0;
   padding: 0;
   border: 0;
   border-radius: 50%;

@@ -48,6 +48,7 @@ for section in aboutSections do
     check (about.Contains(section.Content)) ("About content lost: " + section.Title)
 check (Regex.Matches(about, "class=\"about-card\"").Count = aboutSections.Length - 1) "Profile must be a large visible card"
 check (about.Contains("class=\"about-section about-profile\"")) "Missing profile card"
+check (not (about.Contains("id=\"profile-title\""))) "Profile card should not repeat a Profile heading"
 for brand in [ "x-twitter"; "instagram"; "github" ] do
     check (about.Contains("fa-brands fa-" + brand)) ("Missing profile social icon: " + brand)
 check (not (about.Contains("Googleアナリティクスサービス利用規約"))) "Privacy policy should live on its own page"
@@ -56,14 +57,13 @@ check (privacy.Contains("Googleアナリティクスサービス利用規約")) 
 let skills = aboutSections |> List.find (fun section -> section.Id = "skills")
 check (Regex.Matches(skills.Content, "<table>").Count = 3) "Skills must have one personal and two work tables"
 let personal = Regex.Match(skills.Content, "<table>.*?</table>", RegexOptions.Singleline).Value
-check (Regex.Matches(personal, "<th>").Count = 3) "Personal dev must have overview, title, and technologies columns"
+check (Regex.Matches(personal, "<th>(.*?)</th>") |> Seq.cast<Match> |> Seq.map (fun cell -> cell.Groups[1].Value) |> Seq.toList = [ "タイトル"; "概要"; "使用技術" ]) "Personal dev column order changed"
 for row in Regex.Matches(personal, "<tr>(.*?)</tr>", RegexOptions.Singleline) do
     let cells = Regex.Matches(row.Groups[1].Value, "<td>(.*?)</td>", RegexOptions.Singleline)
     if cells.Count > 0 then
         check (cells.Count = 3) "Personal dev row has missing columns"
         check (not (cells[2].Value.Contains("、"))) "Technologies must be separated by slashes"
-        if cells[1].Value.Contains("skill-detail-link") then
-            check (not (cells[0].Value.Contains("skill-detail-link"))) "Project links belong in the title column"
+        check (not (cells[1].Value.Contains("skill-detail-link"))) "Project links belong in the first (title) column"
 for link in Regex.Matches(skills.Content, "class=\"skill-detail-link\" href=\"([^\"]+)\"") do
     check (File.Exists(Path.Combine(root, "_public", link.Groups[1].Value.TrimStart('/')))) "Broken skill detail link"
 check (not (skills.Content.Contains("fa-info-circle"))) "Skills should link the title text, not an icon"

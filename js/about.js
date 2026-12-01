@@ -25,7 +25,10 @@
     close.append(closeIcon);
     close.autofocus = true;
     close.addEventListener('click', () => dialog.close());
-    dialog.append(close, detail);
+    const header = document.createElement('div');
+    header.className = 'about-dialog-header';
+    header.append(detail.querySelector('h2'), close);
+    dialog.append(header, detail);
     section.append(dialog);
     const open = () => {
       container.querySelectorAll('dialog[open]').forEach(other => {
