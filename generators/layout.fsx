@@ -212,7 +212,6 @@ let private postLayoutWithThumbnail thumbnailStyle thumbnailFit (useSummary: boo
         post.externalLink |> Option.defaultValue post.link
 
     div [Class (if pinned then "card article pinned-card" else "card article")] [
-        yield! projectStatusBadge post
         if pinned then
             span [ Class "pinned-badge"; HtmlProperties.Custom ("role", "img")
                    HtmlProperties.Custom ("aria-label", "固定表示"); HtmlProperties.Custom ("title", "固定表示") ] [
@@ -238,15 +237,15 @@ let private postLayoutWithThumbnail thumbnailStyle thumbnailFit (useSummary: boo
             ]
         | None -> ()
 
-        div [Class (if post.status.IsSome && post.thumbnail.IsNone then "card-content status-card-content" else "card-content")] [
+        div [Class "card-content"] [
             div [Class "media"] [
                 div [Class "media-content has-image-centered"] [
                     p [Class "title article-title"; ] [
                         postLink post [!! post.title]
                     ]
-                    p [Class "subtitle is-6 article-subtitle"] [
-                        // a [Href "#"] [!! (defaultArg post.author "")]
-                        !! (sprintf "on %s" (published post))
+                    div [ Class "article-meta-row" ] [
+                        p [Class "subtitle is-6 article-subtitle"] [ !! (published post) ]
+                        yield! projectStatusBadge post
                     ]
                     p [Class "tags"] (
                         post.tags
@@ -361,8 +360,7 @@ let embeddedCard (post: Postloader.Post) =
         post.description
         |> Option.filter (System.String.IsNullOrWhiteSpace >> not)
         |> Option.defaultWith (fun () -> failwithf "Missing project description: %s" post.file)
-    div [ Class (if post.status.IsSome && post.thumbnail.IsNone then "project-embed-card status-embed-content" else "project-embed-card") ] [
-        yield! projectStatusBadge post
+    div [ Class "project-embed-card" ] [
         match post.thumbnail with
         | Some src ->
             let imageClass =
@@ -376,6 +374,8 @@ let embeddedCard (post: Postloader.Post) =
         h3 [ Class "project-embed-title" ] [
             !! (System.Net.WebUtility.HtmlEncode post.title)
         ]
+        if post.status.IsSome then
+            div [ Class "embed-meta-row" ] [ yield! projectStatusBadge post ]
         div [ Class "project-embed-description content" ] [ !! (Postloader.renderDescription description) ]
     ]
 

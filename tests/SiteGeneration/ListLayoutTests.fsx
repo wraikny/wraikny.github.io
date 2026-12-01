@@ -31,6 +31,16 @@ for value in [ "active"; "released"; "completed"; "finished"; "archived" ] do
     let status = Postloader.parseStatus (Some value)
     let _, label = Postloader.statusInfo status.Value
     let fixture = { older with status = status }
+    let listHtml = render Listpage.defaultConfig [ fixture ]
+    let row = System.Text.RegularExpressions.Regex.Match(listHtml, "<div class=\"article-meta-row\">.*?</div>", System.Text.RegularExpressions.RegexOptions.Singleline).Value
+    require ("data-project-status=\"" + value + "\"") row
+    require (Layout.published fixture) row
+    forbid ("on " + Layout.published fixture) row
+    let pinnedHtml = Layout.pinnedPostcardsLayout [ fixture ] |> HtmlElement.ToString
+    require "article-meta-row" pinnedHtml
+    require "article-subtitle" pinnedHtml
+    require (Layout.published fixture) pinnedHtml
+    forbid ("on " + Layout.published fixture) pinnedHtml
     for html in [ render Listpage.defaultConfig [ fixture ]; Layout.postLayout false fixture |> HtmlElement.ToString
                   Layout.embeddedCard { fixture with description = Some "Status fixture" } |> HtmlElement.ToString ] do
         require ("data-project-status=\"" + value + "\"") html
