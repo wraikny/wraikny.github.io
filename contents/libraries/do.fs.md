@@ -3,10 +3,9 @@ layout: post
 title: Do.fs
 published: 2022-10-11
 tags: library,fsharp
+description: `InlineIfLambda`属性を利用して最適化された、F#のコンピューテーション式のビルダーの実装です。 MITライセンスで単一ファイルで実装しています。
 ---
 
-`InlineIfLambda`属性を利用して最適化された、F#のコンピューテーション式のビルダーの実装です。  
-MITライセンスで単一ファイルで実装しています。
 以下の型のビルダーを提供しています。
 
 * `Option<'t>` 

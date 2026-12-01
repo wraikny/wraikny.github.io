@@ -79,7 +79,10 @@ let config = {
         {Script = "singlepage.fsx"; Trigger = OnFilePredicate singlePagePredicate; OutputFile = Custom postOutputFile }
         {Script = "post.fsx"; Trigger = OnFilePredicate postPredicate; OutputFile = Custom postOutputFile }
         {Script = "about.fsx"; Trigger = Once; OutputFile = NewFileName "about/index.html" }
-        {Script = "index.fsx"; Trigger = Once; OutputFile = NewFileName "index.html" }
+        {Script = "about.fsx"; Trigger = Once; OutputFile = NewFileName "about.html" }
+        {Script = "privacy.fsx"; Trigger = Once; OutputFile = NewFileName "privacy-policy/index.html" }
+        {Script = "index.fsx"; Trigger = Once; OutputFile = MultipleFiles id }
+        {Script = "embed.fsx"; Trigger = Once; OutputFile = MultipleFiles id }
         {Script = "indexgames.fsx"; Trigger = Once; OutputFile = NewFileName "games.html" }
         {Script = "indexworks.fsx"; Trigger = Once; OutputFile = NewFileName "works.html" }
         {Script = "indexlibraries.fsx"; Trigger = Once; OutputFile = NewFileName "libraries.html" }

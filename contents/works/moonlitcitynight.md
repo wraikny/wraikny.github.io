@@ -4,9 +4,8 @@ title: Moonlit City Night Shader
 published: 2020-10-7
 tags: work,vrchat,shader
 thumbnail: /images/works/moonlitcitynight/moonlitcitynight-1.jpg
+description: 月に照らされた夜のビル群を観る夜景のシェーダです。
 ---
-
-月に照らされた夜のビル群を観る夜景のシェーダです。
 
 [Moonlit City Night Shader - wraikny's shop](https://wraikny.booth.pm/items/2432301)
 

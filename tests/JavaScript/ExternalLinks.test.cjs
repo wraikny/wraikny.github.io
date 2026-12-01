@@ -33,7 +33,7 @@ function run(anchors, readyState = 'complete') {
         baseURI: pageUrl,
         readyState,
         querySelectorAll(selector) {
-            assert.equal(selector, '.article-body a[href]');
+            assert.equal(selector, '.article-body a[href], .about-detail .content a[href]');
             return anchors;
         },
         addEventListener(event, callback) {

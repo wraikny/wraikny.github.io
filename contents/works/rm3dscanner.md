@@ -4,9 +4,8 @@ title: Ray marching 3D Scanner
 published: 2018-10-25
 tags: work,vrchat,shader
 thumbnail: /images/works/rm3dscanner/rm3dscanner_1.jpg
+description: レイマーチングを用いた3Dスキャナーです。
 ---
-
-レイマーチングを用いた3Dスキャナーです。
 
 BOOTHにて販売しています。
 

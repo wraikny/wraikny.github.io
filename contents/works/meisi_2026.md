@@ -4,9 +4,8 @@ title: ロゴ・名刺デザイン
 published: 2026-11-23
 tags: work,design
 thumbnail: /images/works/meisi/wraikny_meisi_photo.jpg
+description: [Affinity](https://www.affinity.studio/ja_jp) を利用したデザイン制作です。
 ---
-
-[Affinity](https://www.affinity.studio/ja_jp) を利用したデザイン制作です。
 
 各種SNS向けにも使用するロゴデザイン、及び名刺のデザインを新規に作成しました。
 

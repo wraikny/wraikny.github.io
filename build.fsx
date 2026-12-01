@@ -26,6 +26,8 @@ let watchTests = Path.Combine(root, "tests/FornaxWatch/WatchPolicyTests.fsx")
 let routeTests = Path.Combine(root, "tests/SiteGeneration/RoutesTests.fsx")
 let indexingTests = Path.Combine(root, "tests/SiteGeneration/IndexingTests.fsx")
 let listTests = Path.Combine(root, "tests/SiteGeneration/ListLayoutTests.fsx")
+let homeAboutTests = Path.Combine(root, "tests/SiteGeneration/HomeAboutTests.fsx")
+let embedTests = Path.Combine(root, "tests/SiteGeneration/EmbedTests.fsx")
 let javascriptTests = Path.Combine(root, "tests/JavaScript/ExternalLinks.test.cjs")
 
 // Invoke the CLI directly, without depending on FAKE's MSBuild binary-log reader.
@@ -68,6 +70,12 @@ Target.create "Test.Indexing" (fun _ -> runDotnet "fsi" [ "--exec"; indexingTest
 Target.description "Verify configurable list rendering and validation."
 Target.create "Test.Lists" (fun _ -> runDotnet "fsi" [ "--exec"; listTests ])
 
+Target.description "Verify static Home pagination and About content preservation."
+Target.create "Test.HomeAbout" (fun _ -> runDotnet "fsi" [ "--exec"; homeAboutTests ])
+
+Target.description "Verify embedded project cards and description rendering."
+Target.create "Test.Embeds" (fun _ -> runDotnet "fsi" [ "--exec"; embedTests ])
+
 Target.description "Verify browser JavaScript link handling with Node.js."
 Target.create "Test.JavaScript" (fun _ ->
     let result =
@@ -104,5 +112,7 @@ Target.create "Clean" (fun _ ->
 "Test.Routes" ==> "Check" |> ignore
 "Test.JavaScript" ==> "Check" |> ignore
 "Restore.Tools" ==> "Test.Lists" ==> "Check" |> ignore
+"Build" ==> "Test.HomeAbout" ==> "Check" |> ignore
+"Build" ==> "Test.Embeds" ==> "Check" |> ignore
 
 Target.runOrDefaultWithArguments "Build"

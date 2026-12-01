@@ -1,6 +1,6 @@
 let targets = [
-    {| title = "About"
-       filename = "contents/about.md"
+    {| title = "Privacy Policy"
+       filename = "contents/privacy-policy.md"
        showNavBar = true
        noIndex = false |}
     {| title = "アバター資料（ネーヴェ）"

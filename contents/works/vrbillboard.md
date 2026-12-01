@@ -3,10 +3,8 @@ layout: post
 title: VR Billboard Shader
 published: 2019-3-20
 tags: work,vrchat,shader
+description: VR向けのBillboardライクなシェーダ(Unity)です。 VR状態で頭を振ってもくるくると回転しません。
 ---
-
-VR向けのBillboardライクなシェーダ(Unity)です。
-VR状態で頭を振ってもくるくると回転しません。
 
 [VR Billboard Shader](https://wraikny.booth.pm/items/1196602)
 

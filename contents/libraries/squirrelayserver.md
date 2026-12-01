@@ -3,9 +3,10 @@ layout: post
 title: SquirrelayServer
 published: 2021-10-12
 tags: library,server,csharp
+description: SquirrelayServer は、複数人で遊ぶリアルタイム通信のためのリレーサーバーです。
 ---
 
-SquirrelayServer は、複数人で遊ぶリアルタイム通信のためのリレーサーバーです。 設定ファイルを記述するだけで色々な種類のゲームで利用できることを目指しています。
+設定ファイルを記述するだけで色々な種類のゲームで利用できることを目指しています。
 
 - [wraikny/SquirrelayServer - GitHub](https://github.com/wraikny/SquirrelayServer)
 

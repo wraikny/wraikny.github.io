@@ -45,6 +45,9 @@ let private markdownPipeline =
         .UseGenericAttributes()
         .Build()
 
+/// Descriptions are short Markdown introductions, shared by lists, details and embeds.
+let renderDescription description = Markdown.ToHtml(description, markdownPipeline)
+
 ///`fileContent` - content of page to parse. Usually whole content of `.md` file
 ///returns HTML version of content of the page
 let private getContent (fileContent : string) link =

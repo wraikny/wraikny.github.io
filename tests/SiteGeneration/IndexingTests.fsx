@@ -15,6 +15,7 @@ for page in excludedPages do
         failwithf "Missing search-excluded page: %s" page
 
 let pages = Directory.GetFiles(root, "*.html", SearchOption.AllDirectories)
+            |> Array.filter (fun path -> not (Path.GetRelativePath(root, path).Replace('\\', '/').StartsWith("embeds/")))
 if pages.Length = 0 then failwith "No generated HTML pages found"
 
 for page in pages do

@@ -3,9 +3,10 @@ layout: post
 title: AwaitableCoroutine
 published: 2021-5-8
 tags: library,csharp,awaitable,coroutine
+description: AwaitableCoroutine は、async/await 構文を使用可能にしたコルーチンを提供する C# 向けライブラリです。
 ---
 
-AwaitableCoroutine は、async/await 構文を使用可能にしたコルーチンを提供する C# 向けライブラリです。 内部的にはTask-Like、Awaitable パターン、AsyncMethodBuilder が使われています。
+内部的にはTask-Like、Awaitable パターン、AsyncMethodBuilder が使われています。
 
 - [AwaitableCoroutine - GitHub](https://github.com/wraikny/AwaitableCoroutine)
 

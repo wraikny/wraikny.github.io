@@ -4,10 +4,13 @@
 #load "../loaders/postloader.fsx"
 #load "../loaders/pageloader.fsx"
 #load "../loaders/globalloader.fsx"
+#load "../loaders/aboutloader.fsx"
 #endif
 
 #load "./const.fsx"
 #load "./listconfig.fsx"
+#load "../utils/Pagination.fsx"
+#load "../utils/Embeds.fsx"
 
 open Html
 
@@ -80,7 +83,7 @@ let layoutWith (showNavBar: bool) (noIndex: bool) (ctx : SiteContents) active bo
                 |> Option.defaultValue ""
             )]
             link [Rel "icon"; Type "image/vnd.microsoft.icon"; Href "/images/favicon/wraikny_favicon.ico"]
-            link [Rel "stylesheet"; Href "https://use.fontawesome.com/releases/v5.5.0/css/all.css"]
+            link [Rel "stylesheet"; Href "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"]
 
             link [ Rel "preconnect"; Href "https://fonts.googleapis.com" ]
             link [ Rel "preconnect"; Href "https://fonts.gstatic.com"; CrossOrigin "" ]
@@ -114,24 +117,43 @@ let layoutWith (showNavBar: bool) (noIndex: bool) (ctx : SiteContents) active bo
                         |> Seq.toList)
                     ]
                 ]
-            yield! bodyCnt
-        ]
+            div [ Class "site-main"; HtmlProperties.Custom ("role", "main") ] bodyCnt
+            footer [ Class "site-footer" ] [
+                div [ Class "container site-footer-content" ] [
+                    p [] [ !! (sprintf "© %d wraikny All Rights Reserved." System.DateTime.UtcNow.Year) ]
+                    a [ Href "/privacy-policy/" ] [ !! "Privacy Policy" ]
+                ]
+                script [ Src <| sprintf "//cdnjs.cloudflare.com/ajax/libs/highlight.js/%s/highlight.min.js" highlightjs] []
+                for lang in [ "fsharp"; "csharp" ] do
+                    script [Src <| sprintf "//cdnjs.cloudflare.com/ajax/libs/highlight.js/%s/languages/%s.min.js" highlightjs lang] []
 
-        footer [] [
-            script [ Src <| sprintf "//cdnjs.cloudflare.com/ajax/libs/highlight.js/%s/highlight.min.js" highlightjs] []
-            for lang in [ "fsharp"; "csharp" ] do
-                script [Src <| sprintf "//cdnjs.cloudflare.com/ajax/libs/highlight.js/%s/languages/%s.min.js" highlightjs lang] []
+                script [] [
+                    !! "hljs.highlightAll()"
+                ]
 
-            script [] [
-                !! "hljs.highlightAll()"
+                script [ Type "text/javascript"; Src "/js/navbar_burger.js" ] []
+                script [ Type "text/javascript"; Src "/js/external_a.js" ] []
             ]
-
-            script [ Type "text/javascript"; Src "/js/navbar_burger.js" ] []
-            script [ Type "text/javascript"; Src "/js/external_a.js" ] []
         ]
     ]
 
 let layout (ctx : SiteContents) active bodyCnt = layoutWith true false ctx active bodyCnt
+
+let pageBanner title =
+    section [ Class "hero is-info is-small is-bold site-banner" ] [
+        div [ Class "hero-body" ] [
+            div [ Class "container" ] [
+                div [ Class "site-content-width site-banner-content" ] [ h1 [ Class "title" ] [ !! title ] ]
+            ]
+        ]
+    ]
+
+let profileCard (profile: Aboutloader.Section) =
+    div [ Class "about-section about-profile"; Id profile.Id ] [
+        div [ Class "about-detail" ] [
+            div [ Class "content" ] [ !! profile.Content ]
+        ]
+    ]
 
 let render (ctx : SiteContents) cnt =
     cnt
@@ -215,8 +237,12 @@ let private postLayoutWithThumbnail thumbnailStyle thumbnailFit (useSummary: boo
             div [Class "content article-body"] [
                 match post.description with
                 | Some description when useSummary ->
-                    p [] [ !! description ]
+                    !! (Postloader.renderDescription description)
                 | _ ->
+                    if not useSummary && Embeds.isProjectLink post.link then
+                        match post.description with
+                        | Some description -> !! (Postloader.renderDescription description)
+                        | None -> ()
                     !! (if useSummary then post.summary else post.content)
 
             ]
@@ -239,6 +265,14 @@ let private postLayoutWithThumbnail thumbnailStyle thumbnailFit (useSummary: boo
 let postLayout useSummary post =
     postLayoutWithThumbnail Listconfig.Original Listconfig.Fit useSummary post
 
+let adaptiveGridClass (config: Listconfig.AdaptiveGrid) =
+    Listconfig.validateGrid config
+    let shape =
+        match config.Shape with
+        | Listconfig.Square -> "square"
+        | Listconfig.Portrait -> "portrait"
+    sprintf "adaptive-card-grid card-shape-%s card-columns-%d" shape config.MaxColumns
+
 let postcardsLayoutWith (config: Listconfig.Config) (posts: #seq<Postloader.Post>) =
     Listconfig.validate config
     let psts =
@@ -249,7 +283,7 @@ let postcardsLayoutWith (config: Listconfig.Config) (posts: #seq<Postloader.Post
     
     div [Class "container"] [
         section [Class "articles"] [
-            div [Class <| sprintf "column is-%d is-offset-%d" Const.CardWidth Const.cardOffset] [
+            div [ Class "site-content-width" ] [
                 match config.Style with
                 | Listconfig.Vertical ->
                     div [Class "tile is-parent is-vertical"] (
@@ -261,9 +295,49 @@ let postcardsLayoutWith (config: Listconfig.Config) (posts: #seq<Postloader.Post
                         psts
                         |> List.map(fun e -> div [Class "post-list-grid-item"] [e])
                     )
+                | Listconfig.AdaptiveTiles grid ->
+                    div [ Class ("post-list-grid " + adaptiveGridClass grid) ] (
+                        psts
+                        |> List.map (fun card ->
+                            div [ Class "post-list-grid-item" ] [ card ])
+                    )
             ]
         ]
     ]
 
 let postcardsLayout posts =
     postcardsLayoutWith Listconfig.defaultConfig posts
+
+/// A fragment only: no page shell, scripts, analytics, or live-reload connection.
+let embeddedCard (post: Postloader.Post) =
+    let description =
+        post.description
+        |> Option.filter (System.String.IsNullOrWhiteSpace >> not)
+        |> Option.defaultWith (fun () -> failwithf "Missing project description: %s" post.file)
+    div [ Class "project-embed-card" ] [
+        match post.thumbnail with
+        | Some src ->
+            figure [ Class "project-embed-image" ] [
+                image [ Src src; Alt ""; HtmlProperties.Custom ("width", "320"); HtmlProperties.Custom ("height", "180") ] []
+            ]
+        | None -> ()
+        h3 [ Class "project-embed-title" ] [ !! (System.Net.WebUtility.HtmlEncode post.title) ]
+        div [ Class "project-embed-description content" ] [ !! (Postloader.renderDescription description) ]
+    ]
+
+let pagination current total =
+    nav [ Class "pagination home-pagination"; HtmlProperties.Custom ("aria-label", "記事一覧のページ") ] [
+        if current > 1 then
+            a [ Class "pagination-previous"; Href (Pagination.url (current - 1)); Rel "prev" ] [ !! "前へ" ]
+        if current < total then
+            a [ Class "pagination-next"; Href (Pagination.url (current + 1)); Rel "next" ] [ !! "次へ" ]
+        ul [ Class "pagination-list" ] [
+            for page in 1 .. total do
+                li [] [
+                    a [ Class (if page = current then "pagination-link is-current" else "pagination-link")
+                        Href (Pagination.url page)
+                        HtmlProperties.Custom ("aria-label", sprintf "%dページ目" page)
+                        if page = current then HtmlProperties.Custom ("aria-current", "page") ] [ !! (page.ToString()) ]
+                ]
+        ]
+    ]

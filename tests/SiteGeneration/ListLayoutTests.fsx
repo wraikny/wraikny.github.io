@@ -44,6 +44,24 @@ for columns in [ 1; 2; 3; 4 ] do
 let thumbnailConfig = {
     Listpage.defaultConfig with Thumbnail = Listconfig.AspectRatio (16, 9)
 }
+let adaptive = {
+    Listpage.defaultConfig with
+        Style = Listconfig.AdaptiveTiles { MaxColumns = 3; Shape = Listconfig.Portrait }
+}
+let adaptiveHtml = render adaptive [ older; newer ]
+require "adaptive-card-grid" adaptiveHtml
+require "card-columns-3" adaptiveHtml
+require "card-shape-portrait" adaptiveHtml
+forbid "data-card-grid" adaptiveHtml
+forbid "--list-columns" adaptiveHtml
+for columns in [ 1; 2; 3 ] do
+    let html = render { adaptive with Style = Listconfig.AdaptiveTiles { MaxColumns = columns; Shape = Listconfig.Square } } [ older; newer ]
+    require (sprintf "card-columns-%d" columns) html
+    require "card-shape-square" html
+let longDescription = String.replicate 200 "Long description. " + "End of description."
+let longHtml = render adaptive [ { older with description = Some longDescription } ]
+require "End of description." longHtml // CSS, not the generator, truncates the visible text.
+forbid "adaptive-card-grid" (Layout.postLayout false older |> HtmlElement.ToString)
 let thumbnailHtml = render thumbnailConfig [ older ]
 if Listpage.defaultConfig.ThumbnailFit <> Listconfig.Fit then
     failwith "Default thumbnail fit must preserve the whole image"
@@ -71,6 +89,8 @@ require "--list-columns: 2" categoryHtml
 for config in [
     { Listpage.defaultConfig with Style = Listconfig.Tiles 0 }
     { Listpage.defaultConfig with Style = Listconfig.Tiles -1 }
+    { adaptive with Style = Listconfig.AdaptiveTiles { MaxColumns = 0; Shape = Listconfig.Portrait } }
+    { adaptive with Style = Listconfig.AdaptiveTiles { MaxColumns = 4; Shape = Listconfig.Portrait } }
     { Listpage.defaultConfig with Thumbnail = Listconfig.AspectRatio (0, 9) }
     { Listpage.defaultConfig with Thumbnail = Listconfig.AspectRatio (16, -1) }
 ] do

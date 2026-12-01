@@ -4,10 +4,8 @@ title: Wraindrop Bot
 published: 2022-1-12
 tags: work,discord,bot
 thumbnail: /images/works/wraindrop-banner.png
+description: よくあるDiscordの読み上げbotです。 WindowsとRaspberry Pi (Raspbian)で動作します。
 ---
-
-よくあるDiscordの読み上げbotです。
-WindowsとRaspberry Pi (Raspbian)で動作します。
 
 [wraikny/WraindropBot - GitHub](https://github.com/wraikny/WraindropBot)
 

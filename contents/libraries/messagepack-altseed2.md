@@ -3,9 +3,9 @@ layout: post
 title: MessagePack.Altseed2
 published: 2021-04-30
 tags: library,altseed2,csharp,messagepack
+description: MessagePack.Altseed2 は、ゲームエンジン [Altseed2](https://altseed.github.io/) 向けの [MessagePack-CSharp](https://github.com/MessagePack-CSharp/MessagePack-CSharp) 拡張ライブラリです。
 ---
 
-MessagePack.Altseed2 は、ゲームエンジン [Altseed2](https://altseed.github.io/) 向けの [MessagePack-CSharp](https://github.com/MessagePack-CSharp/MessagePack-CSharp) 拡張ライブラリです。
 Altseed2 の `Vector2F` や `Vector3F` などの型を、MessagePack でシリアライズできるようになります。NuGet で公開しています。
 
 - [wraikny/MessagePack.Altseed2 - GitHub](https://github.com/wraikny/MessagePack.Altseed2)
