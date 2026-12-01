@@ -32,7 +32,7 @@
 
 let config = {
     Listpage.defaultConfig with
-        Style = Listconfig.Tiles 3
+        Style = Listconfig.AdaptiveTiles { Listconfig.defaultAdaptiveGrid with Shape = Listconfig.Portrait }
         Thumbnail = Listconfig.AspectRatio (16, 9)
 }
 
@@ -43,16 +43,46 @@ let generate (ctx: SiteContents) (projectRoot: string) (page: string) =
 
 - `Vertical`: 従来の縦並び。
 - `Tiles n`: 幅769px以上でn列、768px以下で1列のCSS Grid。
+- `AdaptiveTiles grid`: CSS Gridが形状プリセットの最小幅に応じて1〜`MaxColumns`列へ自動調整する。
 - `Original`: 元画像の比率を使用。
 - `AspectRatio (width, height)`: 一覧画像の枠を指定比率に揃える。枠への収め方は `ThumbnailFit` で指定する。
 - `ThumbnailFit = Fit`（既定値）: `object-fit: contain` で画像全体を表示する。比率が異なる場合は余白ができる。
 - `ThumbnailFit = Trim`: `object-fit: cover` で枠を埋め、はみ出す部分を中央基準で切り抜く。
 
-Works・Librariesは3列・16:9の枠で `ThumbnailFit = Listconfig.Trim` を指定し、Gamesは既定の `Fit` を使う。`Thumbnail = Original` の場合は枠の比率を固定しないため、`ThumbnailFit` による切り抜きは行わない。詳細ページの画像は変更しない。
+Works・Librariesは最大3列・16:9の画像枠で `ThumbnailFit = Listconfig.Trim` を指定し、Gamesは既定の `Fit` を使う。`Thumbnail = Original` の場合は枠の比率を固定しないため、`ThumbnailFit` による切り抜きは行わない。詳細ページの画像は変更しない。
 
-列数・比率の各値は正の整数に限り、不正な設定では生成を失敗させる。記事の抽出・公開日降順・本文・リンク先は維持する。Home等で設定を指定する場合は `Layout.postcardsLayoutWith config posts` を使用でき、既存の `Layout.postcardsLayout posts` は既定値を使う。
+列数・サムネイル比率の各値は正の整数に限り、自動列数の最大値は1〜3に制限する。不正な設定では生成を失敗させる。記事の抽出・公開日降順・本文・リンク先は維持する。Home等で設定を指定する場合は `Layout.postcardsLayoutWith config posts` を使用でき、既存の `Layout.postcardsLayout posts` は既定値を使う。
 
 `dotnet fsi build.fsx --target Test.Lists` で設定と描画を検証し、CIの `Check` でも実行する。画面確認は幅320・390・768・1024・1440pxで行う。
+
+## カード比率に応じた列数と説明文の省略
+
+Aboutの詳細カードとGames・Works・Librariesの一覧は、`generators/listconfig.fsx` の `AdaptiveGrid` 設定を共有する。`MaxColumns` は1〜3、`Shape` はカードの形状を近似するプリセットで、サムネイルの比率とは別の設定。
+
+| ページ | 設定場所 | Shape | 最小カード幅の目安 |
+| --- | --- | --- | --- |
+| About | `generators/about.fsx` の `config` | `Square`（1：1） | 15rem |
+| Games | `generators/indexgames.fsx` の `config.Style` | `Portrait`（2：3） | 20rem |
+| Works | `generators/indexworks.fsx` の `config.Style` | `Portrait`（2：3） | 20rem |
+| Libraries | `generators/indexlibraries.fsx` の `config.Style` | `Portrait`（2：3） | 20rem |
+
+Aboutの設定例:
+
+```fsharp
+let config = {
+    Listconfig.defaultAdaptiveGrid with
+        MaxColumns = 3
+        Shape = Listconfig.Square
+}
+```
+
+Fornaxは `adaptive-card-grid card-shape-square card-columns-3` のようなclass名だけを出力する。CSS Gridの `auto-fit` と `minmax` が利用できる横幅から列数を決め、最大列数を超えず、画面が狭い場合は1列まで減らす。形状の目安はCSSの `.card-shape-square` / `.card-shape-portrait` で調整できる。JSによる寸法測定・ResizeObserver・リサイズイベントでの再計算は行わない。
+
+説明文はAbout・カテゴリ一覧とも最大4行（行高1.5、最大6em）まで表示し、それ以降はCSSで省略する。Aboutの詳細カードは高さ15remに固定する。カテゴリ一覧は画像枠を16：9に揃え、説明文の高さを制限することで長文によるカードの伸びを抑える。タイトル・日付・タグはそのまま表示し、カード内に縦スクロールは追加しない。
+
+これはカードの実寸比率を保証する方式ではなく、説明文の上限と最小幅による近似である。狭い画面や長いタイトルでは比率が目安から外れる場合がある。カードのHTMLと元のdescriptionは全文を保持し、記事ページやAboutのモーダルでは全文を読める。詳細ページ、埋め込みプレビュー、Home・Articlesの説明文は省略の対象外。
+
+JavaScript無効時もカテゴリ一覧の列数調整と説明文の省略は機能する。Aboutは従来どおり全項目の本文を通常表示する。AboutのProfileは常に全列にまたがる。
 
 ## スマートフォンでの表示
 
@@ -144,7 +174,7 @@ For workは「プログラミング言語（言語／期間／用途）」と「
 
 プライバシーポリシーは `contents/privacy-policy.md` に分離し、`/privacy-policy/`（`/privacy-policy`、`/privacy-policy.html` も対応）で通常表示する。共通フッターにCopyrightとポリシーへのリンクを表示し、Home・About・記事・資料ページから移動できる。
 
-HomeとAboutのProfileは、Homeの記事カードと左右位置・幅を揃える共通のコンテナを使用する。名前と読み方は一つのグループにまとめ、読み方をグレーで表示する。プロフィール画像は円形とする。Profileは「Profile」の見出しを省いた常時表示の大きいカードとし、X・Instagram・GitHub・BOOTH（Shop）・YouTubeのリンクをFont Awesomeのアイコンでまとめる。メールアドレスは通常のテキストとして表示する。アイコンには `no-icon` を指定し、外部リンクの補助アイコンを重ねない。アイコンのCSSはFont Awesome 6.7.2に固定する。記事本文とAbout本文の外部HTTP(S)リンクは別タブで開き、`noopener noreferrer` と文字サイズの0.8倍の外部リンクアイコンを付ける。残りのセクションはJavaScript対応環境でPC（769px以上）3列、スマートフォン（768px以下）1列のカードを表示する。カードには見出しと指定した `description` を最大4行で表示する。説明未指定時のみ本文冒頭160文字以内を使用する。右下の角には固定の青い三角形を配置し、カード全体から詳細を開く。画像・表・リストはモーダル内で元の内容を維持する。省略表示の文字量は今後調整可能。
+Home・About・Games・Works・Libraries・Articlesは、`.site-content-width` でバナー内側とカードの左右位置・幅を共通化する。バナーの生成も `Layout.pageBanner` を共有し、Aboutと同じ余白を使用する。Home固有の上余白は加えず、Aboutと同じヘッダー直下の間隔に揃える。名前と読み方は一つのグループにまとめ、読み方をグレーで表示する。プロフィール画像は円形とする。Profileは「Profile」の見出しを省いた常時表示の大きいカードとし、X・Instagram・GitHub・BOOTH（Shop）・YouTubeのリンクをFont Awesomeのアイコンでまとめる。メールアドレスは通常のテキストとして表示する。アイコンには `no-icon` を指定し、外部リンクの補助アイコンを重ねない。アイコンのCSSはFont Awesome 6.7.2に固定する。記事本文とAbout本文の外部HTTP(S)リンクは別タブで開き、`noopener noreferrer` と文字サイズの0.8倍の外部リンクアイコンを付ける。残りのセクションはJavaScript対応環境で、カード比率に応じて1〜3列のカードを表示する。カードには見出しと指定した `description` を最大4行で表示する。説明未指定時のみ本文冒頭160文字以内を使用する。右下の角には固定の青い三角形を配置し、カード全体から詳細を開く。画像・表・リストはモーダル内で元の内容を維持する。省略表示の文字量は今後調整可能。
 
 モーダルは標準の `dialog` を使用し、Font Awesomeの×アイコンのボタン・Esc・背景クリックで閉じる。タイトルと閉じるボタンは同じヘッダー行に配置し、上部の余白を抑える。ボタンには読み上げ用の「閉じる」ラベルを付ける。モーダル表示中は背景をぼかす。通常時は `scrollbar-gutter: stable` で領域を確保し、モーダル表示中はその予約領域を解放して背景とぼかしを画面端まで描画する。表示直前のスクロールバー幅を本文側の余白で補正し、本文・ナビゲーション・フッター内の位置を維持する。背景色を持つ領域は画面端まで広げ、白い帯を残さない。全項目で共通の幅・高さを使用する（幅は最大76rem、高さは最大44rem）。小さい画面では上下に2rem、左右に1remの余白が残るサイズまで縮め、内容量によってモーダルの外寸を変えない。開くと閉じるボタンへフォーカスし、閉じるとカードへ戻す。Tab移動はモーダル内に制限する。スクロールバーは非表示にするが、長い本文のホイール・タッチ・キーボードによるスクロールは維持する。JavaScript無効・`dialog` 未対応環境では全セクションを通常表示する。同じ本文DOMをモーダルへ移動し、全文の二重管理を避ける。資料ページは従来の固定ページ生成のまま。
 

@@ -2,7 +2,7 @@
 
 let config = {
   Listpage.defaultConfig with
-    Style = Listconfig.Tiles 3
+    Style = Listconfig.AdaptiveTiles { Listconfig.defaultAdaptiveGrid with Shape = Listconfig.Portrait }
     Thumbnail = Listconfig.AspectRatio (16, 9)
 }
 

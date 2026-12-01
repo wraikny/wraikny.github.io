@@ -139,6 +139,15 @@ let layoutWith (showNavBar: bool) (noIndex: bool) (ctx : SiteContents) active bo
 
 let layout (ctx : SiteContents) active bodyCnt = layoutWith true false ctx active bodyCnt
 
+let pageBanner title =
+    section [ Class "hero is-info is-small is-bold site-banner" ] [
+        div [ Class "hero-body" ] [
+            div [ Class "container" ] [
+                div [ Class "site-content-width site-banner-content" ] [ h1 [ Class "title" ] [ !! title ] ]
+            ]
+        ]
+    ]
+
 let profileCard (profile: Aboutloader.Section) =
     div [ Class "about-section about-profile"; Id profile.Id ] [
         div [ Class "about-detail" ] [
@@ -256,6 +265,14 @@ let private postLayoutWithThumbnail thumbnailStyle thumbnailFit (useSummary: boo
 let postLayout useSummary post =
     postLayoutWithThumbnail Listconfig.Original Listconfig.Fit useSummary post
 
+let adaptiveGridClass (config: Listconfig.AdaptiveGrid) =
+    Listconfig.validateGrid config
+    let shape =
+        match config.Shape with
+        | Listconfig.Square -> "square"
+        | Listconfig.Portrait -> "portrait"
+    sprintf "adaptive-card-grid card-shape-%s card-columns-%d" shape config.MaxColumns
+
 let postcardsLayoutWith (config: Listconfig.Config) (posts: #seq<Postloader.Post>) =
     Listconfig.validate config
     let psts =
@@ -266,7 +283,7 @@ let postcardsLayoutWith (config: Listconfig.Config) (posts: #seq<Postloader.Post
     
     div [Class "container"] [
         section [Class "articles"] [
-            div [Class <| sprintf "column is-%d is-offset-%d" Const.CardWidth Const.cardOffset] [
+            div [ Class "site-content-width" ] [
                 match config.Style with
                 | Listconfig.Vertical ->
                     div [Class "tile is-parent is-vertical"] (
@@ -277,6 +294,12 @@ let postcardsLayoutWith (config: Listconfig.Config) (posts: #seq<Postloader.Post
                     div [ Class "post-list-grid"; HtmlProperties.Custom ("style", sprintf "--list-columns: %d" columns) ] (
                         psts
                         |> List.map(fun e -> div [Class "post-list-grid-item"] [e])
+                    )
+                | Listconfig.AdaptiveTiles grid ->
+                    div [ Class ("post-list-grid " + adaptiveGridClass grid) ] (
+                        psts
+                        |> List.map (fun card ->
+                            div [ Class "post-list-grid-item" ] [ card ])
                     )
             ]
         ]

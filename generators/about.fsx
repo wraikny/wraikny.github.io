@@ -4,6 +4,8 @@ open Html
 open System.Text.RegularExpressions
 open System.Text.Json
 
+let config = Listconfig.defaultAdaptiveGrid
+
 let generate (ctx: SiteContents) (_: string) (_: string) =
     let sections =
         ctx.TryGetValues<Aboutloader.Section>()
@@ -22,12 +24,10 @@ let generate (ctx: SiteContents) (_: string) (_: string) =
         |> Seq.map (fun post -> post.link, Embeds.url post.link)
         |> dict
     Layout.layout ctx "About" [
-        section [ Class "hero is-info is-small is-bold" ] [
-            div [ Class "hero-body" ] [ div [ Class "container" ] [ h1 [ Class "title" ] [ !! "About" ] ] ]
-        ]
+        Layout.pageBanner "About"
         div [ Class "container" ] [
-            div [ Class "profile-content-width" ] [
-                div [ Class "about-sections" ] [
+            div [ Class "site-content-width" ] [
+                div [ Class ("about-sections " + Layout.adaptiveGridClass config) ] [
                     for section in sections do
                         if section.Id = "profile" then
                             Layout.profileCard section

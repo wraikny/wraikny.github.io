@@ -11,13 +11,7 @@ let generatePage (ctx : SiteContents) current total posts =
     |> Option.defaultValue ""
 
   Layout.layout ctx "Home" [
-    section [Class "hero is-info is-small is-bold"] [
-      div [Class "hero-body"] [
-        div [Class "container has-image-centered"] [
-          h1 [Class "title"] [!!desc]
-        ]
-      ]
-    ]
+    Layout.pageBanner desc
     if current = 1 then
       let profile =
         ctx.TryGetValues<Aboutloader.Section>()
@@ -26,12 +20,12 @@ let generatePage (ctx : SiteContents) current total posts =
       match profile with
       | Some profile ->
         div [ Class "container home-profile" ] [
-          div [ Class "profile-content-width" ] [ Layout.profileCard profile ]
+          div [ Class "site-content-width" ] [ Layout.profileCard profile ]
         ]
       | None -> ()
     Layout.postcardsLayout posts
     div [ Class "container" ] [
-      div [ Class "column is-10 is-offset-1" ] [ Layout.pagination current total ]
+      div [ Class "site-content-width" ] [ Layout.pagination current total ]
     ]
   ]
 
