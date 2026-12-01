@@ -28,6 +28,13 @@ for index, (path, html) in List.indexed expected do
     let actual = File.ReadAllText(Path.Combine(root, "_public", path))
     check (actual = html) ("Generated Home page differs: " + path)
     let count = Regex.Matches(html, "class=\"card article\"").Count
+    let profileIndex = html.IndexOf("class=\"about-section about-profile\"")
+    if index = 0 then
+        check (profileIndex >= 0 && profileIndex < html.IndexOf("class=\"articles\"")) "Home profile must precede the post list"
+        check (html.Contains("class=\"profile-avatar-link no-icon\" href=\"/about\"")) "Home avatar must link to /about"
+        check (not (html.Contains("/js/about.js"))) "Home profile must not initialize About modals"
+    else
+        check (profileIndex = -1) "Archive pages must not repeat the introductory profile"
     check (count <= Pagination.pageSize) "Home renders too many cards"
     cardCount <- cardCount + count
     check (html.Contains("aria-current=\"page\"")) "Missing current page indication"

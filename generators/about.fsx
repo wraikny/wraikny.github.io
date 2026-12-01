@@ -28,9 +28,10 @@ let generate (ctx: SiteContents) (_: string) (_: string) =
         div [ Class "container about-container" ] [
             div [ Class "about-sections" ] [
                 for section in sections do
-                    let profile = section.Id = "profile"
-                    div [ Class (if profile then "about-section about-profile" else "about-section"); Id section.Id ] [
-                        if not profile then
+                    if section.Id = "profile" then
+                        Layout.profileCard section
+                    else
+                        div [ Class "about-section"; Id section.Id ] [
                             button [
                                 Class "about-card"
                                 HtmlProperties.Custom ("type", "button")
@@ -41,12 +42,11 @@ let generate (ctx: SiteContents) (_: string) (_: string) =
                                 span [ Class "about-card-preview" ] []
                                 span [ Class "about-card-more" ] [ !! "詳しく見る" ]
                             ]
-                        div [ Class "about-detail" ] [
-                            if not profile then
+                            div [ Class "about-detail" ] [
                                 h2 [ Class "title is-4"; Id (section.Id + "-title") ] [ !! section.Title ]
-                            div [ Class "content" ] [ !! section.Content ]
+                                div [ Class "content" ] [ !! section.Content ]
+                            ]
                         ]
-                    ]
             ]
         ]
         script [ Type "application/json"; Id "skill-preview-paths" ] [ !! (JsonSerializer.Serialize previews) ]

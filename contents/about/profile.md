@@ -1,5 +1,5 @@
 <div class="profile-layout">
-<img class="profile-avatar" src="/images/wraikny/wraikny_logo_icon.jpg" width="192" height="192" alt="wraiknyのプロフィール画像">
+<a class="profile-avatar-link no-icon" href="/about" aria-label="Aboutを見る"><img class="profile-avatar" src="/images/wraikny/wraikny_logo_icon.jpg" width="192" height="192" alt="wraiknyのプロフィール画像"></a>
 <div class="profile-intro">
 <p class="profile-name">wraikny</p>
 <p>pron./読み方: [reini/れいにー]</p>

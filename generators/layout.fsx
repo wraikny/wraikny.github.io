@@ -139,6 +139,13 @@ let layoutWith (showNavBar: bool) (noIndex: bool) (ctx : SiteContents) active bo
 
 let layout (ctx : SiteContents) active bodyCnt = layoutWith true false ctx active bodyCnt
 
+let profileCard (profile: Aboutloader.Section) =
+    div [ Class "about-section about-profile"; Id profile.Id ] [
+        div [ Class "about-detail" ] [
+            div [ Class "content" ] [ !! profile.Content ]
+        ]
+    ]
+
 let render (ctx : SiteContents) cnt =
     cnt
     |> HtmlElement.ToString

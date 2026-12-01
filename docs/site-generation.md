@@ -104,6 +104,8 @@ Works・Librariesは3列・16:9の枠で `ThumbnailFit = Listconfig.Trim` を指
 
 ## Homeのページ化とAboutのカード表示
 
+Homeの1ページ目は記事一覧の先頭にAboutと同じProfileカードを表示する。内容は `contents/about/profile.md`、描画は `Layout.profileCard` を共有し、プロフィール画像から `/about` へ移動できる。2ページ目以降にはProfileを繰り返し表示しない。
+
 Homeは公開日降順の一覧を1ページ10件に分割する。1ページ目は `/`、2ページ目以降は `/page/2/` のようなURLに出力する。`utils/Pagination.fsx` で件数とURLを定義し、Fornaxの `MultipleFiles` で必要なページだけを生成する。記事が0件でもHomeは生成し、記事数が増えてもページ数の固定上限は設けない。ページ移動は通常のリンクなのでJavaScript不要。開発サーバーも `/page/2/` と `/page/2` に対応する。
 
 Aboutは `contents/about/` 以下の項目別Markdownで管理する。`utils/AboutSections.fsx` に表示順・見出し・アンカーID・ファイル名を定義し、`loaders/aboutloader.fsx` が各ファイルを読み込む。単一ファイルを見出しで分割する処理は使わない。

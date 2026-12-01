@@ -93,6 +93,8 @@ code {
   margin: 1.5rem 0 3rem;
 }
 
+.home-profile { padding-top: 1.5rem; }
+
 .about-container {
   padding: 1.5rem;
 }
@@ -228,6 +230,7 @@ code {
   box-shadow: 0 2px 8px #00000012;
 }
 .profile-layout { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; }
+.profile-avatar-link { display: block; max-width: 100%; flex-shrink: 0; }
 .about-profile .profile-avatar { width: 12rem; height: 12rem; object-fit: contain; border-radius: 1rem; }
 .profile-intro { min-width: 0; }
 .profile-name { font-size: 2rem; font-weight: bold; }

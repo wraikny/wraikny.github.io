@@ -18,6 +18,17 @@ let generatePage (ctx : SiteContents) current total posts =
         ]
       ]
     ]
+    if current = 1 then
+      let profile =
+        ctx.TryGetValues<Aboutloader.Section>()
+        |> Option.defaultValue Seq.empty
+        |> Seq.tryFind (fun section -> section.Id = "profile")
+      match profile with
+      | Some profile ->
+        div [ Class "container home-profile" ] [
+          div [ Class "column is-10 is-offset-1" ] [ Layout.profileCard profile ]
+        ]
+      | None -> ()
     Layout.postcardsLayout posts
     div [ Class "container" ] [
       div [ Class "column is-10 is-offset-1" ] [ Layout.pagination current total ]
