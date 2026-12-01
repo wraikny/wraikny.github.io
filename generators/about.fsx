@@ -1,5 +1,4 @@
 #load "layout.fsx"
-#load "../utils/AboutSections.fsx"
 
 open Html
 open System.Net
@@ -7,13 +6,13 @@ open System.Text.RegularExpressions
 open System.Text.Json
 
 let generate (ctx: SiteContents) (_: string) (_: string) =
-    let about =
-        ctx.TryGetValues<Singlepageloader.SinglePage>()
+    let sections =
+        ctx.TryGetValues<Aboutloader.Section>()
         |> Option.defaultValue Seq.empty
-        |> Seq.find (fun page -> page.file = "contents/about.md")
-    let preamble, sections = AboutSections.split about.content
+        |> Seq.toList
+    let content = sections |> List.map (fun section -> section.Content) |> String.concat "\n"
     let links =
-        Regex.Matches(about.content, "class=\"skill-detail-link\" href=\"([^\"]+)\"")
+        Regex.Matches(content, "class=\"skill-detail-link\" href=\"([^\"]+)\"")
         |> Seq.cast<Match>
         |> Seq.map (fun link -> link.Groups[1].Value)
         |> Set.ofSeq
@@ -35,7 +34,6 @@ let generate (ctx: SiteContents) (_: string) (_: string) =
             div [ Class "hero-body" ] [ div [ Class "container" ] [ h1 [ Class "title" ] [ !! "About" ] ] ]
         ]
         div [ Class "container about-container" ] [
-            div [ Class "content" ] [ !! preamble ]
             div [ Class "about-sections" ] [
                 for section in sections do
                     let profile = section.Id = "profile"

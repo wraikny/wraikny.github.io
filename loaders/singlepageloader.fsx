@@ -2,6 +2,7 @@
 #r "../_lib/Markdig.dll"
 
 #load "../utils/SinglePageTarget.fsx"
+#load "../utils/Markdown.fsx"
 
 open System
 open System.IO
@@ -15,35 +16,14 @@ type SinglePage = {
     showNavBar: bool
     noIndex: bool }
 
-let private markdownPipeline =
-    MarkdownPipelineBuilder()
-        .UseAbbreviations()
-        .UseAutoIdentifiers()
-        .UseCitations()
-        .UseCustomContainers()
-        .UseDefinitionLists()
-        .UseEmphasisExtras()
-        .UseFigures()
-        .UseFooters()
-        .UseFootnotes()
-        .UseGridTables()
-        .UseMathematics()
-        .UseMediaLinks()
-        .UsePipeTables()
-        .UseListExtras()
-        .UseTaskLists()
-        .UseDiagrams()
-        .UseAutoLinks()
-        .UseGenericAttributes()
-        .Build()
 
 let loader (projectRoot: string) (siteContent: SiteContents) =
     for x in targets do
-        let content = File.ReadAllText x.filename
+        let content = File.ReadAllText(Path.Combine(projectRoot, x.filename))
         siteContent.Add
             ({  file = x.filename
                 title = x.title
-                content = Markdown.ToHtml(content, markdownPipeline)
+                content = Markdown.render content
                 showNavBar = x.showNavBar
                 noIndex = x.noIndex })
     

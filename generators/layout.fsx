@@ -4,6 +4,7 @@
 #load "../loaders/postloader.fsx"
 #load "../loaders/pageloader.fsx"
 #load "../loaders/globalloader.fsx"
+#load "../loaders/aboutloader.fsx"
 #endif
 
 #load "./const.fsx"

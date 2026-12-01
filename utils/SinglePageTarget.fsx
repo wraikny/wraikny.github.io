@@ -1,8 +1,4 @@
 let targets = [
-    {| title = "About"
-       filename = "contents/about.md"
-       showNavBar = true
-       noIndex = false |}
     {| title = "プライバシーポリシー"
        filename = "contents/privacy-policy.md"
        showNavBar = true

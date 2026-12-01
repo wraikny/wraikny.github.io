@@ -1,5 +1,4 @@
 #load "../../generators/index.fsx"
-#load "../../utils/AboutSections.fsx"
 
 open System.IO
 open System.Text.RegularExpressions
@@ -14,10 +13,6 @@ for count in [ 0; 1; 9; 10; 11; 50; 101 ] do
     check (pages |> List.forall (fun page -> page.Length <= 10)) "Page exceeds limit"
     check (count = 0 || pages |> List.forall (not << List.isEmpty)) "Empty archive page"
 check (Pagination.url 1 = "/" && Pagination.outputPath 2 = "page/2/index.html") "Page URL changed"
-let preamble, sections = AboutSections.split "intro<h2 id=\"one\">A &amp; B</h2><p>one</p><h2 id=\"two\">Two</h2><h3>Child</h3><p>two</p>"
-check (preamble = "intro" && sections.Length = 2) "Heading split failed"
-check (sections[0].Title = "A & B" && sections[0].Id = "one") "Heading metadata lost"
-check (sections[1].Content = "<h3>Child</h3><p>two</p>") "Section content modified"
 
 let root = Path.GetFullPath(Path.Combine(__SOURCE_DIRECTORY__, "../.."))
 let context =
@@ -26,6 +21,7 @@ let context =
     |> Pageloader.loader root
     |> Postloader.loader root
     |> Singlepageloader.loader root
+    |> Aboutloader.loader root
 let expected = Index.generate context root ""
 let mutable cardCount = 0
 for index, (path, html) in List.indexed expected do
@@ -41,8 +37,13 @@ let posts = context.TryGetValues<Postloader.Post>() |> Option.get |> Seq.length
 check (cardCount = posts) "Archive does not contain every post exactly once"
 let about = File.ReadAllText(Path.Combine(root, "_public/about.html"))
 check (File.ReadAllText(Path.Combine(root, "_public/about/index.html")) = about) "About alias differs"
-let source = context.TryGetValues<Singlepageloader.SinglePage>() |> Option.get |> Seq.find (fun p -> p.file = "contents/about.md")
-let _, aboutSections = AboutSections.split source.content
+let aboutSections = context.TryGetValues<Aboutloader.Section>() |> Option.get |> Seq.toList
+check (aboutSections |> List.map (fun section -> section.Id) = [ "profile"; "skills"; "brief-history"; "favorites"; "link" ]) "About order or incoming anchors changed"
+check (not (File.Exists(Path.Combine(root, "contents/about.md")))) "About content must be managed per section"
+for target in AboutSections.targets do
+    check (File.Exists(Path.Combine(root, target.Filename))) ("Missing About source: " + target.Filename)
+    let output = Path.Combine(root, "_public/about", Path.ChangeExtension(Path.GetFileName(target.Filename), ".html"))
+    check (not (File.Exists output)) "About section source leaked into standalone pages"
 for section in aboutSections do
     check (about.Contains(section.Content)) ("About content lost: " + section.Title)
 check (Regex.Matches(about, "class=\"about-card\"").Count = aboutSections.Length - 1) "Profile must be a large visible card"
@@ -54,9 +55,18 @@ let privacy = File.ReadAllText(Path.Combine(root, "_public/privacy-policy/index.
 check (privacy.Contains("Googleアナリティクスサービス利用規約")) "Privacy policy content missing"
 let skills = aboutSections |> List.find (fun section -> section.Id = "skills")
 check (Regex.Matches(skills.Content, "<table>").Count = 3) "Skills must have one personal and two work tables"
+let personal = Regex.Match(skills.Content, "<table>.*?</table>", RegexOptions.Singleline).Value
+check (Regex.Matches(personal, "<th>").Count = 3) "Personal dev must have overview, title, and technologies columns"
+for row in Regex.Matches(personal, "<tr>(.*?)</tr>", RegexOptions.Singleline) do
+    let cells = Regex.Matches(row.Groups[1].Value, "<td>(.*?)</td>", RegexOptions.Singleline)
+    if cells.Count > 0 then
+        check (cells.Count = 3) "Personal dev row has missing columns"
+        check (not (cells[2].Value.Contains("、"))) "Technologies must be separated by slashes"
+        if cells[1].Value.Contains("skill-detail-link") then
+            check (not (cells[0].Value.Contains("skill-detail-link"))) "Project links belong in the title column"
 for link in Regex.Matches(skills.Content, "class=\"skill-detail-link\" href=\"([^\"]+)\"") do
     check (File.Exists(Path.Combine(root, "_public", link.Groups[1].Value.TrimStart('/')))) "Broken skill detail link"
-check (not (skills.Content.Contains("fa-info-circle"))) "Skills should link the overview text, not an icon"
+check (not (skills.Content.Contains("fa-info-circle"))) "Skills should link the title text, not an icon"
 let json = Regex.Match(about, "<script[^>]*id=\"skill-previews\"[^>]*>(.*?)</script>", RegexOptions.Singleline)
 check json.Success "Missing skill preview data"
 let previews = JsonDocument.Parse(json.Groups[1].Value)

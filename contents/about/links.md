@@ -1,0 +1,6 @@
+- [BOOTH](https://wraikny.booth.pm)
+- [Zenn](https://zenn.dev/wraikny)
+- [YouTube](https://www.youtube.com/channel/UCZ9gPqMn0Vtd0NTIAQtrt2Q)
+- [フリーゲーム夢現](https://freegame-mugen.jp/cms/mt-cp.fcgi?__mode=view&blog_id=1&id=4393)
+- [Scrapbox](https://scrapbox.io/wraikny/)
+- [AmusementCreators](https://www.amusement-creators.info/authors/wraikny/)

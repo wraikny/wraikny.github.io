@@ -88,7 +88,7 @@ Works・Librariesは3列・16:9の枠で `ThumbnailFit = Listconfig.Trim` を指
 
 ナビゲーションの Home は `/` にリンクする。開発用 watch サーバーも `/` で `index.html` を直接配信し、`/index.html` へリダイレクトしない。
 
-`contents/about.md` から `about.html` と `about/index.html` を生成する。末尾スラッシュ付きの `/about/` はディレクトリの `index.html` で表示し、既存の `/about.html` も維持する。`/about` も GitHub Pages のディレクトリ URL の解決で同じページを表示する。
+`contents/about/` の項目別Markdownから `about.html` と `about/index.html` を生成する。末尾スラッシュ付きの `/about/` はディレクトリの `index.html` で表示し、既存の `/about.html` も維持する。`/about` も GitHub Pages のディレクトリ URL の解決で同じページを表示する。
 
 一覧ページも同じ生成スクリプトを再利用し、以下の両形式を出力する。既存の記事ページの出力パスは維持する。
 
@@ -106,9 +106,19 @@ Works・Librariesは3列・16:9の枠で `ThumbnailFit = Listconfig.Trim` を指
 
 Homeは公開日降順の一覧を1ページ10件に分割する。1ページ目は `/`、2ページ目以降は `/page/2/` のようなURLに出力する。`utils/Pagination.fsx` で件数とURLを定義し、Fornaxの `MultipleFiles` で必要なページだけを生成する。記事が0件でもHomeは生成し、記事数が増えてもページ数の固定上限は設けない。ページ移動は通常のリンクなのでJavaScript不要。開発サーバーも `/page/2/` と `/page/2` に対応する。
 
-Aboutは `contents/about.md` から生成されたHTMLを `##` 見出し単位で分割する。URLは `/about`、`/about/`、`/about.html` を維持し、見出し・小見出しへのアンカーも利用できる。
+Aboutは `contents/about/` 以下の項目別Markdownで管理する。`utils/AboutSections.fsx` に表示順・見出し・アンカーID・ファイル名を定義し、`loaders/aboutloader.fsx` が各ファイルを読み込む。単一ファイルを見出しで分割する処理は使わない。
 
-SkillsのPersonal devは「概要／使用技術」の表とし、詳細ページが存在する項目の概要名をリンクにする。対象行はホバー・フォーカス時に淡い青でハイライトし、行のクリックでも詳細へ移動できる。記事のタイトル・概要・サムネイルを生成時にJSONへ埋め込み、ホバーまたはリンクのフォーカス時にプレビューを表示する。別ページ全体の取得やiframeは使わない。プレビューはポインターを重ねても表示を保ち、Esc・スクロール・モーダル終了時に閉じる。タッチ操作は通常のリンク移動を優先する。JavaScript無効時も概要のリンクを使える。
+| ファイル | 内容 |
+| --- | --- |
+| `contents/about/profile.md` | Profile・SNSアイコン |
+| `contents/about/skills.md` | Personal dev・For workのスキル表 |
+| `contents/about/brief-history.md` | 略歴 |
+| `contents/about/favorites.md` | 好きなもの |
+| `contents/about/links.md` | その他のリンク |
+
+項目の追加・並べ替えは上記の定義を編集する。本文ファイルにはカードの見出しを重複記載せず、小見出しは従来どおりMarkdownで記述する。固定ページとAboutのMarkdown変換設定は `utils/Markdown.fsx` で共有する。項目別のファイル自体は個別ページとして出力しない。URLは `/about`、`/about/`、`/about.html` を維持し、見出し・小見出しへのアンカーも利用できる。
+
+SkillsのPersonal devは「概要／タイトル／使用技術」の表とし、使用技術は ` / ` 区切りにする。詳細ページが存在する項目のタイトルをリンクにする。対象行はホバー・フォーカス時に淡い青でハイライトし、行のクリックでも詳細へ移動できる。記事のタイトル・概要・サムネイルを生成時にJSONへ埋め込み、ホバーまたはリンクのフォーカス時にプレビューを表示する。別ページ全体の取得やiframeは使わない。プレビューはポインターを重ねても表示を保ち、Esc・スクロール・モーダル終了時に閉じる。タッチ操作は通常のリンク移動を優先する。JavaScript無効時もタイトルのリンクを使える。
 
 For workは「プログラミング言語（言語／期間／用途）」と「開発内容（開発したもの／期間／使用技術）」の2表に分ける。期間の既存情報を維持し、未記載は「—」とする。Aboutの表は行ごとに白・グレーを交互に表示する。
 

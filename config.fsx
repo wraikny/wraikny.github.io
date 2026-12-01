@@ -8,8 +8,7 @@ open System
 open System.IO
 
 let singlePagePredicate (_, page) =
-    page <> "contents/about.md"
-    && (SinglePageTarget.targets |> List.exists (fun x -> x.filename = page))
+    SinglePageTarget.targets |> List.exists (fun x -> x.filename = page)
 
 let postPredicate (projectRoot: string, page: string) =
     let fileName = Path.Combine(projectRoot, page)
