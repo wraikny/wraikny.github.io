@@ -12,6 +12,7 @@ let post title date tags thumbnail : Postloader.Post = {
     summary = "<p>Fixture summary</p>"
     thumbnail = thumbnail
     externalLink = None
+    description = None
 }
 
 let older = post "Older fixture" (DateTime(2020, 1, 1)) [ "work" ] (Some "/images/example.jpg")
@@ -80,4 +81,13 @@ for config in [
         with :? ArgumentException -> true
     if not rejected then failwith "Invalid list configuration was accepted"
 
-printfn "PASS: default layout, configurable columns, thumbnail ratio and fit/trim, filtering, ordering, and invalid settings"
+let external =
+    { newer with
+        externalLink = Some "https://zenn.dev/wraikny/articles/example"
+        description = Some "Fixture external description" }
+let externalHtml = render Listpage.defaultConfig [ external ]
+require "Fixture external description" externalHtml
+require "掲載先： Zenn" externalHtml
+forbid "Fixture summary" externalHtml
+
+printfn "PASS: default layout, configurable columns, thumbnail ratio and fit/trim, filtering, ordering, invalid settings, and external description"

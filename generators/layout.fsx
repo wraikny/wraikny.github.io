@@ -160,6 +160,15 @@ let postLink (post: Postloader.Post) children =
         ]
 
 
+let externalSourceName (url: string) =
+    let host = System.Uri(url).Host
+    match host with
+    | "www.amusement-creators.info" -> "Amusement Creators"
+    | "zenn.dev" -> "Zenn"
+    | "qiita.com" -> "Qiita"
+    | "wraikny.hatenablog.com" -> "はてなブログ"
+    | _ -> host
+
 let private postLayoutWithThumbnail thumbnailStyle thumbnailFit (useSummary: bool) (post: Postloader.Post) =
     let pageLink =
         post.externalLink |> Option.defaultValue post.link
@@ -204,9 +213,21 @@ let private postLayoutWithThumbnail thumbnailStyle thumbnailFit (useSummary: boo
             ]
 
             div [Class "content article-body"] [
-                !! (if useSummary then post.summary else post.content)
+                match post.description with
+                | Some description when useSummary ->
+                    p [] [ !! description ]
+                | _ ->
+                    !! (if useSummary then post.summary else post.content)
 
             ]
+
+            if useSummary then
+                match post.externalLink with
+                | Some url ->
+                    p [Class "is-size-7 has-text-grey"] [
+                        !! (sprintf "掲載先： %s" (externalSourceName url))
+                    ]
+                | None -> ()
 
             if not useSummary then
                 div [Class "content article-footer"] [
