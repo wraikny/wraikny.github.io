@@ -26,7 +26,7 @@ let generatePage (ctx : SiteContents) current total posts =
       match profile with
       | Some profile ->
         div [ Class "container home-profile" ] [
-          div [ Class "column is-10 is-offset-1" ] [ Layout.profileCard profile ]
+          div [ Class "profile-content-width" ] [ Layout.profileCard profile ]
         ]
       | None -> ()
     Layout.postcardsLayout posts

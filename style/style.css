@@ -95,8 +95,15 @@ code {
 
 .home-profile { padding-top: 1.5rem; }
 
-.about-container {
+.profile-content-width {
   padding: 1.5rem;
+}
+
+@media screen and (min-width: 769px) {
+  .profile-content-width {
+    width: 83.333333%;
+    margin-left: 8.333333%;
+  }
 }
 
 .about-section {
@@ -245,9 +252,12 @@ code {
 }
 .profile-layout { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; }
 .profile-avatar-link { display: block; max-width: 100%; flex-shrink: 0; }
-.about-profile .profile-avatar { width: 12rem; height: 12rem; object-fit: contain; border-radius: 1rem; }
+.about-profile .profile-avatar { width: 12rem; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 50%; }
 .profile-intro { min-width: 0; }
+.profile-identity { display: flex; flex-direction: column; gap: .25rem; margin-bottom: 1rem; }
+.about-profile .profile-identity p { margin: 0; }
 .profile-name { font-size: 2rem; font-weight: bold; }
+.profile-reading { color: #707070; }
 .profile-socials { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.25rem 0; }
 .profile-socials a {
   display: inline-flex;

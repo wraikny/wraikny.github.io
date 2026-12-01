@@ -1,8 +1,10 @@
 <div class="profile-layout">
 <a class="profile-avatar-link no-icon" href="/about" aria-label="Aboutを見る"><img class="profile-avatar" src="/images/wraikny/wraikny_logo_icon.jpg" width="192" height="192" alt="wraiknyのプロフィール画像"></a>
 <div class="profile-intro">
+<div class="profile-identity">
 <p class="profile-name">wraikny</p>
-<p>pron./読み方: [reini/れいにー]</p>
+<p class="profile-reading">pron./読み方: [reini/れいにー]</p>
+</div>
 <nav class="profile-socials" aria-label="SNSプロフィール">
 <a class="no-icon" href="https://twitter.com/wraikny" aria-label="X" title="X" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
 <a class="no-icon" href="https://www.instagram.com/wraikny" aria-label="Instagram" title="Instagram" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>

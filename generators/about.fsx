@@ -25,30 +25,32 @@ let generate (ctx: SiteContents) (_: string) (_: string) =
         section [ Class "hero is-info is-small is-bold" ] [
             div [ Class "hero-body" ] [ div [ Class "container" ] [ h1 [ Class "title" ] [ !! "About" ] ] ]
         ]
-        div [ Class "container about-container" ] [
-            div [ Class "about-sections" ] [
-                for section in sections do
-                    if section.Id = "profile" then
-                        Layout.profileCard section
-                    else
-                        div [ Class "about-section"; Id section.Id ] [
-                            button [
-                                Class "about-card"
-                                HtmlProperties.Custom ("type", "button")
-                                HtmlProperties.Custom ("hidden", "hidden")
-                                HtmlProperties.Custom ("aria-haspopup", "dialog")
-                                HtmlProperties.Custom ("aria-label", section.Title + "の詳細を表示")
-                            ] [
-                                span [ Class "about-card-title" ] [ !! section.Title ]
-                                span [ Class "about-card-preview" ] [
-                                    !! (section.Description |> Option.defaultValue "" |> System.Net.WebUtility.HtmlEncode)
+        div [ Class "container" ] [
+            div [ Class "profile-content-width" ] [
+                div [ Class "about-sections" ] [
+                    for section in sections do
+                        if section.Id = "profile" then
+                            Layout.profileCard section
+                        else
+                            div [ Class "about-section"; Id section.Id ] [
+                                button [
+                                    Class "about-card"
+                                    HtmlProperties.Custom ("type", "button")
+                                    HtmlProperties.Custom ("hidden", "hidden")
+                                    HtmlProperties.Custom ("aria-haspopup", "dialog")
+                                    HtmlProperties.Custom ("aria-label", section.Title + "の詳細を表示")
+                                ] [
+                                    span [ Class "about-card-title" ] [ !! section.Title ]
+                                    span [ Class "about-card-preview" ] [
+                                        !! (section.Description |> Option.defaultValue "" |> System.Net.WebUtility.HtmlEncode)
+                                    ]
+                                ]
+                                div [ Class "about-detail" ] [
+                                    h2 [ Class "title is-4"; Id (section.Id + "-title") ] [ !! section.Title ]
+                                    div [ Class "content" ] [ !! section.Content ]
                                 ]
                             ]
-                            div [ Class "about-detail" ] [
-                                h2 [ Class "title is-4"; Id (section.Id + "-title") ] [ !! section.Title ]
-                                div [ Class "content" ] [ !! section.Content ]
-                            ]
-                        ]
+                ]
             ]
         ]
         script [ Type "application/json"; Id "skill-preview-paths" ] [ !! (JsonSerializer.Serialize previews) ]
