@@ -70,6 +70,8 @@ code {
 }
 .pinned-card .article-meta-row { margin-bottom: 0; }
 .project-status {
+  --project-status-color: #9ba8ba;
+  --project-status-light: #d8dfe8;
   position: relative;
   z-index: 1;
   flex-shrink: 0;
@@ -77,8 +79,9 @@ code {
   min-width: 5.5rem;
   min-height: 1.75rem;
   padding: .25rem .75rem;
-  background: #5b6470;
-  color: white;
+  background: var(--project-status-color);
+  background-image: linear-gradient(135deg, var(--project-status-light), var(--project-status-color));
+  color: #132033;
   font-size: .75rem;
   font-weight: 600;
   line-height: 1.4;
@@ -89,10 +92,11 @@ code {
 }
 .project-status i { color: inherit; margin-right: .375rem; }
 .article-meta-row .project-status { margin-right: -2rem; }
-.project-status-active { background: #1561db; }
-.project-status-released { background: #08c03f; }
-.project-status-completed { background: #03c3d4; }
-.project-status-archived { background: #b43434; }
+.project-status-active { --project-status-color: #76a8f2; --project-status-light: #bfd5f6; }
+.project-status-released { --project-status-color: #75d493; --project-status-light: #c1ebce; }
+.project-status-completed { --project-status-color: #75ccd4; --project-status-light: #c5e8eb; }
+.project-status-finished { --project-status-color: #929db2; --project-status-light: #d2d6df; }
+.project-status-archived { --project-status-color: #d98282; --project-status-light: #efc0c0; }
 
 .article-body iframe[src*="youtube.com/embed/"],
 .article-body iframe[src*="youtube-nocookie.com/embed/"] {
@@ -161,7 +165,8 @@ code {
   width: 3rem;
   height: 3rem;
   border-top-right-radius: inherit;
-  background: #e0ad00;
+  background: #e6b726;
+  background-image: linear-gradient(135deg, #ffe8a3, #e6b726);
   color: white;
   clip-path: polygon(0 0, 100% 0, 100% 100%);
   pointer-events: none;
@@ -171,6 +176,7 @@ code {
   top: .4rem;
   right: .4rem;
   font-size: 1rem;
+  text-shadow: 0 1px 2px #76540080;
   transform: rotate(45deg);
 }
 
@@ -721,10 +727,6 @@ hr { background: var(--site-border); }
 code { background: #102131; color: #bce8dd; }
 .content pre { background: #1e1e1e; color: #dcdcdc; border-radius: 6px; }
 .content pre code { background: transparent; color: inherit; }
-/* Keep the chosen bright status colors with a readable foreground. */
-.project-status-released,
-.project-status-completed { color: #071b23; }
-
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   :root { --site-surface: var(--site-solid-surface); }
 }
