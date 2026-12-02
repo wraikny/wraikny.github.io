@@ -5,36 +5,23 @@
     canvasScale: 2,
     maxAmplitude: 1,
     fadeInMilliseconds: 600,
-    fadeOutDelayMilliseconds: 3000,
-    fadeOutMilliseconds: 500,
+    fadeOutDelayMilliseconds: 5000,
+    fadeOutMilliseconds: 800,
     maxDevicePixelRatio: 2
   });
 
   const clamp01 = value => Math.min(1, Math.max(0, value));
 
-  function fadeOutDelayForHover(hoverDuration, config = PROFILE_AVATAR_SHADER_CONFIG) {
-    return hoverDuration >= config.fadeInMilliseconds ? config.fadeOutDelayMilliseconds : 0;
+  function isInteractionActive(state) {
+    return state.hovering || state.toggleOn;
   }
 
-  function fullAnimationAmplitude(elapsed, config = PROFILE_AVATAR_SHADER_CONFIG) {
-    if (elapsed <= 0) return 0;
-    if (elapsed < config.fadeInMilliseconds) {
-      return config.maxAmplitude * elapsed / config.fadeInMilliseconds;
-    }
-    const fadeOutStart = config.fadeInMilliseconds + config.fadeOutDelayMilliseconds;
-    if (elapsed < fadeOutStart) return config.maxAmplitude;
-    const fadeOutProgress = clamp01((elapsed - fadeOutStart) / config.fadeOutMilliseconds);
-    return config.maxAmplitude * (1 - fadeOutProgress);
+  function fadeOutDelayForActiveDuration(activeDuration, config = PROFILE_AVATAR_SHADER_CONFIG) {
+    return activeDuration >= config.fadeInMilliseconds ? config.fadeOutDelayMilliseconds : 0;
   }
-
-  const fullAnimationDuration = config =>
-    config.fadeInMilliseconds + config.fadeOutDelayMilliseconds + config.fadeOutMilliseconds;
 
   function amplitudeAt(state, now, config = PROFILE_AVATAR_SHADER_CONFIG) {
-    if (Number.isFinite(state.manualStartedAt)) {
-      return fullAnimationAmplitude(now - state.manualStartedAt, config);
-    }
-    if (state.hovering) {
+    if (isInteractionActive(state)) {
       const progress = clamp01((now - state.transitionStartedAt) / config.fadeInMilliseconds);
       return state.transitionStartAmplitude
         + (config.maxAmplitude - state.transitionStartAmplitude) * progress;
@@ -44,21 +31,33 @@
     return state.transitionStartAmplitude * (1 - progress);
   }
 
-  function isAnimationActive(state, now, config = PROFILE_AVATAR_SHADER_CONFIG) {
-    if (state.hovering) return true;
-    if (Number.isFinite(state.manualStartedAt)
-        && now - state.manualStartedAt < fullAnimationDuration(config)) return true;
-    return amplitudeAt(state, now, config) > 0;
+  function updateInteractionState(state, changes, now, config = PROFILE_AVATAR_SHADER_CONFIG) {
+    const wasActive = isInteractionActive(state);
+    state.amplitude = amplitudeAt(state, now, config);
+    Object.assign(state, changes);
+    const active = isInteractionActive(state);
+
+    if (wasActive === active) return;
+
+    state.transitionStartAmplitude = state.amplitude;
+    if (active) {
+      state.activeStartedAt = now;
+      state.transitionStartedAt = now;
+      state.fadeOutStartedAt = Number.NEGATIVE_INFINITY;
+      return;
+    }
+
+    const activeDuration = now - state.activeStartedAt;
+    state.fadeOutStartedAt = now + fadeOutDelayForActiveDuration(activeDuration, config);
   }
 
   if (typeof module === 'object' && module.exports) {
     module.exports = {
       PROFILE_AVATAR_SHADER_CONFIG,
       amplitudeAt,
-      fadeOutDelayForHover,
-      fullAnimationAmplitude,
-      fullAnimationDuration,
-      isAnimationActive
+      fadeOutDelayForActiveDuration,
+      isInteractionActive,
+      updateInteractionState
     };
   }
   if (typeof document === 'undefined') return;
@@ -141,8 +140,8 @@
 
     const state = {
       hovering: false,
-      hoverStartedAt: 0,
-      manualStartedAt: Number.NaN,
+      toggleOn: false,
+      activeStartedAt: 0,
       amplitude: 0,
       transitionStartAmplitude: 0,
       transitionStartedAt: 0,
@@ -164,16 +163,7 @@
     const draw = timestamp => {
       if (disposed) return;
       state.animationFrame = 0;
-      const manualElapsed = timestamp - state.manualStartedAt;
-      const manualActive = Number.isFinite(state.manualStartedAt)
-        && manualElapsed < fullAnimationDuration(PROFILE_AVATAR_SHADER_CONFIG);
-      if (Number.isFinite(state.manualStartedAt) && !manualActive) {
-        state.manualStartedAt = Number.NaN;
-        state.amplitude = 0;
-        state.fadeOutStartedAt = Number.NEGATIVE_INFINITY;
-      } else {
-        state.amplitude = amplitudeAt(state, timestamp);
-      }
+      state.amplitude = amplitudeAt(state, timestamp);
       gl.clearColor(0, 0, 0, 0);
       gl.clear(gl.COLOR_BUFFER_BIT);
       gl.useProgram(program);
@@ -184,8 +174,10 @@
       gl.uniform1f(amplitudeLocation, state.amplitude);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
 
-      const waitingToFade = !state.hovering && state.amplitude > 0 && timestamp < state.fadeOutStartedAt;
-      if (manualActive || state.hovering || waitingToFade || state.amplitude > 0) {
+      const waitingToFade = !isInteractionActive(state)
+        && state.amplitude > 0
+        && timestamp < state.fadeOutStartedAt;
+      if (isInteractionActive(state) || waitingToFade || state.amplitude > 0) {
         state.animationFrame = requestAnimationFrame(draw);
       }
     };
@@ -195,35 +187,24 @@
     };
 
     const beginHover = () => {
-      if (disposed || Number.isFinite(state.manualStartedAt)) return;
+      if (disposed || state.hovering) return;
       const now = performance.now();
-      state.amplitude = amplitudeAt(state, now);
-      state.hovering = true;
-      state.hoverStartedAt = now;
-      state.transitionStartAmplitude = state.amplitude;
-      state.transitionStartedAt = now;
+      updateInteractionState(state, { hovering: true }, now);
       startDrawing();
     };
 
     const endHover = () => {
-      if (disposed || Number.isFinite(state.manualStartedAt)) return;
+      if (disposed || !state.hovering) return;
       const now = performance.now();
-      state.amplitude = amplitudeAt(state, now);
-      state.hovering = false;
-      state.transitionStartAmplitude = state.amplitude;
-      const hoverDuration = now - state.hoverStartedAt;
-      state.fadeOutStartedAt = now + fadeOutDelayForHover(hoverDuration);
+      updateInteractionState(state, { hovering: false }, now);
       startDrawing();
     };
 
-    const playFullAnimation = () => {
+    const toggleAnimation = () => {
       if (disposed) return;
       const now = performance.now();
-      if (isAnimationActive(state, now)) return;
-      state.hovering = false;
-      state.amplitude = 0;
-      state.manualStartedAt = now;
-      state.fadeOutStartedAt = Number.POSITIVE_INFINITY;
+      updateInteractionState(state, { toggleOn: !state.toggleOn }, now);
+      link.setAttribute('aria-pressed', String(state.toggleOn));
       startDrawing();
     };
 
@@ -234,7 +215,8 @@
         link.removeEventListener('pointerenter', beginHover);
         link.removeEventListener('pointerleave', endHover);
       }
-      link.removeEventListener('click', playFullAnimation);
+      link.removeEventListener('click', toggleAnimation);
+      if (link.tagName === 'BUTTON') link.setAttribute('aria-pressed', 'false');
       resizeObserver?.disconnect();
       if (resizeFallback) window.removeEventListener('resize', resizeFallback);
       link.classList.remove('profile-avatar-shader-ready');
@@ -244,7 +226,7 @@
       link.addEventListener('pointerenter', beginHover);
       link.addEventListener('pointerleave', endHover);
     }
-    if (link.tagName === 'BUTTON') link.addEventListener('click', playFullAnimation);
+    if (link.tagName === 'BUTTON') link.addEventListener('click', toggleAnimation);
     stage.prepend(canvas);
     resize();
     link.classList.add('profile-avatar-shader-ready');
