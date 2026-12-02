@@ -281,12 +281,15 @@ code {
 }
 
 .about-dialog {
+  --about-dialog-padding: 1.5rem;
   width: min(76rem, calc(100% - 2rem));
+  height: min(44rem, calc(100vh - 4rem));
   height: min(44rem, calc(100dvh - 4rem));
   max-width: none;
+  max-height: calc(100vh - 4rem);
   max-height: calc(100dvh - 4rem);
   margin: auto;
-  padding: 1.5rem;
+  padding: var(--about-dialog-padding);
   border: 0;
   border-radius: 6px;
   overflow: auto;
@@ -310,10 +313,10 @@ code {
   justify-content: space-between;
   gap: 1rem;
   position: sticky;
-  top: 0;
+  top: calc(-1 * var(--about-dialog-padding));
   z-index: 1;
-  margin-bottom: .75rem;
-  padding-bottom: .75rem;
+  margin: calc(-1 * var(--about-dialog-padding)) calc(-1 * var(--about-dialog-padding)) .75rem;
+  padding: var(--about-dialog-padding) var(--about-dialog-padding) .75rem;
   background: white;
 }
 .about-dialog-header .title { margin: 0; min-width: 0; }
@@ -612,9 +615,6 @@ a.navbar-item.is-active {
 }
 .about-dialog-header {
   background: var(--site-solid-surface);
-  top: -1.5rem;
-  margin-top: -1.5rem;
-  padding-top: 1.5rem;
 }
 .about-dialog::backdrop { background: rgba(4, 10, 20, .65); }
 .content table td,
@@ -639,6 +639,38 @@ code { background: #102131; color: #bce8dd; }
 }
 @media screen and (max-width: 768px) {
   :root { --site-glass-blur: 6px; }
+  .about-dialog {
+    --about-dialog-padding: .75rem;
+    width: calc(100% - 1rem);
+    height: calc(100vh - 1rem);
+    height: calc(100dvh - 1rem);
+    max-height: calc(100vh - 1rem);
+    max-height: calc(100dvh - 1rem);
+  }
+  .about-dialog-header { gap: .5rem; }
+  .about-detail .content {
+    overflow-x: auto;
+    overflow-y: visible;
+    scrollbar-width: thin;
+    scrollbar-color: var(--site-muted) transparent;
+    -webkit-overflow-scrolling: touch;
+  }
+  .about-detail .content::-webkit-scrollbar { display: block; height: 6px; }
+  .about-detail .content::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: var(--site-muted);
+  }
+  .about-detail .content table {
+    width: 100%;
+    min-width: 36rem;
+    font-size: .875rem;
+  }
+  .about-detail .content table th,
+  .about-detail .content table td {
+    padding: .4rem .5rem;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .card,
