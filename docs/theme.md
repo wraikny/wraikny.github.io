@@ -56,7 +56,7 @@ wraiknyのアイコン、RouteTiles、Grav1t0Nの色づかいを参考に、青�
 
 HomeのProfile画像だけを `/about` へのリンクとして生成する。Aboutでは同じ画像をリンクではなくボタンにし、hoverに加えてクリック／タップでもshaderを再生する。手動再生はhover・待機・fade-out・別の手動再生がいずれも動作していない場合だけ開始し、フェードイン、待機、フェードアウトを一巡する。fade-out終端では必ずamplitude 0を描画してから停止する。fine pointerがない環境でもAboutのボタン用WebGLは初期化する。
 
-WebGL非対応、shaderの取得・compile・link失敗、fine pointerのない環境、`prefers-reduced-motion: reduce`ではWebGLを初期化せず、現在のCSSによる静的な虹色枠を使用する。WebGL contextが失われた場合もshader用クラスとキャンバスを外してCSS表示へ戻す。
+WebGL非対応、shaderの取得・compile・link失敗、fine pointerのない環境、`prefers-reduced-motion: reduce`ではWebGLを初期化せず、現在のCSSによる静的な虹色枠を使用する。WebGL contextが失われた場合もshader用クラスとキャンバスを外してCSS表示へ戻す。開発用watchサーバーは `.frag` を `text/plain; charset=utf-8` で返す専用ルートを持ち、未知の拡張子として接続を閉じないようにする。
 
 ## 依存更新との関係
 
