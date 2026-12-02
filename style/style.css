@@ -49,8 +49,8 @@ code {
 .article-link:hover .article-title { color: #22509a; }
 .article > .card-image {
   overflow: hidden;
-  border-top-left-radius: inherit;
-  border-top-right-radius: inherit;
+  border-top-left-radius: calc(var(--site-card-radius, 10px) - var(--site-interactive-edge-width, 0px));
+  border-top-right-radius: calc(var(--site-card-radius, 10px) - var(--site-interactive-edge-width, 0px));
 }
 .article-meta-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
 .article .article-title { margin-bottom: .75rem; }
@@ -442,7 +442,11 @@ code {
   --site-solid-surface: #1c2638;
   --site-raised-surface: #29364b;
   --site-focus: #d9cdf4;
-  --site-iridescent-edge-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%2383c8bd'/%3E%3Cstop offset='.22' stop-color='%239099d3'/%3E%3Cstop offset='.42' stop-color='%23c5a4cf'/%3E%3Cstop offset='.57' stop-color='%23d7aabb'/%3E%3Cstop offset='.74' stop-color='%23dbca9c'/%3E%3Cstop offset='.9' stop-color='%239dceb3'/%3E%3Cstop offset='1' stop-color='%2383c8bd'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='1' y='1' width='98' height='98' rx='4' fill='none' stroke='url(%23g)' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+  --site-card-radius: 10px;
+  --site-iridescent-edge: linear-gradient(120deg, #83c8bd, #9099d3 22%, #c5a4cf 42%, #d7aabb 57%, #dbca9c 74%, #9dceb3 90%, #83c8bd);
+  --site-iridescent-foreground: #272c33;
+  --site-neutral-edge: linear-gradient(var(--site-border), var(--site-border));
+  --site-transparent-edge: linear-gradient(transparent, transparent);
   --site-glass-blur: 12px;
 }
 
@@ -476,7 +480,7 @@ body::before {
 }
 .card,
 .about-profile,
-.about-card { border-radius: 10px; }
+.about-card { border-radius: var(--site-card-radius); }
 .navbar { border-width: 0 0 1px; }
 .hero.is-info.is-bold { border-width: 0 0 1px; background-image: none; }
 .site-footer { border-width: 1px 0 0; box-shadow: none; }
@@ -538,7 +542,11 @@ a.navbar-item.is-active {
 .about-dialog-close.button:focus,
 .pagination-link,
 .pagination-next,
-.pagination-previous,
+.pagination-previous {
+  --site-interactive-surface: var(--site-solid-surface);
+  border-color: var(--site-border);
+  color: var(--site-text);
+}
 .button {
   background: var(--site-solid-surface);
   border-color: var(--site-border);
@@ -551,14 +559,18 @@ a.navbar-item.is-active {
 .pagination-next:hover,
 .pagination-next:focus-visible,
 .pagination-previous:hover,
-.pagination-previous:focus-visible,
+.pagination-previous:focus-visible {
+  --site-interactive-surface: var(--site-raised-surface);
+  border-color: var(--site-link);
+  color: var(--site-link-hover);
+}
 .button:hover {
   background: var(--site-raised-surface);
   border-color: var(--site-link);
   color: var(--site-link-hover);
 }
 .pagination-link.is-current {
-  background: #255c73;
+  --site-interactive-surface: #255c73;
   border-color: var(--site-link);
   color: var(--site-text);
 }
@@ -566,41 +578,123 @@ a.navbar-item.is-active {
 .pagination-next[disabled],
 .pagination-previous[disabled] {
   opacity: 1;
-  background: var(--site-solid-surface);
+  --site-interactive-surface: var(--site-solid-surface);
   color: var(--site-muted);
 }
 .article-link:hover { outline-color: var(--site-link); }
-.about-card:hover { border-color: var(--site-link); }
 .about-card::after { border-bottom-color: #777fa9; }
 :where(a, button):focus-visible,
 .article-link:focus-visible,
 .about-card:focus-visible { outline: 2px solid var(--site-focus); outline-offset: 3px; }
 
-/* A static SVG edge avoids mask/backdrop recomposition while it fades in. */
-:is(.article-link, .about-card, .profile-socials a, .pagination-link, .pagination-next, .pagination-previous, .about-dialog-close) {
-  position: relative;
+/* Two background layers create a rounded gradient border without an overlay. */
+.article-link,
+.about-card {
+  --site-interactive-surface: var(--site-surface);
+  --site-interactive-edge-default: var(--site-transparent-edge);
+  --site-interactive-border-color: transparent;
+  --site-interactive-edge-width: 2px;
+  border-radius: var(--site-card-radius);
 }
-:is(.article-link, .about-card, .profile-socials a, .pagination-link, .pagination-next, .pagination-previous, .about-dialog-close)::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  border-radius: inherit;
-  background: var(--site-iridescent-edge-image) center / 100% 100% no-repeat;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity .18s ease;
+.profile-socials a,
+.about-dialog-close.button,
+.pagination-link,
+.pagination-next,
+.pagination-previous {
+  --site-interactive-edge-default: var(--site-neutral-edge);
+  --site-interactive-border-color: var(--site-border);
+  --site-interactive-edge-width: 1px;
 }
-:is(.article-link, .about-card, .profile-socials a, .pagination-link, .pagination-next, .pagination-previous, .about-dialog-close):focus-visible::before {
-  opacity: 1;
+.article-link,
+.about-card,
+.profile-socials a,
+.about-dialog-close.button,
+.pagination-link,
+.pagination-next,
+.pagination-previous {
+  --site-interactive-edge: var(--site-interactive-edge-default);
+  border: var(--site-interactive-edge-width) solid var(--site-interactive-border-color);
+  background: var(--site-interactive-surface);
+}
+@supports (background-clip: border-area) {
+  .article-link,
+  .about-card,
+  .profile-socials a,
+  .about-dialog-close.button,
+  .pagination-link,
+  .pagination-next,
+  .pagination-previous {
+    border-color: transparent;
+    background-image:
+      linear-gradient(var(--site-interactive-surface), var(--site-interactive-surface)),
+      var(--site-interactive-edge);
+    background-origin: padding-box, border-box;
+    background-clip: padding-box, border-area;
+  }
+}
+.profile-socials a:hover,
+.about-dialog-close.button:hover,
+.pagination-link:hover,
+.pagination-next:hover,
+.pagination-previous:hover {
+  --site-interactive-surface: var(--site-raised-surface);
+}
+.article-link:focus-visible,
+.about-card:focus-visible,
+.profile-socials a:focus-visible,
+.about-dialog-close.button:focus-visible,
+.pagination-link:focus-visible,
+.pagination-next:focus-visible,
+.pagination-previous:focus-visible {
+  --site-interactive-edge: var(--site-iridescent-edge);
 }
 @media (hover: hover) and (pointer: fine) {
-  :is(.article-link, .about-card, .profile-socials a, .pagination-link, .pagination-next, .pagination-previous, .about-dialog-close):hover::before {
-    opacity: 1;
+  .article-link:hover,
+  .about-card:hover,
+  .profile-socials a:hover,
+  .about-dialog-close.button:hover,
+  .pagination-link:hover,
+  .pagination-next:hover,
+  .pagination-previous:hover {
+    --site-interactive-edge: var(--site-iridescent-edge);
   }
   .article-link:hover:not(:focus-visible) { outline-color: transparent; }
-  .about-card:hover { border-color: var(--site-border); }
 }
+@supports not (background-clip: border-area) {
+  .article-link:focus-visible,
+  .about-card:focus-visible,
+  .profile-socials a:focus-visible,
+  .about-dialog-close.button:focus-visible,
+  .pagination-link:focus-visible,
+  .pagination-next:focus-visible,
+  .pagination-previous:focus-visible {
+    border-color: #83c8bd #c5a4cf #dbca9c #9dceb3;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .article-link:hover,
+    .about-card:hover,
+    .profile-socials a:hover,
+    .about-dialog-close.button:hover,
+    .pagination-link:hover,
+    .pagination-next:hover,
+    .pagination-previous:hover {
+      border-color: #83c8bd #c5a4cf #dbca9c #9dceb3;
+    }
+  }
+}
+.profile-socials a:focus-visible {
+  background: var(--site-iridescent-edge);
+  border-color: transparent;
+  color: var(--site-iridescent-foreground);
+}
+@media (hover: hover) and (pointer: fine) {
+  .profile-socials a:hover {
+    background: var(--site-iridescent-edge);
+    border-color: transparent;
+    color: var(--site-iridescent-foreground);
+  }
+}
+.profile-socials a:is(:hover, :focus-visible) i { color: inherit; }
 
 /* These overlays need a denser surface over arbitrary page content. */
 .about-dialog,
@@ -686,14 +780,12 @@ code { background: #102131; color: #bce8dd; }
   .about-card,
   .profile-socials a,
   .navbar-item { animation: none; transition: none; }
-  :is(.article-link, .about-card, .profile-socials a, .pagination-link, .pagination-next, .pagination-previous, .about-dialog-close)::before { animation: none; transition: none; }
 }
 @media print {
   :root { color-scheme: light; --site-text: #222; --site-muted: #444; --site-link: #174a73; --site-border: #aaa; }
   html,
   body { background: white; color: #222; }
   body::before { display: none; }
-  :is(.article-link, .about-card, .profile-socials a, .pagination-link, .pagination-next, .pagination-previous, .about-dialog-close)::before { display: none; }
   .card,
   .about-profile,
   .about-card,
