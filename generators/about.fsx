@@ -30,7 +30,7 @@ let generate (ctx: SiteContents) (_: string) (_: string) =
                 div [ Class ("about-sections " + Layout.adaptiveGridClass config) ] [
                     for section in sections do
                         if section.Id = "profile" then
-                            Layout.profileCard section
+                            Layout.profileCard false section
                         else
                             div [ Class "about-section"; Id section.Id ] [
                                 button [

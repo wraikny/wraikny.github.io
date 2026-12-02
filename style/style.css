@@ -367,9 +367,54 @@ code {
   border-radius: 6px;
   box-shadow: 0 2px 8px #00000012;
 }
+.about-profile .about-detail,
+.about-profile .about-detail > .content { overflow: visible; }
 .profile-layout { display: flex; flex-wrap: wrap; align-items: center; gap: 2rem; }
-.profile-avatar-link { display: block; max-width: 100%; flex-shrink: 0; }
-.about-profile .profile-avatar { width: 12rem; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 50%; }
+.profile-avatar-stage {
+  position: relative;
+  isolation: isolate;
+  flex-shrink: 0;
+  width: 12rem;
+  height: 12rem;
+  max-width: 100%;
+}
+.profile-avatar-link {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 2px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 50%;
+  appearance: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  line-height: 0;
+}
+.about-profile .profile-avatar {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+.profile-avatar-shader {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 50%;
+  width: 200%;
+  height: 200%;
+  max-width: none;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
 .profile-intro { min-width: 0; }
 .profile-identity { display: flex; flex-direction: column; gap: .25rem; margin-bottom: 1rem; }
 .about-profile .profile-identity p { margin: 0; }
@@ -701,6 +746,15 @@ a.navbar-item.is-active {
   }
 }
 .profile-socials a:is(:hover, :focus-visible) i { color: inherit; }
+.profile-avatar-link:focus-visible {
+  background: var(--site-iridescent-edge);
+  outline: 2px solid var(--site-focus);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .profile-avatar-link:hover { background: var(--site-iridescent-edge); }
+  .profile-avatar-link.profile-avatar-shader-ready:hover { background: transparent; }
+}
 
 /* These overlays need a denser surface over arbitrary page content. */
 .about-dialog,
@@ -780,6 +834,7 @@ code { background: #102131; color: #bce8dd; }
 @media (prefers-reduced-motion: reduce) {
   .card,
   .about-card,
+  .profile-avatar-link,
   .profile-socials a,
   .navbar-item { animation: none; transition: none; }
 }

@@ -1,5 +1,5 @@
 <div class="profile-layout">
-    <a class="profile-avatar-link no-icon" href="/about" aria-label="Aboutを見る"><img class="profile-avatar" src="/images/wraikny/wraikny_logo_icon.jpg" width="192" height="192" alt="wraiknyのプロフィール画像"></a>
+    <span class="profile-avatar-stage"><button class="profile-avatar-link no-icon" type="button" aria-label="プロフィール画像のアニメーションを再生"><img class="profile-avatar" src="/images/wraikny/wraikny_logo_icon.jpg" width="192" height="192" alt="wraiknyのプロフィール画像"></button></span>
     <div class="profile-intro">
         <div class="profile-identity">
             <p class="profile-name">wraikny</p>

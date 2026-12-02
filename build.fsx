@@ -28,7 +28,7 @@ let indexingTests = Path.Combine(root, "tests/SiteGeneration/IndexingTests.fsx")
 let listTests = Path.Combine(root, "tests/SiteGeneration/ListLayoutTests.fsx")
 let homeAboutTests = Path.Combine(root, "tests/SiteGeneration/HomeAboutTests.fsx")
 let embedTests = Path.Combine(root, "tests/SiteGeneration/EmbedTests.fsx")
-let javascriptTests = Path.Combine(root, "tests/JavaScript/ExternalLinks.test.cjs")
+let javascriptTests = Path.Combine(root, "tests/JavaScript/All.test.cjs")
 
 // Invoke the CLI directly, without depending on FAKE's MSBuild binary-log reader.
 let runDotnet command arguments =
@@ -76,10 +76,10 @@ Target.create "Test.HomeAbout" (fun _ -> runDotnet "fsi" [ "--exec"; homeAboutTe
 Target.description "Verify embedded project cards and description rendering."
 Target.create "Test.Embeds" (fun _ -> runDotnet "fsi" [ "--exec"; embedTests ])
 
-Target.description "Verify browser JavaScript link handling with Node.js."
+Target.description "Verify browser JavaScript behavior with Node.js."
 Target.create "Test.JavaScript" (fun _ ->
     let result =
-        CreateProcess.fromRawCommand "node" [ "--test"; javascriptTests ]
+        CreateProcess.fromRawCommand "node" [ javascriptTests ]
         |> CreateProcess.withWorkingDirectory root
         |> Proc.run
     if result.ExitCode <> 0 then

@@ -134,6 +134,7 @@ let layoutWith (showNavBar: bool) (noIndex: bool) (ctx : SiteContents) active bo
 
                 script [ Type "text/javascript"; Src "/js/navbar_burger.js" ] []
                 script [ Type "text/javascript"; Src "/js/external_a.js" ] []
+                script [ Type "text/javascript"; Src "/js/profile_avatar_shader.js" ] []
             ]
         ]
     ]
@@ -149,10 +150,20 @@ let pageBanner title =
         ]
     ]
 
-let profileCard (profile: Aboutloader.Section) =
+let private profileContent avatarLinksToAbout (profile: Aboutloader.Section) =
+    if avatarLinksToAbout then
+        profile.Content
+            .Replace(
+                "<button class=\"profile-avatar-link no-icon\" type=\"button\" aria-label=\"プロフィール画像のアニメーションを再生\">",
+                "<a class=\"profile-avatar-link no-icon\" href=\"/about\" aria-label=\"Aboutを見る\">")
+            .Replace("</button></span>", "</a></span>")
+    else
+        profile.Content
+
+let profileCard avatarLinksToAbout (profile: Aboutloader.Section) =
     div [ Class "about-section about-profile"; Id profile.Id ] [
         div [ Class "about-detail" ] [
-            div [ Class "content" ] [ !! profile.Content ]
+            div [ Class "content" ] [ !! (profileContent avatarLinksToAbout profile) ]
         ]
     ]
 
