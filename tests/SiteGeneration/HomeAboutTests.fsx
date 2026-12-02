@@ -142,6 +142,7 @@ check (not (about.Contains("about-card-more"))) "Corner markers should replace t
 check (Regex.Matches(about, "class=\"about-card\"").Count = aboutSections.Length - 1) "Profile must be a large visible card"
 check (about.Contains("class=\"about-section about-profile\"")) "Missing profile card"
 check (about.Contains("<button class=\"profile-avatar-link no-icon\" type=\"button\"")) "About avatar must be an animation button"
+check (about.Contains("aria-pressed=\"false\"")) "About avatar toggle must expose its initial pressed state"
 check (not (about.Contains("<a class=\"profile-avatar-link no-icon\""))) "About avatar must not link to /about"
 check (not (about.Contains("id=\"profile-title\""))) "Profile card should not repeat a Profile heading"
 for brand in [ "x-twitter"; "instagram"; "github"; "youtube" ] do

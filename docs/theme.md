@@ -52,9 +52,9 @@ wraiknyのアイコン、RouteTiles、Grav1t0Nの色づかいを参考に、青�
 
 `js/profile_avatar_shader.js` がProfile画像の背面に縦横2倍のWebGLキャンバスを作り、`js/shaders/profile-avatar.frag` を読み込む。フラグメントshaderには秒単位の `u_time` と0〜1の `u_amplitude`、頂点shaderから0〜1の `v_uv` を渡す。テンプレートは現在の静的な虹色円形枠だけを描き、`u_time`による動きは加えない。今後のgroovyな表現はフラグメントshaderだけを編集して実装できる。
 
-キャンバス倍率、最大振幅、フェードイン時間、ホバー終了後の待機時間、フェードアウト時間は `PROFILE_AVATAR_SHADER_CONFIG` にまとめる。hoverがフェードイン時間以上続いた場合だけ終了後の待機時間を適用し、それより短い場合は直ちにフェードアウトする。途中でhover状態が変わった場合は、その時点の振幅から次の状態へ補間する。円形にクリップした操作要素を描画用の `.profile-avatar-stage` で包み、キャンバスはクリック判定を持たず、Profile画像と本文より背面に配置する。Profile内ではモーダル表向けの横スクロールを解除し、2倍キャンバスを全方向へ切らずに描画する。
+キャンバス倍率、最大振幅、フェードイン時間、操作終了後の待機時間、フェードアウト時間は `PROFILE_AVATAR_SHADER_CONFIG` にまとめる。hoverまたはtoggleの少なくとも一方が有効ならactiveとして扱い、フェードイン後の最大振幅を維持する。activeがフェードイン時間以上続いた場合だけ、hoverとtoggleが両方無効になった後に待機時間を適用し、それより短い場合は直ちにフェードアウトする。途中でactive状態が変わった場合は、その時点の振幅から次の状態へ補間する。円形にクリップした操作要素を描画用の `.profile-avatar-stage` で包み、キャンバスはクリック判定を持たず、Profile画像と本文より背面に配置する。Profile内ではモーダル表向けの横スクロールを解除し、2倍キャンバスを全方向へ切らずに描画する。
 
-HomeのProfile画像だけを `/about` へのリンクとして生成する。Aboutでは同じ画像をリンクではなくボタンにし、hoverに加えてクリック／タップでもshaderを再生する。手動再生はhover・待機・fade-out・別の手動再生がいずれも動作していない場合だけ開始し、フェードイン、待機、フェードアウトを一巡する。fade-out終端では必ずamplitude 0を描画してから停止する。fine pointerがない環境でもAboutのボタン用WebGLは初期化する。
+HomeのProfile画像だけを `/about` へのリンクとして生成する。Aboutでは同じ画像を `aria-pressed` を持つトグルボタンにし、hoverに加えてクリック／タップでもshaderを操作する。toggle onでは現在のamplitudeから最大値までフェードインして維持し、pointerが外れても描画を続ける。hoverのフェードイン中にクリックした場合も遷移をリセットせず、そのまま最大値へ進めて維持する。toggle offにしてもhover中なら最大値を維持し、pointerが外れてhoverとtoggleの両方が無効になった時点で待機後のフェードアウトへ移る。fade-out終端では必ずamplitude 0を描画してから停止する。fine pointerがない環境でもAboutのボタン用WebGLは初期化する。
 
 WebGL非対応、shaderの取得・compile・link失敗、fine pointerのない環境、`prefers-reduced-motion: reduce`ではWebGLを初期化せず、現在のCSSによる静的な虹色枠を使用する。WebGL contextが失われた場合もshader用クラスとキャンバスを外してCSS表示へ戻す。開発用watchサーバーは `.frag` を `text/plain; charset=utf-8` で返す専用ルートを持ち、未知の拡張子として接続を閉じないようにする。
 

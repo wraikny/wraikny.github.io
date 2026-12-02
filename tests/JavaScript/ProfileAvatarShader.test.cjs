@@ -4,10 +4,9 @@ const test = require('node:test');
 const {
   PROFILE_AVATAR_SHADER_CONFIG: config,
   amplitudeAt,
-  fadeOutDelayForHover,
-  fullAnimationAmplitude,
-  fullAnimationDuration,
-  isAnimationActive
+  fadeOutDelayForActiveDuration,
+  isInteractionActive,
+  updateInteractionState
 } = require('../../js/profile_avatar_shader.js');
 
 const hovering = {
@@ -39,44 +38,97 @@ test('amplitude waits, then fades to zero over the configured duration', () => {
   assert.equal(amplitudeAt(leaving, 2000 + config.fadeOutMilliseconds), 0);
 });
 
-test('hover delay applies only after hovering for at least the fade-in duration', () => {
-  assert.equal(fadeOutDelayForHover(config.fadeInMilliseconds - 1), 0);
-  assert.equal(fadeOutDelayForHover(config.fadeInMilliseconds), config.fadeOutDelayMilliseconds);
-  assert.equal(fadeOutDelayForHover(config.fadeInMilliseconds + 1), config.fadeOutDelayMilliseconds);
+test('fade-out delay applies only after interaction is active for the fade-in duration', () => {
+  assert.equal(fadeOutDelayForActiveDuration(config.fadeInMilliseconds - 1), 0);
+  assert.equal(fadeOutDelayForActiveDuration(config.fadeInMilliseconds), config.fadeOutDelayMilliseconds);
+  assert.equal(fadeOutDelayForActiveDuration(config.fadeInMilliseconds + 1), config.fadeOutDelayMilliseconds);
 });
 
-test('manual playback always runs fade-in, delay, and fade-out in full', () => {
-  const fadeInEnd = config.fadeInMilliseconds;
-  const fadeOutStart = fadeInEnd + config.fadeOutDelayMilliseconds;
-  assert.equal(fullAnimationAmplitude(0), 0);
-  assert.equal(fullAnimationAmplitude(fadeInEnd / 2), config.maxAmplitude / 2);
-  assert.equal(fullAnimationAmplitude(fadeInEnd), config.maxAmplitude);
-  assert.equal(fullAnimationAmplitude(fadeOutStart), config.maxAmplitude);
-  assert.equal(fullAnimationAmplitude(fadeOutStart + config.fadeOutMilliseconds / 2), config.maxAmplitude / 2);
-  assert.equal(fullAnimationAmplitude(fullAnimationDuration(config)), 0);
-  assert.equal(fullAnimationAmplitude(fullAnimationDuration(config) + 1000), 0);
+test('interaction remains active while hover or toggle is on', () => {
+  assert.equal(isInteractionActive({ hovering: false, toggleOn: false }), false);
+  assert.equal(isInteractionActive({ hovering: true, toggleOn: false }), true);
+  assert.equal(isInteractionActive({ hovering: false, toggleOn: true }), true);
+  assert.equal(isInteractionActive({ hovering: true, toggleOn: true }), true);
 });
 
-test('click playback can start only when no hover or manual animation is active', () => {
-  const settled = {
-    hovering: false,
-    manualStartedAt: Number.NaN,
+test('toggle off while hovered keeps the active transition unchanged', () => {
+  const state = {
+    hovering: true,
+    toggleOn: true,
+    activeStartedAt: 1000,
+    amplitude: config.maxAmplitude,
     transitionStartAmplitude: 0,
-    transitionStartedAt: 0,
+    transitionStartedAt: 1000,
     fadeOutStartedAt: Number.NEGATIVE_INFINITY
   };
-  assert.equal(isAnimationActive(settled, 1000), false);
-  assert.equal(isAnimationActive({ ...settled, hovering: true }, 1000), true);
 
-  const manual = { ...settled, manualStartedAt: 1000 };
-  assert.equal(isAnimationActive(manual, 1000 + fullAnimationDuration(config) - 1), true);
-  assert.equal(isAnimationActive(manual, 1000 + fullAnimationDuration(config)), false);
+  updateInteractionState(state, { toggleOn: false }, 1000 + config.fadeInMilliseconds + 100);
+
+  assert.equal(isInteractionActive(state), true);
+  assert.equal(state.transitionStartedAt, 1000);
+  assert.equal(state.fadeOutStartedAt, Number.NEGATIVE_INFINITY);
+  assert.equal(amplitudeAt(state, 1000 + config.fadeInMilliseconds + 100), config.maxAmplitude);
+});
+
+test('fade-out starts only after both hover and toggle are off', () => {
+  const state = {
+    hovering: true,
+    toggleOn: true,
+    activeStartedAt: 1000,
+    amplitude: config.maxAmplitude,
+    transitionStartAmplitude: 0,
+    transitionStartedAt: 1000,
+    fadeOutStartedAt: Number.NEGATIVE_INFINITY
+  };
+  const toggleOffAt = 1000 + config.fadeInMilliseconds + 100;
+  updateInteractionState(state, { toggleOn: false }, toggleOffAt);
+  updateInteractionState(state, { hovering: false }, toggleOffAt + 100);
+
+  assert.equal(isInteractionActive(state), false);
+  assert.equal(
+    state.fadeOutStartedAt,
+    toggleOffAt + 100 + config.fadeOutDelayMilliseconds
+  );
+  assert.equal(amplitudeAt(state, state.fadeOutStartedAt - 1), config.maxAmplitude);
+});
+
+test('toggle on reaches max amplitude and holds it', () => {
+  const toggled = {
+    hovering: false,
+    toggleOn: true,
+    transitionStartAmplitude: 0,
+    transitionStartedAt: 1000,
+    fadeOutStartedAt: Number.NEGATIVE_INFINITY
+  };
+  assert.equal(amplitudeAt(toggled, 1000), 0);
+  assert.equal(amplitudeAt(toggled, 1000 + config.fadeInMilliseconds / 2), config.maxAmplitude / 2);
+  assert.equal(amplitudeAt(toggled, 1000 + config.fadeInMilliseconds), config.maxAmplitude);
+  assert.equal(amplitudeAt(toggled, 1000 + config.fadeInMilliseconds + 10000), config.maxAmplitude);
+});
+
+test('toggle on during hover continues from the current amplitude', () => {
+  const state = {
+    hovering: true,
+    toggleOn: false,
+    activeStartedAt: 2000,
+    amplitude: 0,
+    transitionStartAmplitude: 0,
+    transitionStartedAt: 2000,
+    fadeOutStartedAt: Number.NEGATIVE_INFINITY
+  };
+  const toggleOnAt = 2000 + config.fadeInMilliseconds * 0.4;
+
+  updateInteractionState(state, { toggleOn: true }, toggleOnAt);
+
+  assert.equal(state.transitionStartedAt, 2000);
+  assert.equal(state.amplitude, config.maxAmplitude * 0.4);
+  assert.equal(amplitudeAt(state, 2000 + config.fadeInMilliseconds), config.maxAmplitude);
 });
 
 test('hover fade-out reaches and remains at exactly zero', () => {
   const fadeOut = {
     hovering: false,
-    manualStartedAt: Number.NaN,
+    toggleOn: false,
     transitionStartAmplitude: config.maxAmplitude,
     transitionStartedAt: 0,
     fadeOutStartedAt: 2000
@@ -84,7 +136,6 @@ test('hover fade-out reaches and remains at exactly zero', () => {
   const end = 2000 + config.fadeOutMilliseconds;
   assert.equal(amplitudeAt(fadeOut, end), 0);
   assert.equal(amplitudeAt(fadeOut, end + 1000), 0);
-  assert.equal(isAnimationActive(fadeOut, end), false);
 });
 
 test('shader canvas defaults to twice the profile icon dimensions', () => {

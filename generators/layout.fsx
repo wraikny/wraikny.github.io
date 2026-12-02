@@ -154,7 +154,7 @@ let private profileContent avatarLinksToAbout (profile: Aboutloader.Section) =
     if avatarLinksToAbout then
         profile.Content
             .Replace(
-                "<button class=\"profile-avatar-link no-icon\" type=\"button\" aria-label=\"プロフィール画像のアニメーションを再生\">",
+                "<button class=\"profile-avatar-link no-icon\" type=\"button\" aria-label=\"プロフィール画像のアニメーションを切り替える\" aria-pressed=\"false\">",
                 "<a class=\"profile-avatar-link no-icon\" href=\"/about\" aria-label=\"Aboutを見る\">")
             .Replace("</button></span>", "</a></span>")
     else
