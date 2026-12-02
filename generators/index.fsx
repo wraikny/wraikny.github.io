@@ -20,7 +20,7 @@ let generatePage (ctx : SiteContents) current total posts =
       match profile with
       | Some profile ->
         div [ Class "container home-profile" ] [
-          div [ Class "site-content-width" ] [ Layout.profileCard profile ]
+          div [ Class "site-content-width" ] [ Layout.profileCard true profile ]
         ]
       | None -> ()
       let pinned =
