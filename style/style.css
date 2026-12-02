@@ -439,7 +439,7 @@ code {
   --site-solid-surface: #1c2638;
   --site-raised-surface: #29364b;
   --site-focus: #d9cdf4;
-  --site-iridescent-edge: linear-gradient(120deg, #83c8bd, #9099d3 22%, #c5a4cf 42%, #d7aabb 57%, #dbca9c 74%, #9dceb3 90%, #83c8bd);
+  --site-iridescent-edge-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%2383c8bd'/%3E%3Cstop offset='.22' stop-color='%239099d3'/%3E%3Cstop offset='.42' stop-color='%23c5a4cf'/%3E%3Cstop offset='.57' stop-color='%23d7aabb'/%3E%3Cstop offset='.74' stop-color='%23dbca9c'/%3E%3Cstop offset='.9' stop-color='%239dceb3'/%3E%3Cstop offset='1' stop-color='%2383c8bd'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='1' y='1' width='98' height='98' rx='4' fill='none' stroke='url(%23g)' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
   --site-glass-blur: 12px;
 }
 
@@ -506,9 +506,11 @@ a:focus-visible,
 .article-link .article-title { color: var(--site-link); }
 .article-link:hover .article-title { color: var(--site-link-hover); }
 .article-meta-row .article-subtitle,
+.article-source,
 .profile-reading,
 .profile-updated,
 .site-footer { color: var(--site-muted); }
+.article-source { color: var(--site-muted) !important; }
 
 .navbar-menu { background: transparent; box-shadow: none; }
 .navbar-item,
@@ -571,33 +573,27 @@ a.navbar-item.is-active {
 .article-link:focus-visible,
 .about-card:focus-visible { outline: 2px solid var(--site-focus); outline-offset: 3px; }
 
-/* A fine iridescent edge, independent of the glass and text layers. */
-@supports ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
-  :is(.article-link, .about-card, .profile-socials a, .pagination-link, .pagination-next, .pagination-previous, .about-dialog-close) {
-    position: relative;
-  }
-  :is(.article-link, .about-card, .profile-socials a, .pagination-link, .pagination-next, .pagination-previous, .about-dialog-close)::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    padding: 1px;
-    border-radius: inherit;
-    background: var(--site-iridescent-edge);
-    background-size: 180% 180%;
-    background-position: 0% 50%;
-    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    -webkit-mask-composite: xor;
-    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-    mask-composite: exclude;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity .18s ease, background-position .8s ease;
-  }
-  :is(.article-link, .about-card)::before { padding: 2px; }
-  :is(.article-link, .about-card, .profile-socials a, .pagination-link, .pagination-next, .pagination-previous, .about-dialog-close):is(:hover, :focus-visible)::before {
+/* A static SVG edge avoids mask/backdrop recomposition while it fades in. */
+:is(.article-link, .about-card, .profile-socials a, .pagination-link, .pagination-next, .pagination-previous, .about-dialog-close) {
+  position: relative;
+}
+:is(.article-link, .about-card, .profile-socials a, .pagination-link, .pagination-next, .pagination-previous, .about-dialog-close)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  background: var(--site-iridescent-edge-image) center / 100% 100% no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease;
+}
+:is(.article-link, .about-card, .profile-socials a, .pagination-link, .pagination-next, .pagination-previous, .about-dialog-close):focus-visible::before {
+  opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  :is(.article-link, .about-card, .profile-socials a, .pagination-link, .pagination-next, .pagination-previous, .about-dialog-close):hover::before {
     opacity: 1;
-    background-position: 100% 50%;
   }
   .article-link:hover:not(:focus-visible) { outline-color: transparent; }
   .about-card:hover { border-color: var(--site-border); }
@@ -610,6 +606,7 @@ a.navbar-item.is-active {
   border: 1px solid var(--site-border);
   box-shadow: 0 20px 64px #0008;
 }
+.skill-preview { border-color: var(--site-border); }
 .about-dialog-header {
   background: var(--site-solid-surface);
   top: -1.5rem;
@@ -638,7 +635,19 @@ code { background: #102131; color: #bce8dd; }
   :root { --site-surface: var(--site-solid-surface); }
 }
 @media screen and (max-width: 768px) {
-  :root { --site-glass-blur: 6px; }
+  :root {
+    --site-glass-blur: 0px;
+    --site-surface: rgba(28, 38, 56, .94);
+  }
+  .card,
+  .about-profile,
+  .about-card,
+  .navbar,
+  .hero.is-info.is-bold,
+  .site-footer {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   .card,
@@ -663,7 +672,21 @@ code { background: #102131; color: #bce8dd; }
   .about-dialog-header,
   .skill-preview,
   .profile-socials a,
-  .tag:not(body).is-primary { background: white; color: #222; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .tag:not(body).is-primary,
+  .pagination-link,
+  .pagination-link.is-current,
+  .pagination-next,
+  .pagination-previous,
+  .button,
+  .project-status {
+    background: white;
+    color: #222;
+    border-color: #777;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .project-status { border: 1px solid #777; }
   .content pre,
   .content pre code,
   .content pre code * { background: #f5f5f5; color: #222; }
