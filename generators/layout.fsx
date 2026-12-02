@@ -299,7 +299,7 @@ let private postLayoutWithThumbnail thumbnailStyle thumbnailFit (useSummary: boo
             if useSummary then
                 match post.externalLink with
                 | Some url ->
-                    p [Class "is-size-7 has-text-grey"] [
+                    p [Class "is-size-7 has-text-grey article-source"] [
                         !! (sprintf "掲載先： %s" (externalSourceName url))
                     ]
                 | None -> ()
