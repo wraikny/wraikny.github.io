@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@400&display=swap"/>
     <link rel="stylesheet" href="https://unpkg.com/bulma@0.9.1/css/bulma.min.css"/>
     <link rel="stylesheet" type="text/css" href="/style/style.css"/>
-    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/styles/vs.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/styles/vs2015.min.css"/>
   </head>
   <body>
     <nav class="navbar">
@@ -74,7 +74,7 @@
             <div class="about-detail">
               <div class="content">
                 <div class="profile-layout">
-    <a class="profile-avatar-link no-icon" href="/about" aria-label="Aboutを見る"><img class="profile-avatar" src="/images/wraikny/wraikny_logo_icon.jpg" width="192" height="192" alt="wraiknyのプロフィール画像"></a>
+    <span class="profile-avatar-stage"><a class="profile-avatar-link no-icon" href="/about" aria-label="Aboutを見る"><img class="profile-avatar" src="/images/wraikny/wraikny_logo_icon.jpg" width="192" height="192" alt="wraiknyのプロフィール画像"></a></span>
     <div class="profile-intro">
         <div class="profile-identity">
             <p class="profile-name">wraikny</p>
@@ -647,7 +647,7 @@
                       <p>FAKE（F#のビルドスクリプト）とGitHub Actionsで、Windows向けzip／macOS向けdmgの配布用アーカイブをCIで作成するテンプレートの解説。参考リポジトリAltseed2Templateを題材に、OS別ターゲットの分け方とReleaseへのアップロードまで扱う。</p>
 
                     </div>
-                    <p class="is-size-7 has-text-grey">
+                    <p class="is-size-7 has-text-grey article-source">
                       掲載先： Amusement Creators
                     </p>
                   </div>
@@ -687,7 +687,7 @@
                       <p>F#のType Provider（FSharp.Data.LiteralProvidersのTextFileとEnsureExistsパラメータ）を使い、指定パスにファイルが存在しない場合にコンパイルエラーにするテクニック。DEBUGビルド時のみ有効化する構成も示す。</p>
 
                     </div>
-                    <p class="is-size-7 has-text-grey">
+                    <p class="is-size-7 has-text-grey article-source">
                       掲載先： Zenn
                     </p>
                   </div>
@@ -876,6 +876,7 @@
       </script>
       <script type="text/javascript" src="/js/navbar_burger.js"></script>
       <script type="text/javascript" src="/js/external_a.js"></script>
+      <script type="text/javascript" src="/js/profile_avatar_shader.js"></script>
     </footer>
   </body>
 </html>
