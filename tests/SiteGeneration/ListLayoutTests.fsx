@@ -129,6 +129,18 @@ forbid "post-list-thumbnail" (render { trimConfig with Thumbnail = Listconfig.Or
 forbid "post-list-thumbnail" (render thumbnailConfig [ newer ])
 forbid "post-list-thumbnail" (Layout.postLayout false older |> HtmlElement.ToString)
 
+let detailWithShareButton = Layout.postLayout false older |> HtmlElement.ToString
+require "class=\"x-share-button\"" detailWithShareButton
+require "href=\"https://x.com/share?ref_src=twsrc%5Etfw\"" detailWithShareButton
+require "class=\"twitter-share-button\"" detailWithShareButton
+require "data-lang=\"en\"" detailWithShareButton
+require "data-show-count=\"false\"" detailWithShareButton
+require "Post" detailWithShareButton
+require "src=\"https://platform.x.com/widgets.js\"" detailWithShareButton
+forbid "https://twitter.com/share" detailWithShareButton
+forbid "https://platform.twitter.com/widgets.js" detailWithShareButton
+forbid "Tweet" detailWithShareButton
+
 let context = SiteContents()
 context.Add older
 context.Add newer
@@ -197,4 +209,4 @@ let preservedHtml = "<abbr title='abbreviation'>A</abbr><a-note>Note</a-note><A 
 if HtmlLinks.withoutLinks preservedHtml <> "<abbr title='abbreviation'>A</abbr><a-note>Note</a-note>Label" then
     failwith "Removing anchor tags must preserve other elements and handle quoted attributes"
 
-printfn "PASS: list layouts, thumbnail overrides, filtering, ordering, one-link cards, and linked descriptions"
+printfn "PASS: list layouts, thumbnail overrides, filtering, ordering, one-link cards, linked descriptions, and X share button"

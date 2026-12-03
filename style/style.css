@@ -107,6 +107,12 @@ code {
   aspect-ratio: 16 / 9;
 }
 
+.x-share-button { line-height: 0; }
+.x-share-button iframe.twitter-share-button {
+  /* Match the widget document so its transparent canvas stays transparent. */
+  color-scheme: light;
+}
+
 .post-list-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

@@ -55,12 +55,13 @@ let injectGoogleAnalytics (webpage: string) =
     webpage.Insert ( (index + head.Length + 1), googleAnalyticsScript)
 
 let tweetButton =
-    div [] [
-        a [ Href @"https://twitter.com/share?ref_src=twsrc%5Etfw"
+    div [ Class "x-share-button" ] [
+        a [ Href @"https://x.com/share?ref_src=twsrc%5Etfw"
             Class "twitter-share-button"
+            HtmlProperties.Custom ("data-lang", "en")
             HtmlProperties.Custom ("data-show-count", "false")
-        ] [ !! "Tweet" ]
-        script [ Async true; Src "https://platform.twitter.com/widgets.js"; CharSet "utf-8" ] []
+        ] [ !! "Post" ]
+        script [ Async true; Src "https://platform.x.com/widgets.js"; CharSet "utf-8" ] []
     ]
 
 let layoutWith (showNavBar: bool) (noIndex: bool) (ctx : SiteContents) active bodyCnt =
