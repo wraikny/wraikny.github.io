@@ -1,0 +1,3080 @@
+<html>
+  <head>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-5BDCQ8TPS1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-5BDCQ8TPS1');
+</script>    <meta charSet="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>
+      Search - wraikny's
+    </title>
+    <link rel="icon" type="image/vnd.microsoft.icon" href="/images/favicon/wraikny_favicon.ico"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"/>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin=""/>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400&display=swap"/>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Mono:wght@400&display=swap"/>
+    <link rel="stylesheet" href="https://unpkg.com/bulma@0.9.1/css/bulma.min.css"/>
+    <link rel="stylesheet" type="text/css" href="/style/style.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/styles/vs2015.min.css"/>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="container">
+        <div class="navbar-brand">
+          <span class="navbar-burger burger" data-target="navbarMenu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </span>
+        </div>
+        <div id="navbarMenu" class="navbar-menu">
+          <a class="navbar-item" href="/">
+            Home
+          </a>
+          <a class="navbar-item" href="/about">
+            About
+          </a>
+          <a class="navbar-item" href="/articles">
+            Articles
+          </a>
+          <a class="navbar-item" href="/games">
+            Games
+          </a>
+          <a class="navbar-item" href="/works">
+            Works
+          </a>
+          <a class="navbar-item" href="/libraries">
+            Libraries
+          </a>
+          <div class="navbar-end">
+            <div class="navbar-item">
+              <form class="navbar-search" action="/search/" method="get" role="search" aria-label="サイト内検索">
+                <input id="header-search-query" type="search" name="q" placeholder="Search" aria-label="検索クエリを入力してEnter" role="combobox" aria-autocomplete="list" aria-controls="header-search-suggestions" aria-expanded="false" autocomplete="off"/>
+                <button type="submit" class="navbar-search-submit" aria-label="検索する">
+                  <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+                </button>
+                <div id="header-search-suggestions" class="search-suggestions" role="listbox" aria-label="検索クエリの補完候補" hidden=""></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <div class="site-main" role="main">
+      <section class="hero is-info is-small is-bold site-banner">
+        <div class="hero-body">
+          <div class="container">
+            <div class="site-content-width site-banner-content">
+              <h1 class="title">
+                Search
+              </h1>
+            </div>
+          </div>
+        </div>
+      </section>
+      <div class="container site-search">
+        <div class="site-content-width">
+          <form class="search-controls" hidden="" role="search">
+            <div class="search-input-container">
+              <input id="search-query" type="text" name="q" aria-label="検索クエリ" role="combobox" aria-autocomplete="list" aria-controls="search-suggestions" aria-expanded="false" aria-describedby="search-error" autocomplete="off" spellcheck="false" placeholder="body:shader (tag:work OR tag:library)"/>
+              <button type="submit" class="page-search-submit" aria-label="検索する" aria-describedby="search-error">
+                <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="search-query-reset" aria-label="クエリをリセット" title="クエリをリセット" hidden="">
+                <i class="fas fa-xmark" aria-hidden="true"></i>
+              </button>
+              <div id="search-suggestions" class="search-suggestions" role="listbox" aria-label="クエリの補完候補" hidden=""></div>
+            </div>
+            <div class="search-filter-buttons" aria-label="クエリに条件を追加">
+              <button type="button" class="button search-filter-button" data-search-menu="tag" aria-expanded="false" aria-controls="search-value-menu">
+                <i class="fas fa-tag" aria-hidden="true"></i>
+                <span>
+                  Tag
+                </span>
+                <i class="fas fa-chevron-down" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="button search-filter-button" data-search-menu="status" aria-expanded="false" aria-controls="search-value-menu">
+                <i class="fas fa-circle-dot" aria-hidden="true"></i>
+                <span>
+                  Status
+                </span>
+                <i class="fas fa-chevron-down" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="button search-filter-button" data-search-field="title" aria-label="title条件を追加">
+                <i class="fas fa-heading" aria-hidden="true"></i>
+                <span>
+                  Title
+                </span>
+              </button>
+              <button type="button" class="button search-filter-button" data-search-field="description" aria-label="description条件を追加">
+                <i class="fas fa-align-left" aria-hidden="true"></i>
+                <span>
+                  Description
+                </span>
+              </button>
+              <button type="button" class="button search-filter-button" data-search-field="body" aria-label="body条件を追加">
+                <i class="fas fa-file-lines" aria-hidden="true"></i>
+                <span>
+                  Body
+                </span>
+              </button>
+              <button type="button" class="button search-filter-button" id="search-date-toggle" aria-expanded="false" aria-controls="search-date-panel">
+                <i class="fas fa-calendar-days" aria-hidden="true"></i>
+                <span>
+                  Date
+                </span>
+              </button>
+              <button type="button" class="button search-filter-button search-overflow-toggle" id="search-overflow-toggle" aria-label="その他の検索補助機能" aria-expanded="false" aria-controls="search-overflow-panel" hidden="">
+                <i class="fas fa-ellipsis" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div id="search-overflow-panel" class="search-overflow-panel" role="group" aria-label="その他の検索補助機能" hidden=""></div>
+            <div id="search-value-menu" class="search-value-menu" role="group" aria-label="タグ・状態を選択" hidden=""></div>
+            <div id="search-date-panel" class="search-date-panel" hidden="">
+              <label>
+                <span>
+                  開始日
+                </span>
+                <input type="date" id="search-since" aria-label="公開日の開始日"/>
+              </label>
+              <label>
+                <span>
+                  終了日
+                </span>
+                <input type="date" id="search-until" aria-label="公開日の終了日"/>
+              </label>
+            </div>
+            <div id="search-preview" class="search-preview" aria-label="入力中の検索プレビュー" hidden="">
+              <p id="search-preview-title" class="search-preview-title" hidden="">
+                Error
+              </p>
+              <p id="search-error" class="search-error" role="alert" hidden=""></p>
+              <p id="search-preview-count" role="status" aria-live="polite"></p>
+            </div>
+            <p class="search-count" role="status" aria-live="polite"></p>
+          </form>
+          <noscript>
+            <p>
+              検索にはJavaScriptが必要です。以下の一覧からもコンテンツを閲覧できます。
+            </p>
+          </noscript>
+          <p class="search-empty" hidden="">
+            該当するコンテンツはありません。検索条件を変更してください。
+          </p>
+          <div class="post-list-grid search-results">
+            <div class="post-list-grid-item search-result" data-search-title="Godot with F#" data-search-description=" F#で実装したGodot NodeからC#のコード生成を行うライブラリ。 
+" data-search-body=" Godot Engine (.NET) を使うためには、C#でコードを書くことが必須です。
+しかし私は F# で Godot Engine を使いたかった。
+それなら自動で wrapper 生成するライブラリ作るしかないよね。 
+ 
+  wraikny/GodotWithFSharp  
+ 
+" data-search-tags="library,fsharp,godot-engine,code-gen,codex" data-search-published="2026-12-02" data-search-status="active">
+              <a class="card article article-link no-icon" href="/libraries/godot-with-fsharp.html" aria-label="Godot with F#">
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        Godot with F#
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2026-12-02
+                        </p>
+                        <span class="project-status project-status-active" data-project-status="active">
+                          <i class="fas fa-bolt" aria-hidden="true"></i>
+                          active
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          library
+                        </span>
+                        <span class="tag is-primary">
+                          fsharp
+                        </span>
+                        <span class="tag is-primary">
+                          godot-engine
+                        </span>
+                        <span class="tag is-primary">
+                          code-gen
+                        </span>
+                        <span class="tag is-primary">
+                          codex
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>F#で実装したGodot NodeからC#のコード生成を行うライブラリ。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="マジック・ザ・ギャザリングの交流会グループ「森林のマナあさり」の紹介" data-search-description=" 私が主催するマジック：ザ・ギャザリングの交流会グループ「森林のマナあさり」の紹介です。 
+" data-search-body=" 「森林のマナあさり」は、私が主催しているマジック：ザ・ギャザリングの交流会グループです。
+2024年の12月頃からDiscordでの活動を始め、毎週水曜日の夜にオンラインで遊んでいる他、2025年末以降は不定期でオフラインのイベントも開催しています。 
+ 活動について 
+ 
+ 毎週水曜日の夜に、オンライン（Discord）上でコマンダー（EDH・統率者戦）を中心に遊んでいます。 
+ ブラケット2 / 甘口を遊んでいる人が多いのですが、メンバーによってはブラケット3でも遊んでいます。 
+ 連休や年末年始には、関東周辺で8人ほどのオフ会を開催しています。 
+ 
+ 参加について 
+ 興味がある方は  wraikny - X  または各種SNSよりご連絡ください。 
+" data-search-tags="article,mtg,commander" data-search-published="2026-12-01" data-search-status="none">
+              <a class="card article article-link no-icon" href="/articles/2026/12/01.html" aria-label="マジック・ザ・ギャザリングの交流会グループ「森林のマナあさり」の紹介">
+                <div class="card-image">
+                  <figure class="image">
+                    <image src="/images/articles/manaasa_banner_1280x720.png"></image>
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        マジック・ザ・ギャザリングの交流会グループ「森林のマナあさり」の紹介
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2026-12-01
+                        </p>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          article
+                        </span>
+                        <span class="tag is-primary">
+                          mtg
+                        </span>
+                        <span class="tag is-primary">
+                          commander
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>私が主催するマジック：ザ・ギャザリングの交流会グループ「森林のマナあさり」の紹介です。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="ロゴ・名刺デザイン" data-search-description="  Affinity  を利用したデザイン制作です。 
+" data-search-body=" 概要と現在の状態 
+ 各種SNS向けにも使用するロゴデザイン、及び名刺のデザインを新規に作成しました。制作・印刷を終えた作品です。 
+ 担当・制作内容 
+ 
+ 担当：ロゴと名刺のデザイン。 
+ 使用ツール： Affinity 。 
+ 利用先：各種SNSのロゴ画像と、印刷した名刺。 
+ 印刷： 小さな箔押し工房 LEDA[レダ] 様へ依頼しました。 
+ 
+ 公開先 
+  完成した名刺の投稿（Instagram） と、以下の画像・制作画面で仕上がりを確認できます。 
+ 
+ 制作画像 
+ 
+     
+     
+ 
+                                     この投稿をInstagramで見る                                                 @wraiknyがシェアした投稿    
+ 
+ Credit 
+ 印刷は 小さな箔押し工房 LEDA[レダ] 様に依頼しました。
+丁寧にご対応いただき、素敵な名刺に仕上げていただきました。ありがとうございました！ 
+" data-search-tags="work,design,affinity" data-search-published="2026-11-23" data-search-status="completed">
+              <a class="card article article-link no-icon" href="/works/meisi_2026.html" aria-label="ロゴ・名刺デザイン">
+                <div class="card-image">
+                  <figure class="image">
+                    <image src="/images/works/meisi/wraikny_meisi_photo.jpg"></image>
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        ロゴ・名刺デザイン
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2026-11-23
+                        </p>
+                        <span class="project-status project-status-completed" data-project-status="completed">
+                          <i class="fas fa-circle-check" aria-hidden="true"></i>
+                          completed
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          work
+                        </span>
+                        <span class="tag is-primary">
+                          design
+                        </span>
+                        <span class="tag is-primary">
+                          affinity
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>Affinity を利用したデザイン制作です。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="SDFVolRefGlass Shader" data-search-description=" 事前計算とレイマーチングを利用した、リアル志向ガラスシェーダー。開発中です。 
+" data-search-body=" メッシュの形状をベイクし、レイマーチングで屈折計算をします。
+現在、処理不可を軽減するための実装を進めています。
+Shape Key による動的な変形は非対応です。 
+ 
+" data-search-tags="work,unity,vrchat,shader,glass,cg,ray-marching,codex" data-search-published="2026-11-21" data-search-status="active">
+              <a class="card article article-link no-icon" href="/works/sdfvolrefglass.html" aria-label="SDFVolRefGlass Shader">
+                <div class="card-image">
+                  <figure class="image">
+                    <image src="/images/works/sdfvolrefglass/sdfvolrefglass-sample1.jpg"></image>
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        SDFVolRefGlass Shader
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2026-11-21
+                        </p>
+                        <span class="project-status project-status-active" data-project-status="active">
+                          <i class="fas fa-bolt" aria-hidden="true"></i>
+                          active
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          work
+                        </span>
+                        <span class="tag is-primary">
+                          unity
+                        </span>
+                        <span class="tag is-primary">
+                          vrchat
+                        </span>
+                        <span class="tag is-primary">
+                          shader
+                        </span>
+                        <span class="tag is-primary">
+                          glass
+                        </span>
+                        <span class="tag is-primary">
+                          cg
+                        </span>
+                        <span class="tag is-primary">
+                          ray-marching
+                        </span>
+                        <span class="tag is-primary">
+                          codex
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>事前計算とレイマーチングを利用した、リアル志向ガラスシェーダー。開発中です。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="StarryStone Shader" data-search-description=" 表面の奥行きを感じられる、星空きらめくパワーストーンのシェーダーです。過去に制作したものを調整中です。 
+" data-search-body=" 以下のバージョンを含みます。 
+ 
+ 通常の不透明版 
+ SDFVolRefGlass Shader を拡張した屈折表現板 
+ 
+ 
+" data-search-tags="work,vrchat,shader,codex" data-search-published="2026-11-16" data-search-status="active">
+              <a class="card article article-link no-icon" href="/works/starrystone.html" aria-label="StarryStone Shader">
+                <div class="card-image">
+                  <figure class="image">
+                    <image src="/images/works/sdfvolrefglass/starrystone-sample1.jpg"></image>
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        StarryStone Shader
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2026-11-16
+                        </p>
+                        <span class="project-status project-status-active" data-project-status="active">
+                          <i class="fas fa-bolt" aria-hidden="true"></i>
+                          active
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          work
+                        </span>
+                        <span class="tag is-primary">
+                          vrchat
+                        </span>
+                        <span class="tag is-primary">
+                          shader
+                        </span>
+                        <span class="tag is-primary">
+                          codex
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>表面の奥行きを感じられる、星空きらめくパワーストーンのシェーダーです。過去に制作したものを調整中です。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="Windows と MacOS 向けの配布用アーカイブファイルを CI で作るテンプレート" data-search-description=" FAKE（F#のビルドスクリプト）とGitHub Actionsで、Windows向けzip／macOS向けdmgの配布用アーカイブをCIで作成するテンプレートの解説。参考リポジトリAltseed2Templateを題材に、OS別ターゲットの分け方とReleaseへのアップロードまで扱う。 
+" data-search-body="" data-search-tags="article,ci,github-actions,fsharp" data-search-published="2022-12-16" data-search-status="none">
+              <a class="card article article-link no-icon" href="https://www.amusement-creators.info/articles/advent_calendar/2022/15/" aria-label="Windows と MacOS 向けの配布用アーカイブファイルを CI で作るテンプレート" target="_blank" rel="noopener noreferrer">
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        Windows と MacOS 向けの配布用アーカイブファイルを CI で作るテンプレート
+                        <span>
+                           
+                        </span>
+                        <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2022-12-16
+                        </p>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          article
+                        </span>
+                        <span class="tag is-primary">
+                          ci
+                        </span>
+                        <span class="tag is-primary">
+                          github-actions
+                        </span>
+                        <span class="tag is-primary">
+                          fsharp
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>FAKE（F#のビルドスクリプト）とGitHub Actionsで、Windows向けzip／macOS向けdmgの配布用アーカイブをCIで作成するテンプレートの解説。参考リポジトリAltseed2Templateを題材に、OS別ターゲットの分け方とReleaseへのアップロードまで扱う。</p>
+
+                  </div>
+                  <p class="is-size-7 has-text-grey article-source">
+                    掲載先： Amusement Creators
+                  </p>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="【F#】パスにファイルが存在しなかったらコンパイルエラーにする" data-search-description=" F#のType Provider（FSharp.Data.LiteralProvidersのTextFileとEnsureExistsパラメータ）を使い、指定パスにファイルが存在しない場合にコンパイルエラーにするテクニック。DEBUGビルド時のみ有効化する構成も示す。 
+" data-search-body="" data-search-tags="article,fsharp,tips" data-search-published="2022-11-13" data-search-status="none">
+              <a class="card article article-link no-icon" href="https://zenn.dev/wraikny/articles/3a91aad0f66da8" aria-label="【F#】パスにファイルが存在しなかったらコンパイルエラーにする" target="_blank" rel="noopener noreferrer">
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        【F#】パスにファイルが存在しなかったらコンパイルエラーにする
+                        <span>
+                           
+                        </span>
+                        <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2022-11-13
+                        </p>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          article
+                        </span>
+                        <span class="tag is-primary">
+                          fsharp
+                        </span>
+                        <span class="tag is-primary">
+                          tips
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>F#のType Provider（FSharp.Data.LiteralProvidersのTextFileとEnsureExistsパラメータ）を使い、指定パスにファイルが存在しない場合にコンパイルエラーにするテクニック。DEBUGビルド時のみ有効化する構成も示す。</p>
+
+                  </div>
+                  <p class="is-size-7 has-text-grey article-source">
+                    掲載先： Zenn
+                  </p>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="Grav1t0N Shader" data-search-description=" GPUパーティクルとレイマーチングで作ったシェーダー製アクセサリー。 制御点の引力に引き寄せられます。 
+" data-search-body=" バリエーション 
+ 
+ Grav1t0N Cubes: キューブが集まった見た目 
+ Grav1t0N Water: 水をイメージした見た目 
+ 
+  Grav1t0N Shader - wraikny&#39;s shop  
+ 
+  動作確認用ワールド 
+もあります。 
+ 
+  
+ 
+ 
+     
+     
+     
+     
+ 
+ 撮影クレジット 
+ 
+ アバター: Neve 
+ ワールド: Kurotori Photo Studio 
+ 衣装: がーねっとにゃんこ 
+ 
+" data-search-tags="work,vrchat,shader,ray-marching,gpu-particle" data-search-published="2022-11-04" data-search-status="released">
+              <a class="card article article-link no-icon" href="/works/grav1t0n.html" aria-label="Grav1t0N Shader">
+                <div class="card-image">
+                  <figure class="image">
+                    <image src="/images/works/grav1t0n/grav1t0n-4.png"></image>
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        Grav1t0N Shader
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2022-11-04
+                        </p>
+                        <span class="project-status project-status-released" data-project-status="released">
+                          <i class="fas fa-circle-check" aria-hidden="true"></i>
+                          released
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          work
+                        </span>
+                        <span class="tag is-primary">
+                          vrchat
+                        </span>
+                        <span class="tag is-primary">
+                          shader
+                        </span>
+                        <span class="tag is-primary">
+                          ray-marching
+                        </span>
+                        <span class="tag is-primary">
+                          gpu-particle
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>GPUパーティクルとレイマーチングで作ったシェーダー製アクセサリー。 制御点の引力に引き寄せられます。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="Do.fs" data-search-description="  InlineIfLambda 属性を利用して最適化された、F#のコンピューテーション式のビルダーの実装です。 MITライセンスで単一ファイルで実装しています。 
+" data-search-body=" 対象者と現在の状態 
+ F#で Option ・ ValueOption ・ Result ・ Lazy をコンピュテーション式で扱いたい方向けのライブラリです。GitHubで単一のソースファイルとして公開しています。 
+ 公開先・対応環境・導入 
+  wraikny/Do.fs - GitHub から Do.fs を取得し、利用するコードより前にコンパイルされるようプロジェクトへ追加します。スクリプトからは #load &quot;Do.fs&quot; で読み込めます。ソース内のMITライセンス表記を保持して利用してください。 
+  InlineIfLambda を扱えるF#環境が必要です。公開プロジェクトでは .NET Standard 2.0 / 2.1をターゲット にしています。 
+ 最小例 
+  Do.fs と同じディレクトリに次の Example.fsx を置き、 dotnet fsi Example.fsx で実行します。 
+  #load &quot;Do.fs&quot;
+
+let result = Do.option {
+    let! value = Some 41
+    return value + 1
+}
+
+printfn &quot;%A&quot; result // Some 42
+  
+ 提供するビルダー 
+ 以下の型のビルダーを提供しています。 
+ 
+  Option&lt;&#39;t&gt;  
+  ValueOption&lt;&#39;t&gt;  
+  Result&lt;&#39;t, &#39;e&gt;  
+  Lazy&lt;&#39;t&gt;  
+ 
+  wraikny/Do.fs - GitHub  
+ 
+ 担当と工夫 
+ コンピュテーション式ビルダーの実装を公開しました。単一ファイルで組み込める構成にし、 InlineIfLambda を利用した最適化を取り入れています。参考にした記事は末尾に記載しています。 
+ Examples 
+  Do.voption {
+  let! x = Some 40
+  let! y = ValueSome 2
+  return x + y
+}
+|&gt; function
+| ValueNone -&gt; printfn &quot;result is none.&quot;
+| ValueSome a -&gt; printfn &quot;result = %d.&quot; a
+  
+ Reference 
+ Gnicoさんのこちらの記事が参考になりました、ありがとうございます。 
+  InlineIfLambdaを用いて効率の良いコンピュテーション式ビルダを作成する by Gnico - Zenn  
+" data-search-tags="library,fsharp" data-search-published="2022-10-11" data-search-status="released">
+              <a class="card article article-link no-icon" href="/libraries/do.fs.html" aria-label="Do.fs">
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        Do.fs
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2022-10-11
+                        </p>
+                        <span class="project-status project-status-released" data-project-status="released">
+                          <i class="fas fa-circle-check" aria-hidden="true"></i>
+                          released
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          library
+                        </span>
+                        <span class="tag is-primary">
+                          fsharp
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p><code>InlineIfLambda</code>属性を利用して最適化された、F#のコンピューテーション式のビルダーの実装です。 MITライセンスで単一ファイルで実装しています。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="YubiCamera Shader" data-search-description=" 指で囲った四角の中で姿が見えるシェーダーです。 
+" data-search-body="  wraikny/GhostShader - GitHub  
+  Ghost Shader &amp; YubiCamera Shader - BOOTH  
+ (GhostShaderと同じ) 
+ 
+ 
+     
+     
+ 
+ Avatar &quot;オリジナル3Dモデル『キッシュ・ライト』&quot; by むた 
+" data-search-tags="work,vrchat,shader" data-search-published="2022-08-22" data-search-status="none">
+              <a class="card article article-link no-icon" href="/works/yubicamerashader.html" aria-label="YubiCamera Shader">
+                <div class="card-image">
+                  <figure class="image">
+                    <image src="/images/works/ghost/yubicamerashader-1.jpg"></image>
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        YubiCamera Shader
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2022-08-22
+                        </p>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          work
+                        </span>
+                        <span class="tag is-primary">
+                          vrchat
+                        </span>
+                        <span class="tag is-primary">
+                          shader
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>指で囲った四角の中で姿が見えるシェーダーです。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="VRChat-OSC-Input" data-search-description=" OSCをつかってVRChatで前進するためだけのデスクトップアプリケーションです。 長距離移動が面倒だったので作りました。 
+" data-search-body="  wraikny/vrchat_osc_input - GitHub  
+ 
+ 言語・ライブラリ 
+ 
+ Rust 
+ rosc 
+ async-std 
+ eframe 
+ 
+ 
+     
+ 
+" data-search-tags="work,vrchat,rust" data-search-published="2022-04-17" data-search-status="archived">
+              <a class="card article article-link no-icon" href="/works/vrchat_osc_input.html" aria-label="VRChat-OSC-Input">
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        VRChat-OSC-Input
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2022-04-17
+                        </p>
+                        <span class="project-status project-status-archived" data-project-status="archived">
+                          <i class="fas fa-box-archive" aria-hidden="true"></i>
+                          archived
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          work
+                        </span>
+                        <span class="tag is-primary">
+                          vrchat
+                        </span>
+                        <span class="tag is-primary">
+                          rust
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>OSCをつかってVRChatで前進するためだけのデスクトップアプリケーションです。 長距離移動が面倒だったので作りました。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="Ghost Shader" data-search-description=" 重なった物の奥行きで見え方が変わるシェーダーです。 
+" data-search-body="  wraikny/GhostShader - GitHub  
+  Ghost Shader &amp; YubiCamera Shader - BOOTH  
+ 
+ Photo by ray45422 
+Avatar &quot;Hologroid&quot; by Nyarbera 
+World &quot;Deep Blue&quot; by Fins 
+" data-search-tags="work,vrchat,shader" data-search-published="2022-04-13" data-search-status="none">
+              <a class="card article article-link no-icon" href="/works/ghostshader.html" aria-label="Ghost Shader">
+                <div class="card-image">
+                  <figure class="image">
+                    <image src="/images/works/ghost/ghostshader-1.jpg"></image>
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        Ghost Shader
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2022-04-13
+                        </p>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          work
+                        </span>
+                        <span class="tag is-primary">
+                          vrchat
+                        </span>
+                        <span class="tag is-primary">
+                          shader
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>重なった物の奥行きで見え方が変わるシェーダーです。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="C#向けに async/await 対応の待機可能なコルーチンライブラリ AwaitableCoroutine を作ったから紹介" data-search-description=" C#向けコルーチンライブラリAwaitableCoroutineの紹介。IEnumeratorやTaskの不満を解消し、async/awaitの記法でシングルスレッドのコルーチンを書く方法と、F#・Altseed2向けの派生パッケージを解説する。 
+" data-search-body="" data-search-tags="article,csharp" data-search-published="2022-04-11" data-search-status="none">
+              <a class="card article article-link no-icon" href="https://zenn.dev/wraikny/articles/a775c37182d607" aria-label="C#向けに async/await 対応の待機可能なコルーチンライブラリ AwaitableCoroutine を作ったから紹介" target="_blank" rel="noopener noreferrer">
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        C#向けに async/await 対応の待機可能なコルーチンライブラリ AwaitableCoroutine を作ったから紹介
+                        <span>
+                           
+                        </span>
+                        <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2022-04-11
+                        </p>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          article
+                        </span>
+                        <span class="tag is-primary">
+                          csharp
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>C#向けコルーチンライブラリAwaitableCoroutineの紹介。IEnumeratorやTaskの不満を解消し、async/awaitの記法でシングルスレッドのコルーチンを書く方法と、F#・Altseed2向けの派生パッケージを解説する。</p>
+
+                  </div>
+                  <p class="is-size-7 has-text-grey article-source">
+                    掲載先： Zenn
+                  </p>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="リアルタイムリレーサーバーSquirrelayServerの紹介" data-search-description=" 汎用メッセージリレーサーバーSquirrelayServerの紹介。サーバー時刻でメッセージを順序付けて全クライアントへ送ることで同期ずれを抑える仕組みと、ルーム機能などの主な機能・使い方を解説する。 
+" data-search-body="" data-search-tags="article,altseed2,csharp,online" data-search-published="2022-02-22" data-search-status="none">
+              <a class="card article article-link no-icon" href="https://www.amusement-creators.info/articles/squirrelayserver/" aria-label="リアルタイムリレーサーバーSquirrelayServerの紹介" target="_blank" rel="noopener noreferrer">
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        リアルタイムリレーサーバーSquirrelayServerの紹介
+                        <span>
+                           
+                        </span>
+                        <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2022-02-22
+                        </p>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          article
+                        </span>
+                        <span class="tag is-primary">
+                          altseed2
+                        </span>
+                        <span class="tag is-primary">
+                          csharp
+                        </span>
+                        <span class="tag is-primary">
+                          online
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>汎用メッセージリレーサーバーSquirrelayServerの紹介。サーバー時刻でメッセージを順序付けて全クライアントへ送ることで同期ずれを抑える仕組みと、ルーム機能などの主な機能・使い方を解説する。</p>
+
+                  </div>
+                  <p class="is-size-7 has-text-grey article-source">
+                    掲載先： Amusement Creators
+                  </p>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="Altseed2で衝突判定を簡単に扱うパッケージの紹介" data-search-description=" Altseed2拡張パッケージAltseed2.TypeBasedCollisionの紹介。衝突対象を型で絞り込むことで、継承ベースで全件チェックする従来手法より無駄のない当たり判定を書く方法を、シューティングの例で解説する。 
+" data-search-body="" data-search-tags="article,altseed2,csharp" data-search-published="2022-02-05" data-search-status="none">
+              <a class="card article article-link no-icon" href="https://www.amusement-creators.info/articles/altseed2-typebasedcollision/" aria-label="Altseed2で衝突判定を簡単に扱うパッケージの紹介" target="_blank" rel="noopener noreferrer">
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        Altseed2で衝突判定を簡単に扱うパッケージの紹介
+                        <span>
+                           
+                        </span>
+                        <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2022-02-05
+                        </p>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          article
+                        </span>
+                        <span class="tag is-primary">
+                          altseed2
+                        </span>
+                        <span class="tag is-primary">
+                          csharp
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>Altseed2拡張パッケージAltseed2.TypeBasedCollisionの紹介。衝突対象を型で絞り込むことで、継承ベースで全件チェックする従来手法より無駄のない当たり判定を書く方法を、シューティングの例で解説する。</p>
+
+                  </div>
+                  <p class="is-size-7 has-text-grey article-source">
+                    掲載先： Amusement Creators
+                  </p>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="Wraindrop Bot" data-search-description=" よくあるDiscordの読み上げbotです。 WindowsとRaspberry Pi (Raspbian)で動作します。 
+" data-search-body="  wraikny/WraindropBot - GitHub  
+ 
+ 機能 
+ 
+ テキスト読み上げ 
+ ユーザ読み上げ名変更 
+ 単語置き換え 
+ 
+ 技術構成 
+ 
+ 言語: F# (.NET6) 
+ Discord Framework: DSharpPlus 
+ 音声: AquesTalk Pi, ffmpeg 
+ データベース: SQLite3, Dapper 
+ 
+ スタンドアロンバイナリを自宅のラズパイに置いて動かしています。 
+" data-search-tags="work,discord,bot" data-search-published="2022-01-12" data-search-status="archived">
+              <a class="card article article-link no-icon" href="/works/wraindropbot.html" aria-label="Wraindrop Bot">
+                <div class="card-image">
+                  <figure class="image">
+                    <image src="/images/works/wraindrop-banner.png"></image>
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        Wraindrop Bot
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2022-01-12
+                        </p>
+                        <span class="project-status project-status-archived" data-project-status="archived">
+                          <i class="fas fa-box-archive" aria-hidden="true"></i>
+                          archived
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          work
+                        </span>
+                        <span class="tag is-primary">
+                          discord
+                        </span>
+                        <span class="tag is-primary">
+                          bot
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>よくあるDiscordの読み上げbotです。 WindowsとRaspberry Pi (Raspbian)で動作します。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="SquirrelayServer" data-search-description=" SquirrelayServer は、複数人で遊ぶリアルタイム通信のためのリレーサーバーです。 
+" data-search-body=" 設定ファイルを記述するだけで色々な種類のゲームで利用できることを目指しています。 
+ 
+  wraikny/SquirrelayServer - GitHub  
+ 
+ 
+ C#で記述していて、.NET環境で利用できます。 
+SerializationのライブラリとしてMessagePack-CSharpを使用しています。 
+RUDP通信のライブラリとしてLiteNetLibを使用しています。 
+ xunitとMoqを利用した単体テストを記述していて、GitHub Actionsで自動実行しています。 
+ 名前は動物のリス（Squirrel）と掛けています。 
+ 紹介記事はこちら： リアルタイムリレーサーバーSquirrelayServerの紹介 - AmusementCreators  
+" data-search-tags="library,server,csharp" data-search-published="2021-10-12" data-search-status="archived">
+              <a class="card article article-link no-icon" href="/libraries/squirrelayserver.html" aria-label="SquirrelayServer">
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        SquirrelayServer
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2021-10-12
+                        </p>
+                        <span class="project-status project-status-archived" data-project-status="archived">
+                          <i class="fas fa-box-archive" aria-hidden="true"></i>
+                          archived
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          library
+                        </span>
+                        <span class="tag is-primary">
+                          server
+                        </span>
+                        <span class="tag is-primary">
+                          csharp
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>SquirrelayServer は、複数人で遊ぶリアルタイム通信のためのリレーサーバーです。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="AwaitableCoroutine" data-search-description=" AwaitableCoroutine は、async/await 構文を使用可能にしたコルーチンを提供する C# 向けライブラリです。 
+" data-search-body=" 内部的にはTask-Like、Awaitable パターン、AsyncMethodBuilder が使われています。 
+ 
+  AwaitableCoroutine - GitHub  
+ 
+ 
+ 
+  AwaitableCoroutine - NuGet Gallery  
+  AwaitableCoroutine.FSharp - NuGet Gallery  
+  AwaitableCoroutine.Altseed2 - NuGet Gallery  
+ 
+ Example 
+  using System;
+using AwaitableCoroutine;
+
+var runner = new CoroutineRunner();
+
+int count = 0;
+
+var coroutine = runner.Create(async () =&gt; {
+    Console.WriteLine(&quot;Started!&quot;);
+
+    for (var i = 0; i &lt; 10; i++)
+    {
+        count++;
+        await Coroutine.Yield();
+    }
+}).OnCompleted(() =&gt; Console.WriteLine(&quot;Finished!&quot;));
+
+while (true)
+{
+    runner.Update();
+    if (coroutine.IsCompleted) break;
+
+    Console.WriteLine($&quot;{count}&quot;);
+}
+  
+" data-search-tags="library,csharp,fsharp,awaitable,coroutine" data-search-published="2021-05-08" data-search-status="released">
+              <a class="card article article-link no-icon" href="/libraries/awaitablecoroutine.html" aria-label="AwaitableCoroutine">
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        AwaitableCoroutine
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2021-05-08
+                        </p>
+                        <span class="project-status project-status-released" data-project-status="released">
+                          <i class="fas fa-circle-check" aria-hidden="true"></i>
+                          released
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          library
+                        </span>
+                        <span class="tag is-primary">
+                          csharp
+                        </span>
+                        <span class="tag is-primary">
+                          fsharp
+                        </span>
+                        <span class="tag is-primary">
+                          awaitable
+                        </span>
+                        <span class="tag is-primary">
+                          coroutine
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>AwaitableCoroutine は、async/await 構文を使用可能にしたコルーチンを提供する C# 向けライブラリです。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="Altseed2.TypeBasedCollision" data-search-description=" Altsees2.TypeBasedCollision は、型をキーとして衝突対象の管理を平易かつ高速に行うための Altseed2 拡張ライブラリです。 
+" data-search-body=" 
+  wraikny/Altseed2.TypeBasedCollision - GitHub  
+  Altseed2.TypeBasedCollision - NuGet Gallery  
+ 
+ 
+ Example 
+  using System;
+using Altseed2;
+using Altseed2.TypeBasedCollision;
+
+private abstract record Key(string Label) : ICollisionMarker;
+private sealed record KeyPlayer(string Label) : Key(Label);
+private sealed record KeyObstacle(string Label) : Key(Label);
+private sealed record KeyEnemy(string Label) : Key(Label);
+
+public static void Main(string[] _)
+{
+    Engine.Initialize(&quot;Example&quot;, 800, 600);
+
+    var playerKey = new KeyPlayer(&quot;Player&quot;);
+    var player = new CollCircleNode&lt;KeyPlayer&gt;(playerKey, 20.0f);
+
+    var enemyKey = new KeyEnemy(&quot;Enemy1&quot;);
+    var enemy = new CollCircleNode&lt;KeyEnemy&gt;(enemyKey, 30.0f)
+        {
+            Position = new Vector2F(80f, 80f),
+        };
+    
+    var obstacleKey = new KeyObstacle(&quot;Obstacle1&quot;);
+    var obstacle = new CollCircleNode&lt;KeyObstacle&gt;(obstacleKey, 50.0f)
+        {
+            Position = new Vector2F(200f, 200f)
+        };
+
+    Engine.AddNode(player);
+    Engine.AddNode(enemy);
+    Engine.AddNode(obstacle);
+
+    while (Engine.DoEvents())
+    {
+        player.Position = Engine.Mouse.Position;
+
+        player.CheckCollision&lt;KeyEnemy&gt;(target =&gt;
+            Console.WriteLine($&quot;Player collided Enemy({target.Label})&quot;);
+        );
+
+        player.CheckCollision&lt;KeyObstacle&gt;(target =&gt;
+            Console.WriteLine($&quot;Player collided Obstacle({target.Label})&quot;);
+        );
+
+        Engine.Update();
+    }
+
+    Engine.Terminate();
+}
+
+private class CollCircleNode&lt;T&gt; : TransformNode
+    where T : Key
+{
+    private readonly CollisionNode&lt;T&gt; _collisionNode;
+
+    public T Key { get; private set; }
+
+    public CollCircleNode(T key, float radius)
+    {
+        Key = key;
+
+        // 描画用のノードを追加
+        AddChildNode(new CircleNode { Radius = radius });
+
+        // 当たり判定用のノードを追加
+        var collider = new CircleCollider { Radius = radius };
+        // ジェネリックで指定した型がキーとなる
+        _collisionNode = new CollisionNode&lt;T&gt;(key, collider);
+        AddChildNode(_collisionNode);
+    }
+
+    public void CheckCollision&lt;TargetKey&gt;(Action&lt;TargetKey&gt; onCollided)
+    {
+        // 特定のキーを持つCollisionNodeとのみ衝突判定の処理を行う。
+        _collisionNode.CheckCollision&lt;TargetKey&gt;(onCollided);
+    }
+}
+  
+" data-search-tags="library,altseed2,csharp,collision" data-search-published="2021-05-05" data-search-status="released">
+              <a class="card article article-link no-icon" href="/libraries/altseed2-typebasedcollision.html" aria-label="Altseed2.TypeBasedCollision">
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        Altseed2.TypeBasedCollision
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2021-05-05
+                        </p>
+                        <span class="project-status project-status-released" data-project-status="released">
+                          <i class="fas fa-circle-check" aria-hidden="true"></i>
+                          released
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          library
+                        </span>
+                        <span class="tag is-primary">
+                          altseed2
+                        </span>
+                        <span class="tag is-primary">
+                          csharp
+                        </span>
+                        <span class="tag is-primary">
+                          collision
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>Altsees2.TypeBasedCollision は、型をキーとして衝突対象の管理を平易かつ高速に行うための Altseed2 拡張ライブラリです。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="Altseed2 (OSS, 複数人開発)" data-search-description=" Altseed2 は画面描画・音・入力・衝突判定などの機能をまとめたゲームエンジンです。 筑波大学ゲーム制作サークル Amusement Creators のメンバーと卒業生によるチーム開発を行いました。 
+" data-search-body=" 対象者と現在の状態 
+ C# / .NETで2Dゲームを作る方向けのゲームエンジンです。公開済みのOSSで、私はチームの一員としてフォント・文字描画、入力、ポストエフェクト、ツールなどの開発を担当しました。 
+ 公開先・対応環境・導入 
+ 
+  Altseed2  
+  Altseed2 - NuGet Gallery  
+  C#版のソースコード・README  
+ 
+ 公式案内の対象はWindows・macOS・Linuxです。必要なOSバージョンや描画環境は、 公式サイトの必要な環境 を確認してください。 
+ C#のコンソールプロジェクトへNuGetパッケージを追加して利用します。 
+  dotnet add package Altseed2
+  
+ 導入の詳細は 公式チュートリアル を参照してください。 
+ 最小例：ウィンドウを開く 
+ 以下を Program.cs に記述すると、ウィンドウを開いて閉じるまで更新します。 
+  using Altseed2;
+
+class Program
+{
+    static void Main()
+    {
+        if (!Engine.Initialize(&quot;Altseed2 example&quot;, 640, 480)) return;
+        while (Engine.DoEvents())
+        {
+            Engine.Update();
+        }
+        Engine.Terminate();
+    }
+}
+  
+ 利用した作品として、 RouteTiles や TerritoryBattle も掲載しています。 
+ 
+ 自分の担当 
+ メインコミッターの一人として、主に以下の機能の開発に関わりました。 
+ 
+ フォント・文字描画 (C++, medfgen) 
+ ジョイスティック (C++, glfw) 
+ ポストエフェクト (C++, C#, HLSL) 
+ ロガー (C++) 
+ .NETツールの作成 (C#) 
+ 全体的なバグ修正・リファクタリング (C++, C#) 
+ C++ to Rust FFIコード自動生成 (Python, Rust) 
+ 一部のCI設定 
+ 
+" data-search-tags="library,altseed2,cpp,csharp,game-engine" data-search-published="2021-04-30" data-search-status="released">
+              <a class="card article article-link no-icon" href="/libraries/altseed2.html" aria-label="Altseed2 (OSS, 複数人開発)">
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        Altseed2 (OSS, 複数人開発)
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2021-04-30
+                        </p>
+                        <span class="project-status project-status-released" data-project-status="released">
+                          <i class="fas fa-circle-check" aria-hidden="true"></i>
+                          released
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          library
+                        </span>
+                        <span class="tag is-primary">
+                          altseed2
+                        </span>
+                        <span class="tag is-primary">
+                          cpp
+                        </span>
+                        <span class="tag is-primary">
+                          csharp
+                        </span>
+                        <span class="tag is-primary">
+                          game-engine
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>Altseed2 は画面描画・音・入力・衝突判定などの機能をまとめたゲームエンジンです。 筑波大学ゲーム制作サークル Amusement Creators のメンバーと卒業生によるチーム開発を行いました。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="MessagePack.Altseed2" data-search-description=" MessagePack.Altseed2 は、ゲームエンジン  Altseed2  向けの  MessagePack-CSharp  拡張ライブラリです。 
+" data-search-body=" Altseed2 の  Vector2F  や  Vector3F  などの型を、MessagePack でシリアライズできるようになります。NuGet で公開しています。 
+ 
+  wraikny/MessagePack.Altseed2 - GitHub  
+  MessagePack.Altseed2 - NuGet Gallery  
+ 
+ 対応する型は  Vector2F ／ Vector3F ／ Vector4F 、 Vector2I ／ Vector3I ／ Vector4I 、 Matrix33F ／ Matrix44F 、 Matrix33I ／ Matrix44I 、 RectF ／ RectI 、 Color  です。
+ Altseed2Resolver  を標準のリゾルバと組み合わせて使います。 
+" data-search-tags="library,altseed2,csharp,messagepack" data-search-published="2021-04-30" data-search-status="released">
+              <a class="card article article-link no-icon" href="/libraries/messagepack-altseed2.html" aria-label="MessagePack.Altseed2">
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        MessagePack.Altseed2
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2021-04-30
+                        </p>
+                        <span class="project-status project-status-released" data-project-status="released">
+                          <i class="fas fa-circle-check" aria-hidden="true"></i>
+                          released
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          library
+                        </span>
+                        <span class="tag is-primary">
+                          altseed2
+                        </span>
+                        <span class="tag is-primary">
+                          csharp
+                        </span>
+                        <span class="tag is-primary">
+                          messagepack
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>MessagePack.Altseed2 は、ゲームエンジン Altseed2 向けの MessagePack-CSharp 拡張ライブラリです。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="EffFs" data-search-description=" EffFsは、SRTP を用いた F# の Effect System ライブラリです。 
+" data-search-body=" SideEffect や Dependency を静的に解決することができます。 
+ 
+  wraikny/EffFs - GitHub  
+  EffFs - NuGet Gallery  
+ 
+ 
+ Example 
+  open EffFs
+
+type RandomInt = RandomInt of int with
+  static member Effect(_) = Eff.marker&lt;int&gt;
+
+type Logging = Logging of string with
+  static member Effect(_) = Eff.marker&lt;unit&gt;
+
+let inline foo() = eff {
+  let! a = RandomInt 100
+  do! Logging (sprintf &quot;%d&quot; a)
+  let b = a + a
+  return (a, b)
+}
+
+let rand = System.Random()
+
+type Handler = Handler with
+  static member inline Value(_, x) = x
+
+  static member inline Handle(RandomInt a, k) =
+    rand.Next(a) |&gt; k
+
+  static member inline Handle(Logging s, k) =
+    printfn &quot;[Log] %s&quot; s; k()
+
+foo()
+|&gt; Eff.handle Handler
+|&gt; printfn &quot;%A&quot;
+
+
+// example output
+(*
+[Log] 66
+(66, 132)
+*)
+  
+" data-search-tags="library,fsharp,effect-system,di" data-search-published="2021-04-09" data-search-status="released">
+              <a class="card article article-link no-icon" href="/libraries/efffs.html" aria-label="EffFs">
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        EffFs
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2021-04-09
+                        </p>
+                        <span class="project-status project-status-released" data-project-status="released">
+                          <i class="fas fa-circle-check" aria-hidden="true"></i>
+                          released
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          library
+                        </span>
+                        <span class="tag is-primary">
+                          fsharp
+                        </span>
+                        <span class="tag is-primary">
+                          effect-system
+                        </span>
+                        <span class="tag is-primary">
+                          di
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>EffFsは、SRTP を用いた F# の Effect System ライブラリです。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="TerritoryBattle" data-search-description=" AmusementCreatorsでの1週間ゲームジャム お題「とる」にて、リアルタイム対戦・協力型の陣取りアクションゲームを開発しました。 
+" data-search-body=" 現在の状態 
+ 未完成のまま開発を終了し、現在はアーカイブしています。今後の更新予定はありません。 
+ 内容と遊び方 
+ リアルタイムで対戦・協力しながら陣地を取り合うアクションゲームです。AmusementCreatorsの1週間ゲームジャムで、お題「とる」に合わせて制作しました。 
+ 制作内容 
+ Altseed2・F#・C#を使い、陣取りアクションの基本ゲームシステムを制作しました。 
+ 入手先・プレイ動画 
+ このページには配布版へのリンクを掲載していません。下の動画で、開発当時の動作を確認できます。 
+ 
+ 制作時の記録 
+ 以下は制作当時の記録です。リメイクへの言及は当時の気持ちとして残しています。 
+ 基本のゲームシステムはほぼ完成したのですが、モチベーションが続かず完成しませんでした。どこかでリメイクしたい気持ちはあります。 
+ 
+  
+ 
+" data-search-tags="game,altseed2,fsharp,csharp" data-search-published="2021-03-31" data-search-status="finished">
+              <a class="card article article-link no-icon" href="/games/territorybattle.html" aria-label="TerritoryBattle">
+                <div class="card-image">
+                  <figure class="image">
+                    <image src="/images/games/territorybattle/territorybattle.jpg"></image>
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        TerritoryBattle
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2021-03-31
+                        </p>
+                        <span class="project-status project-status-finished" data-project-status="finished">
+                          <i class="fas fa-circle-xmark" aria-hidden="true"></i>
+                          finished
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          game
+                        </span>
+                        <span class="tag is-primary">
+                          altseed2
+                        </span>
+                        <span class="tag is-primary">
+                          fsharp
+                        </span>
+                        <span class="tag is-primary">
+                          csharp
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>AmusementCreatorsでの1週間ゲームジャム お題「とる」にて、リアルタイム対戦・協力型の陣取りアクションゲームを開発しました。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="Altseed2.BoxUI" data-search-description=" Altseed2.BoxUI は、ゲームエンジン  Altseed2  を使って宣言的UIを軽量に作成することを支援するライブラリです。 
+" data-search-body="  Element  による再帰的な矩形領域の計算と、オブジェクトプーリングによるキャッシュがポイントです。 
+ 
+  wraikny/Altseed2.BoxUI - GitHub  
+  Altseed2.BoxUI - NuGet Gallery  
+ 
+ 解説記事を書きました。 
+  Altseed2で軽量な宣言的UIを支援するライブラリAltseed2.BoxUIの紹介  
+" data-search-tags="library,altseed2,csharp,ui" data-search-published="2020-12-25" data-search-status="released">
+              <a class="card article article-link no-icon" href="/libraries/altseed2-boxui.html" aria-label="Altseed2.BoxUI">
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        Altseed2.BoxUI
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2020-12-25
+                        </p>
+                        <span class="project-status project-status-released" data-project-status="released">
+                          <i class="fas fa-circle-check" aria-hidden="true"></i>
+                          released
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          library
+                        </span>
+                        <span class="tag is-primary">
+                          altseed2
+                        </span>
+                        <span class="tag is-primary">
+                          csharp
+                        </span>
+                        <span class="tag is-primary">
+                          ui
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>Altseed2.BoxUI は、ゲームエンジン Altseed2 を使って宣言的UIを軽量に作成することを支援するライブラリです。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="Altseed2で軽量な宣言的UIを支援するライブラリAltseed2.BoxUIの紹介" data-search-description=" Altseed2向けの宣言的UIライブラリAltseed2.BoxUIの使い方を紹介。オブジェクトプーリングでUIツリーを軽量に再生成する仕組みと、カウンターアプリの実装例、独自Elementの作り方を解説する。 
+" data-search-body="" data-search-tags="article,altseed2,csharp,UI" data-search-published="2020-12-25" data-search-status="none">
+              <a class="card article article-link no-icon" href="https://www.amusement-creators.info/articles/advent_calendar/2020/25/" aria-label="Altseed2で軽量な宣言的UIを支援するライブラリAltseed2.BoxUIの紹介" target="_blank" rel="noopener noreferrer">
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        Altseed2で軽量な宣言的UIを支援するライブラリAltseed2.BoxUIの紹介
+                        <span>
+                           
+                        </span>
+                        <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2020-12-25
+                        </p>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          article
+                        </span>
+                        <span class="tag is-primary">
+                          altseed2
+                        </span>
+                        <span class="tag is-primary">
+                          csharp
+                        </span>
+                        <span class="tag is-primary">
+                          UI
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>Altseed2向けの宣言的UIライブラリAltseed2.BoxUIの使い方を紹介。オブジェクトプーリングでUIツリーを軽量に再生成する仕組みと、カウンターアプリの実装例、独自Elementの作り方を解説する。</p>
+
+                  </div>
+                  <p class="is-size-7 has-text-grey article-source">
+                    掲載先： Amusement Creators
+                  </p>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="LiteNetLibとMessagePackで行うリアルタイム通信" data-search-description=" LiteNetLib（RUDP）とMessagePackを使い、サーバーにゲームロジックを持つリアルタイム通信ゲームを実装する解説。通信方式の比較、DeliveryMethodなどの注意点、同期ずれを避ける設計と実装コードを追う。 
+" data-search-body="" data-search-tags="article,csharp,online" data-search-published="2020-12-15" data-search-status="none">
+              <a class="card article article-link no-icon" href="https://www.amusement-creators.info/articles/advent_calendar/2020/15/" aria-label="LiteNetLibとMessagePackで行うリアルタイム通信" target="_blank" rel="noopener noreferrer">
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        LiteNetLibとMessagePackで行うリアルタイム通信
+                        <span>
+                           
+                        </span>
+                        <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2020-12-15
+                        </p>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          article
+                        </span>
+                        <span class="tag is-primary">
+                          csharp
+                        </span>
+                        <span class="tag is-primary">
+                          online
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>LiteNetLib（RUDP）とMessagePackを使い、サーバーにゲームロジックを持つリアルタイム通信ゲームを実装する解説。通信方式の比較、DeliveryMethodなどの注意点、同期ずれを避ける設計と実装コードを追う。</p>
+
+                  </div>
+                  <p class="is-size-7 has-text-grey article-source">
+                    掲載先： Amusement Creators
+                  </p>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="Moonlit City Night Shader" data-search-description=" 月に照らされた夜のビル群を観る夜景のシェーダです。 
+" data-search-body="  Moonlit City Night Shader - wraikny&#39;s shop  
+ 
+ レイマーチングで描画しているので、3Dに見えます。 
+ アクセサリや服やワールドオブジェクト・背景として使うことを想定していますが、発想次第でお好きにお使いください。 
+ 多分GPU Instancing対応してる気がします。 
+ VRChatにワールドあります。 
+  Moonlit City Night - VRChat  
+ 
+     
+     
+ 
+  Moonlit City Night Shader | wraikny&#39;s shop  https://t.co/ByMl4Gka8j   #booth_pm    VRChat向けのシェーダ公開しました。 ワールド背景とかアクセサリーとか服とかに使えそうです。  「Moonlit City Night Raymarching」というpublicワールドで見学できます。 #VRChat   pic.twitter.com/42LZukt7Ft  — wraikny (@wraikny)  October 6, 2020     
+" data-search-tags="work,vrchat,shader,ray-marching" data-search-published="2020-10-07" data-search-status="completed">
+              <a class="card article article-link no-icon" href="/works/moonlitcitynight.html" aria-label="Moonlit City Night Shader">
+                <div class="card-image">
+                  <figure class="image">
+                    <image src="/images/works/moonlitcitynight/moonlitcitynight-1.jpg"></image>
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        Moonlit City Night Shader
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2020-10-07
+                        </p>
+                        <span class="project-status project-status-completed" data-project-status="completed">
+                          <i class="fas fa-circle-check" aria-hidden="true"></i>
+                          completed
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          work
+                        </span>
+                        <span class="tag is-primary">
+                          vrchat
+                        </span>
+                        <span class="tag is-primary">
+                          shader
+                        </span>
+                        <span class="tag is-primary">
+                          ray-marching
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>月に照らされた夜のビル群を観る夜景のシェーダです。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="RouteTiles" data-search-description=" オリジナルパズルゲームRouteTilesです。 AmusementCreators 2020年夏休み企画として作成しました。 
+" data-search-body=" 
+ 
+     
+     
+ 
+ 
+     
+     
+ 
+ タイルをつなげて消す1人用パズルゲームです。是非、オンラインランキング1位を目指してみてください。 
+ この商品ページは開発を支援してくださる方向けです。
+以下のリンク先から無料でダウンロードできます。 
+  夏休みゲームジャム成果発表！！新作大公開SP - AmusementCreators  
+ フリーゲーム夢現さんにも掲載しています。 
+  RouteTiles - フリーゲーム夢現  
+ ソースコード 
+  RouteTiles - GitHub  
+  改めまして、オリジナルゲームRouteTilesがリリースされました！　タイルをつなげて消すパズルゲームです。是非、オンラインランキング1位を目指してみてください！　リンク先から無料でダウンロードできます。  OS: Windows, OSX ゲームパッド対応 https://t.co/0CIzymzgnC   pic.twitter.com/zaqPcJyNtq  — wraikny (@wraikny)  October 1, 2020     
+" data-search-tags="game,altseed2,fsharp" data-search-published="2020-10-01" data-search-status="released">
+              <a class="card article article-link no-icon" href="/games/routetiles.html" aria-label="RouteTiles">
+                <div class="card-image">
+                  <figure class="image">
+                    <image src="/images/games/routetiles/RouteTiles-ss-play0.jpg"></image>
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        RouteTiles
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2020-10-01
+                        </p>
+                        <span class="project-status project-status-released" data-project-status="released">
+                          <i class="fas fa-circle-check" aria-hidden="true"></i>
+                          released
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          game
+                        </span>
+                        <span class="tag is-primary">
+                          altseed2
+                        </span>
+                        <span class="tag is-primary">
+                          fsharp
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>オリジナルパズルゲームRouteTilesです。 AmusementCreators 2020年夏休み企画として作成しました。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="FSharp.Dataの紹介：つくば市の1年間の気温の推移をプロット with F#スクリプト" data-search-description=" F#スクリプトとFSharp.Data（CsvProvider）、XPlotを使い、気象庁のCSVデータからつくばの直近1年間の気温推移をプロットする実例。ShiftJISのCSVの整形からグラフ表示までを1ファイル・約50行で完結させる。 
+" data-search-body="" data-search-tags="article,fsharp,fsharp.data,xplot" data-search-published="2020-06-26" data-search-status="none">
+              <a class="card article article-link no-icon" href="https://qiita.com/wraikny/items/11651a82b4224ad92ea7" aria-label="FSharp.Dataの紹介：つくば市の1年間の気温の推移をプロット with F#スクリプト" target="_blank" rel="noopener noreferrer">
+                <div class="card-image">
+                  <figure class="image">
+                    <image src="/images/articles/2020_06_26.png"></image>
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        FSharp.Dataの紹介：つくば市の1年間の気温の推移をプロット with F#スクリプト
+                        <span>
+                           
+                        </span>
+                        <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2020-06-26
+                        </p>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          article
+                        </span>
+                        <span class="tag is-primary">
+                          fsharp
+                        </span>
+                        <span class="tag is-primary">
+                          fsharp.data
+                        </span>
+                        <span class="tag is-primary">
+                          xplot
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>F#スクリプトとFSharp.Data（CsvProvider）、XPlotを使い、気象庁のCSVデータからつくばの直近1年間の気温推移をプロットする実例。ShiftJISのCSVの整形からグラフ表示までを1ファイル・約50行で完結させる。</p>
+
+                  </div>
+                  <p class="is-size-7 has-text-grey article-source">
+                    掲載先： Qiita
+                  </p>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="自作ゲームに手軽にオンラインランキングを導入しよう！" data-search-description=" 自作のSimple Rankings Serverを使ってゲームへオンラインランキングを導入する手順。サーバー側の設定（config.json）と、C#／F#のサンプルコードをコピペして使うクライアント実装を解説する。 
+" data-search-body="" data-search-tags="article,csharp,fsharp,online,ranking" data-search-published="2020-04-26" data-search-status="none">
+              <a class="card article article-link no-icon" href="https://www.amusement-creators.info/articles/simple-rankings-server/" aria-label="自作ゲームに手軽にオンラインランキングを導入しよう！" target="_blank" rel="noopener noreferrer">
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        自作ゲームに手軽にオンラインランキングを導入しよう！
+                        <span>
+                           
+                        </span>
+                        <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2020-04-26
+                        </p>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          article
+                        </span>
+                        <span class="tag is-primary">
+                          csharp
+                        </span>
+                        <span class="tag is-primary">
+                          fsharp
+                        </span>
+                        <span class="tag is-primary">
+                          online
+                        </span>
+                        <span class="tag is-primary">
+                          ranking
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>自作のSimple Rankings Serverを使ってゲームへオンラインランキングを導入する手順。サーバー側の設定（config.json）と、C#／F#のサンプルコードをコピペして使うクライアント実装を解説する。</p>
+
+                  </div>
+                  <p class="is-size-7 has-text-grey article-source">
+                    掲載先： Amusement Creators
+                  </p>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="Simple Rankings Server" data-search-description=" Simple Rankings Serverは、複数のゲームのオンラインランキングを単一のアプリケーションで手軽に管理することを目的としたREST-APIサーバーです。 
+" data-search-body=" 主にF# + Suave + Dapper + SQLiteという技術構成です。 
+ 
+  自作ゲームに手軽にオンラインランキングを導入しよう！   
+  wraikny/simple-rankings-server - GitHub  
+ 
+" data-search-tags="library,fsharp,sqlite,server,ranking,db" data-search-published="2020-04-25" data-search-status="archived">
+              <a class="card article article-link no-icon" href="/libraries/simple-rankings-server.html" aria-label="Simple Rankings Server">
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        Simple Rankings Server
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2020-04-25
+                        </p>
+                        <span class="project-status project-status-archived" data-project-status="archived">
+                          <i class="fas fa-box-archive" aria-hidden="true"></i>
+                          archived
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          library
+                        </span>
+                        <span class="tag is-primary">
+                          fsharp
+                        </span>
+                        <span class="tag is-primary">
+                          sqlite
+                        </span>
+                        <span class="tag is-primary">
+                          server
+                        </span>
+                        <span class="tag is-primary">
+                          ranking
+                        </span>
+                        <span class="tag is-primary">
+                          db
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>Simple Rankings Serverは、複数のゲームのオンラインランキングを単一のアプリケーションで手軽に管理することを目的としたREST-APIサーバーです。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="Pull Requestの送り方" data-search-description=" Gitにある程度慣れた初心者向けに、Pull Requestの送り方を練習用リポジトリで解説。fork→commit→PR作成→修正の反映の流れと、rebaseでコンフリクトを解消してforce pushする場面まで扱う。 
+" data-search-body="" data-search-tags="article,git" data-search-published="2020-01-19" data-search-status="none">
+              <a class="card article article-link no-icon" href="https://www.amusement-creators.info/articles/git/pull_request/" aria-label="Pull Requestの送り方" target="_blank" rel="noopener noreferrer">
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        Pull Requestの送り方
+                        <span>
+                           
+                        </span>
+                        <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2020-01-19
+                        </p>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          article
+                        </span>
+                        <span class="tag is-primary">
+                          git
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>Gitにある程度慣れた初心者向けに、Pull Requestの送り方を練習用リポジトリで解説。fork→commit→PR作成→修正の反映の流れと、rebaseでコンフリクトを解消してforce pushする場面まで扱う。</p>
+
+                  </div>
+                  <p class="is-size-7 has-text-grey article-source">
+                    掲載先： Amusement Creators
+                  </p>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="FSharp.Dataの紹介：ほんの10行でJsonとかXmlとか楽々読み込み with F#" data-search-description=" FSharp.DataのType Provider入門。URLやファイルパスを指定するだけで型が自動生成され補完が効く様子を、GitHub APIのIssue取得を約10行で書く例で紹介する。Json／Xml／CSVなど他のProviderにも触れる。 
+" data-search-body="" data-search-tags="article,fsharp" data-search-published="2019-12-15" data-search-status="none">
+              <a class="card article article-link no-icon" href="https://www.amusement-creators.info/articles/advent_calendar/2019/15_0/" aria-label="FSharp.Dataの紹介：ほんの10行でJsonとかXmlとか楽々読み込み with F#" target="_blank" rel="noopener noreferrer">
+                <div class="card-image">
+                  <figure class="image">
+                    <image src="/images/articles/2019_12_15.png"></image>
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        FSharp.Dataの紹介：ほんの10行でJsonとかXmlとか楽々読み込み with F#
+                        <span>
+                           
+                        </span>
+                        <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2019-12-15
+                        </p>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          article
+                        </span>
+                        <span class="tag is-primary">
+                          fsharp
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>FSharp.DataのType Provider入門。URLやファイルパスを指定するだけで型が自動生成され補完が効く様子を、GitHub APIのIssue取得を約10行で書く例で紹介する。Json／Xml／CSVなど他のProviderにも触れる。</p>
+
+                  </div>
+                  <p class="is-size-7 has-text-grey article-source">
+                    掲載先： Amusement Creators
+                  </p>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title=".NETビルドスクリプトFAKEの紹介" data-search-description=" .NET向けビルドスクリプトFAKE（F#製）の入門記事。テンプレートからのセットアップ、Targetによるタスク定義と依存関係の書き方、ゲームのリソースフォルダのコピー／パッキングへの応用例を紹介する。 
+" data-search-body="" data-search-tags="article,fsharp,dotnet" data-search-published="2019-12-05" data-search-status="none">
+              <a class="card article article-link no-icon" href="https://www.amusement-creators.info/articles/advent_calendar/2019/05_0/" aria-label=".NETビルドスクリプトFAKEの紹介" target="_blank" rel="noopener noreferrer">
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        .NETビルドスクリプトFAKEの紹介
+                        <span>
+                           
+                        </span>
+                        <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2019-12-05
+                        </p>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          article
+                        </span>
+                        <span class="tag is-primary">
+                          fsharp
+                        </span>
+                        <span class="tag is-primary">
+                          dotnet
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>.NET向けビルドスクリプトFAKE（F#製）の入門記事。テンプレートからのセットアップ、Targetによるタスク定義と依存関係の書き方、ゲームのリソースフォルダのコピー／パッキングへの応用例を紹介する。</p>
+
+                  </div>
+                  <p class="is-size-7 has-text-grey article-source">
+                    掲載先： Amusement Creators
+                  </p>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="Cat Bacuum Cat Flying" data-search-description=" 掃除機で猫を吸って、飛んでくる猫を避けよう！！！ 猫に当たると走馬灯が現れます。猫に想いを馳せる。 クッキーを取ると回復！！　コインを取ると得点！！ 高ステージ・ハイスコアを目指してね！！ 
+" data-search-body=" 
+ 
+      
+ 
+ F# + Altseed製です。 
+ AmusementCreators 雙峰祭2019、AmusementCreators C97 の作品集に出した作品です。
+クソゲーです、たまにはこういうのもいいですね。 
+ プレイのたびにThe Cat APIを叩いて画像を取得します。 
+ BOOTHにて無料で公開しています。 
+  Cat Bacuum Cat Flying - wraikny&#39;s shop  
+ ソースコード 
+  CatBacuumCatFlying - GitHub  
+" data-search-tags="game,altseed,fsharp" data-search-published="2019-11-04" data-search-status="released">
+              <a class="card article article-link no-icon" href="/games/catbacuumcatflying.html" aria-label="Cat Bacuum Cat Flying">
+                <div class="card-image">
+                  <figure class="image">
+                    <image src="/images/games/cbcf.jpg"></image>
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        Cat Bacuum Cat Flying
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2019-11-04
+                        </p>
+                        <span class="project-status project-status-released" data-project-status="released">
+                          <i class="fas fa-circle-check" aria-hidden="true"></i>
+                          released
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          game
+                        </span>
+                        <span class="tag is-primary">
+                          altseed
+                        </span>
+                        <span class="tag is-primary">
+                          fsharp
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>掃除機で猫を吸って、飛んでくる猫を避けよう！！！ 猫に当たると走馬灯が現れます。猫に想いを馳せる。 クッキーを取ると回復！！　コインを取ると得点！！ 高ステージ・ハイスコアを目指してね！！</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="Affogato" data-search-description=" Affogato は F# でのゲームプログラミングを目的とした、SRTP によるベクトル型と、いくつかのアルゴリズムのためのライブラリです。 
+" data-search-body=" 
+  Affogato - GitHub  
+  Affogato - NuGet Gallery  
+ 
+ 
+ Example 
+  open Affogato
+let v1 = Vector2.init 1 0 // int Vector2
+let v2 = Vector2.init 2.1f 3.4f // float32 Vector2
+let v3 = v1 |&gt; Vector.map float32 // float32 Vector2
+let v4 = v2 / v3 .* 2.0f * v2.yy + v3.xx // float32 Vector2
+let r1 = Rectangle.init v3 v4 // float32 Vector2 Rectangle
+let k = Vector.dot v2 v3 // float32
+  
+" data-search-tags="library,fsharp,vector" data-search-published="2019-10-14" data-search-status="released">
+              <a class="card article article-link no-icon" href="/libraries/affogato.html" aria-label="Affogato">
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        Affogato
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2019-10-14
+                        </p>
+                        <span class="project-status project-status-released" data-project-status="released">
+                          <i class="fas fa-circle-check" aria-hidden="true"></i>
+                          released
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          library
+                        </span>
+                        <span class="tag is-primary">
+                          fsharp
+                        </span>
+                        <span class="tag is-primary">
+                          vector
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>Affogato は F# でのゲームプログラミングを目的とした、SRTP によるベクトル型と、いくつかのアルゴリズムのためのライブラリです。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="九十九のラビリンス" data-search-description=" 開発途中の、ダンジョン自動生成2D見下ろしアクションゲーム（予定）でした。 
+" data-search-body=" 
+ 
+      
+ 
+ 2019年前半に開発中で止まっています。
+開発していたシステムやリソースは活かしつつ、別の形でまたつくりたいという気持ちがあります。 
+ F# + Altseed製です。 
+ さらに前のバージョンをC96で開発版として出展しました。 
+" data-search-tags="game,archived,altseed,fsharp,csharp" data-search-published="2019-10-01" data-search-status="finished">
+              <a class="card article article-link no-icon" href="/games/99labyrinth.html" aria-label="九十九のラビリンス">
+                <div class="card-image">
+                  <figure class="image">
+                    <image src="/images/games/99labyrinth/99labyrinth_2019summer_game.jpg"></image>
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        九十九のラビリンス
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2019-10-01
+                        </p>
+                        <span class="project-status project-status-finished" data-project-status="finished">
+                          <i class="fas fa-circle-xmark" aria-hidden="true"></i>
+                          finished
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          game
+                        </span>
+                        <span class="tag is-primary">
+                          archived
+                        </span>
+                        <span class="tag is-primary">
+                          altseed
+                        </span>
+                        <span class="tag is-primary">
+                          fsharp
+                        </span>
+                        <span class="tag is-primary">
+                          csharp
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>開発途中の、ダンジョン自動生成2D見下ろしアクションゲーム（予定）でした。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="Raymarching Flower Shader" data-search-description=" レイマーチングを用いて花をレンダリングするシェーダです。 パラメータで形状を変えられます。 
+" data-search-body="  Raymarching Flower Shader - wraikny&#39;s shop  
+ 
+ 
+     
+     
+ 
+" data-search-tags="work,vrchat,shader,ray-marching" data-search-published="2019-03-29" data-search-status="completed">
+              <a class="card article article-link no-icon" href="/works/rmflower.html" aria-label="Raymarching Flower Shader">
+                <div class="card-image">
+                  <figure class="image">
+                    <image src="/images/works/rmflower/rmflower-1.jpg"></image>
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        Raymarching Flower Shader
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2019-03-29
+                        </p>
+                        <span class="project-status project-status-completed" data-project-status="completed">
+                          <i class="fas fa-circle-check" aria-hidden="true"></i>
+                          completed
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          work
+                        </span>
+                        <span class="tag is-primary">
+                          vrchat
+                        </span>
+                        <span class="tag is-primary">
+                          shader
+                        </span>
+                        <span class="tag is-primary">
+                          ray-marching
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>レイマーチングを用いて花をレンダリングするシェーダです。 パラメータで形状を変えられます。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="Raymarching 3DMap for VRChat" data-search-description=" カメラコンポーネントからの深度値とレイマーチングを組み合わせて、ワールドのリアルタイム3Dマップを描画するためのシェーダとその機構です。 
+" data-search-body="  Raymarching 3DMap - wraikny&#39;s shop  
+ 
+ 
+     
+ 
+ イメージ画像使用ワールド 
+ 
+ CN Village Yae 2.3 
+ Fantasy Shukaijo 
+ 
+" data-search-tags="work,vrchat,shader,ray-marching" data-search-published="2019-03-24" data-search-status="released">
+              <a class="card article article-link no-icon" href="/works/rm3dmap.html" aria-label="Raymarching 3DMap for VRChat">
+                <div class="card-image">
+                  <figure class="image">
+                    <image src="/images/works/rm3dmap/rm3dmap_cnvillageyae.jpg"></image>
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        Raymarching 3DMap for VRChat
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2019-03-24
+                        </p>
+                        <span class="project-status project-status-released" data-project-status="released">
+                          <i class="fas fa-circle-check" aria-hidden="true"></i>
+                          released
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          work
+                        </span>
+                        <span class="tag is-primary">
+                          vrchat
+                        </span>
+                        <span class="tag is-primary">
+                          shader
+                        </span>
+                        <span class="tag is-primary">
+                          ray-marching
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>カメラコンポーネントからの深度値とレイマーチングを組み合わせて、ワールドのリアルタイム3Dマップを描画するためのシェーダとその機構です。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="GPUP Rose Circle" data-search-description=" GPU Particleを用いた魔法陣（バラ曲線）を描画するシェーダです。 
+" data-search-body="  GPUP Rose Circle - wraikny&#39;s shop  
+ 
+ パラメータで形状を変えられます。
+Materialの値を変えて、線を描くようなアニメーションが可能です。 
+ VRChat/Unityで使用可能です。 
+" data-search-tags="work,vrchat,shader,gpu-particle" data-search-published="2019-03-23" data-search-status="archived">
+              <a class="card article article-link no-icon" href="/works/gpuprosecircle.html" aria-label="GPUP Rose Circle">
+                <div class="card-image">
+                  <figure class="image">
+                    <image src="/images/works/gpuprosecircle.jpg"></image>
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        GPUP Rose Circle
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2019-03-23
+                        </p>
+                        <span class="project-status project-status-archived" data-project-status="archived">
+                          <i class="fas fa-box-archive" aria-hidden="true"></i>
+                          archived
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          work
+                        </span>
+                        <span class="tag is-primary">
+                          vrchat
+                        </span>
+                        <span class="tag is-primary">
+                          shader
+                        </span>
+                        <span class="tag is-primary">
+                          gpu-particle
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>GPU Particleを用いた魔法陣（バラ曲線）を描画するシェーダです。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="Vertex Transform Shader" data-search-description=" 適用したメッシュの描画時の位置・大きさ・角度を変更できるシェーダです。 
+" data-search-body=" 
+  VertexTransformShader - GitHub  
+ 
+ 
+ Unityでのメッシュのレンダリングのための情報は主にShaderにより決定され、基本的にはvertex shaderによってオブジェクト座標系からワールド座標系、View座標系、Clipping座標系へと座標変換を行って3次元空間内での位置が決定され、fragment shaderによって描画する色が決定されます。本Shaderでは通常の行列変換に加えて、Materialで指定したPropertyをもとにvertex shader内でPosition(平行移動)、Scale(拡大)、Rotation(回転)による変換を与えることで、メッシュのTransformを柔軟に制御可能にしました。 
+  VertexTransformShader - wraikny&#39;s shop  
+" data-search-tags="library,shader,unity,vrchat" data-search-published="2019-03-21" data-search-status="archived">
+              <a class="card article article-link no-icon" href="/libraries/vertextransform.html" aria-label="Vertex Transform Shader">
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        Vertex Transform Shader
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2019-03-21
+                        </p>
+                        <span class="project-status project-status-archived" data-project-status="archived">
+                          <i class="fas fa-box-archive" aria-hidden="true"></i>
+                          archived
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          library
+                        </span>
+                        <span class="tag is-primary">
+                          shader
+                        </span>
+                        <span class="tag is-primary">
+                          unity
+                        </span>
+                        <span class="tag is-primary">
+                          vrchat
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>適用したメッシュの描画時の位置・大きさ・角度を変更できるシェーダです。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="VR Billboard Shader" data-search-description=" VR向けのBillboardライクなシェーダ(Unity)です。 VR状態で頭を振ってもくるくると回転しません。 
+" data-search-body="  VR Billboard Shader  
+ 
+ 通常のパーティクル等に利用されるビルボードシェーダの実装としては、座標変換の際にCameraのView座標系を基準にして頂点位置を指定することでカメラに水平方向にメッシュを貼ります。しかしVR内においては、その実装だと首を回した際にカメラの動きに追従してメッシュが回転する様子が露骨にわかってしまい、ゲーム内での体験を損なってしまいます。そこで本Shaderではオブジェクトから両眼の中点の方向に垂直な面にメッシュを貼ることで常にカメラの方向に向くようにしました。 
+" data-search-tags="library,shader,unity,vrchat" data-search-published="2019-03-20" data-search-status="archived">
+              <a class="card article article-link no-icon" href="/libraries/vrbillboard.html" aria-label="VR Billboard Shader">
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        VR Billboard Shader
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2019-03-20
+                        </p>
+                        <span class="project-status project-status-archived" data-project-status="archived">
+                          <i class="fas fa-box-archive" aria-hidden="true"></i>
+                          archived
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          library
+                        </span>
+                        <span class="tag is-primary">
+                          shader
+                        </span>
+                        <span class="tag is-primary">
+                          unity
+                        </span>
+                        <span class="tag is-primary">
+                          vrchat
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>VR向けのBillboardライクなシェーダ(Unity)です。 VR状態で頭を振ってもくるくると回転しません。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="Macでmonoのexeをダブルクリック起動。" data-search-description=" MacのAutomatorで作った起動用アプリに関連付けを設定し、mono製exeをダブルクリックで起動できるようにする小技。 
+" data-search-body="" data-search-tags="article,mono" data-search-published="2019-01-03" data-search-status="none">
+              <a class="card article article-link no-icon" href="https://wraikny.hatenablog.com/entry/2019/01/03/204301" aria-label="Macでmonoのexeをダブルクリック起動。" target="_blank" rel="noopener noreferrer">
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        Macでmonoのexeをダブルクリック起動。
+                        <span>
+                           
+                        </span>
+                        <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2019-01-03
+                        </p>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          article
+                        </span>
+                        <span class="tag is-primary">
+                          mono
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>MacのAutomatorで作った起動用アプリに関連付けを設定し、mono製exeをダブルクリックで起動できるようにする小技。</p>
+
+                  </div>
+                  <p class="is-size-7 has-text-grey article-source">
+                    掲載先： はてなブログ
+                  </p>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="Umbra Trial" data-search-description=" 光と影をモチーフにした自作2Dアクションゲーム「Umbra」のC95体験版です。 
+" data-search-body=" 
+ 
+     
+ 
+ 
+      
+ 
+ 個人サークルでコミックマーケット95にて頒布しました。 
+ F#製です。光と影の表現のためにHLSLとGLSLを気合で生成しました。 
+ 開発途中でエタりました。 
+" data-search-tags="game,archived,altseed,fsharp,shader" data-search-published="2018-12-31" data-search-status="finished">
+              <a class="card article article-link no-icon" href="/games/umbra_trial.html" aria-label="Umbra Trial">
+                <div class="card-image">
+                  <figure class="image">
+                    <image src="/images/games/umbra/umbra_trial_title.jpg"></image>
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        Umbra Trial
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2018-12-31
+                        </p>
+                        <span class="project-status project-status-finished" data-project-status="finished">
+                          <i class="fas fa-circle-xmark" aria-hidden="true"></i>
+                          finished
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          game
+                        </span>
+                        <span class="tag is-primary">
+                          archived
+                        </span>
+                        <span class="tag is-primary">
+                          altseed
+                        </span>
+                        <span class="tag is-primary">
+                          fsharp
+                        </span>
+                        <span class="tag is-primary">
+                          shader
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>光と影をモチーフにした自作2Dアクションゲーム「Umbra」のC95体験版です。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="Raymarching Cube Shader" data-search-description=" レイマーチングを使用してキューブを描画するシェーダー(Unity)です。 
+" data-search-body="  Raymarching Cube Shader - wraikny&#39;s shop  
+ 
+ 
+     
+     
+ 
+" data-search-tags="work,vrchat,shader,ray-marching" data-search-published="2018-11-17" data-search-status="completed">
+              <a class="card article article-link no-icon" href="/works/rmcubes.html" aria-label="Raymarching Cube Shader">
+                <div class="card-image">
+                  <figure class="image">
+                    <image src="/images/works/rmcubes/rmcubes-1.jpg"></image>
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        Raymarching Cube Shader
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2018-11-17
+                        </p>
+                        <span class="project-status project-status-completed" data-project-status="completed">
+                          <i class="fas fa-circle-check" aria-hidden="true"></i>
+                          completed
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          work
+                        </span>
+                        <span class="tag is-primary">
+                          vrchat
+                        </span>
+                        <span class="tag is-primary">
+                          shader
+                        </span>
+                        <span class="tag is-primary">
+                          ray-marching
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>レイマーチングを使用してキューブを描画するシェーダー(Unity)です。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="Ray marching 3D Scanner" data-search-description=" レイマーチングを用いた3Dスキャナーです。 
+" data-search-body=" BOOTHにて販売しています。 
+  VRChat向けレイマーチング3Dスキャナー - wraikny&#39;s shop  
+ 
+ 
+     
+ 
+ VRChatに使用することを想定しています。 
+ カメラコンポーネントで取得した深度値から復元する仕組みです。 
+" data-search-tags="work,vrchat,shader,ray-marching" data-search-published="2018-10-25" data-search-status="released">
+              <a class="card article article-link no-icon" href="/works/rm3dscanner.html" aria-label="Ray marching 3D Scanner">
+                <div class="card-image">
+                  <figure class="image">
+                    <image src="/images/works/rm3dscanner/rm3dscanner_1.jpg"></image>
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        Ray marching 3D Scanner
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2018-10-25
+                        </p>
+                        <span class="project-status project-status-released" data-project-status="released">
+                          <i class="fas fa-circle-check" aria-hidden="true"></i>
+                          released
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          work
+                        </span>
+                        <span class="tag is-primary">
+                          vrchat
+                        </span>
+                        <span class="tag is-primary">
+                          shader
+                        </span>
+                        <span class="tag is-primary">
+                          ray-marching
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>レイマーチングを用いた3Dスキャナーです。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="Quadrate" data-search-description=" オリジナルの盤面対戦ゲームです。 キャラクターを選択して、毎ターン移動と4種類のスキルを使って戦います。 
+" data-search-body=" 
+ 
+     
+ 
+ 
+      
+ 
+ スキルには、ダメージを与えるもの、回復するもの、ステータスを変化させるものなど、様々な種類があります。 
+ プレイヤー同士はもちろん、CPUとの対戦もできます。 
+ F#製です。 
+ 本作は2018年AmusementCreators 48時間GameJamで作成した後、C94のために作り直したものです。
+C96にて個人サークルでの出展も行いました。 
+ 以下のBOOTHページから購入することができます。 
+  Quadrate - wraikny&#39;s shop  
+" data-search-tags="game,altseed,fsharp" data-search-published="2018-08-07" data-search-status="released">
+              <a class="card article article-link no-icon" href="/games/quadrate.html" aria-label="Quadrate">
+                <div class="card-image">
+                  <figure class="image">
+                    <image src="/images/games/quadrate/quadrate_game2.jpg"></image>
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        Quadrate
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2018-08-07
+                        </p>
+                        <span class="project-status project-status-released" data-project-status="released">
+                          <i class="fas fa-circle-check" aria-hidden="true"></i>
+                          released
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          game
+                        </span>
+                        <span class="tag is-primary">
+                          altseed
+                        </span>
+                        <span class="tag is-primary">
+                          fsharp
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>オリジナルの盤面対戦ゲームです。 キャラクターを選択して、毎ターン移動と4種類のスキルを使って戦います。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="Rust Ray Tracer" data-search-description=" Rustでレイトレーシングを実装しました。 
+" data-search-body=" サムネイル: サンプリング 3000, 反射回数 20 
+ 
+ 
+     
+ 
+ サンプリング 5000, 反射回数 50 
+ 三葉レイちゃんのこちらの動画 
+ 
+  【レイトレ】CG技術系バーチャルYoutuber、レイトレーシングしてみた  
+  【レイトレ】レイトレーシングで鏡面反射と屈折  
+ 
+ を受講して、Rustでレイトレーシングを実装しました。 
+ ソースコード 
+   
+ ray-trace-rust - GitHub  
+" data-search-tags="work,rust,cg" data-search-published="2018-06-23" data-search-status="none">
+              <a class="card article article-link no-icon" href="/works/rust-raytracer.html" aria-label="Rust Ray Tracer">
+                <div class="card-image">
+                  <figure class="image">
+                    <image src="/images/works/rust-ray-tracer/result1-3000-20.png"></image>
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        Rust Ray Tracer
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2018-06-23
+                        </p>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          work
+                        </span>
+                        <span class="tag is-primary">
+                          rust
+                        </span>
+                        <span class="tag is-primary">
+                          cg
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>Rustでレイトレーシングを実装しました。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title=".NET(Mono)上のexeをMac向けにする備忘録" data-search-description=" Mono製exeをMac向けに配布できる形にする備忘録。mkbundleでMonoランタイム同梱の実行ファイルに変換し、.app化してdmgに収めるまでの手順と、つまずいた点（--sdkの指定）を記録する。 
+" data-search-body="" data-search-tags="article,mono" data-search-published="2018-03-29" data-search-status="none">
+              <a class="card article article-link no-icon" href="https://wraikny.hatenablog.com/entry/2018/03/29/225021" aria-label=".NET(Mono)上のexeをMac向けにする備忘録" target="_blank" rel="noopener noreferrer">
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        .NET(Mono)上のexeをMac向けにする備忘録
+                        <span>
+                           
+                        </span>
+                        <i class="fas fa-external-link-alt" aria-hidden="true"></i>
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2018-03-29
+                        </p>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          article
+                        </span>
+                        <span class="tag is-primary">
+                          mono
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>Mono製exeをMac向けに配布できる形にする備忘録。mkbundleでMonoランタイム同梱の実行ファイルに変換し、.app化してdmgに収めるまでの手順と、つまずいた点（--sdkの指定）を記録する。</p>
+
+                  </div>
+                  <p class="is-size-7 has-text-grey article-source">
+                    掲載先： はてなブログ
+                  </p>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="Cannon" data-search-description=" 音がなります。動いたりしてカラフルできれいです。 
+" data-search-body=" 
+ 
+     
+ 
+ 
+  
+ 
+ F# + Altseedの練習に作りました。 
+ Windows/Macで動作します。 
+ 以下のページからダウンロードできます。 
+  Cannon - フリーゲーム夢現  
+" data-search-tags="game,archived,altseed,fsharp" data-search-published="2018-03-01" data-search-status="released">
+              <a class="card article article-link no-icon" href="/games/cannon.html" aria-label="Cannon">
+                <div class="card-image">
+                  <figure class="image">
+                    <image src="/images/games/cannon/cannon_game.jpg"></image>
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        Cannon
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2018-03-01
+                        </p>
+                        <span class="project-status project-status-released" data-project-status="released">
+                          <i class="fas fa-circle-check" aria-hidden="true"></i>
+                          released
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          game
+                        </span>
+                        <span class="tag is-primary">
+                          archived
+                        </span>
+                        <span class="tag is-primary">
+                          altseed
+                        </span>
+                        <span class="tag is-primary">
+                          fsharp
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>音がなります。動いたりしてカラフルできれいです。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="Shadow World" data-search-description=" 2D横スクロールアクションゲームです。 影に潜って敵から逃げます。 
+" data-search-body=" 
+ 
+     
+ 
+ 本作はゲーム製作サークルAmusement Creators(Twitter: @ac_is_not_am )のC93の作品としてミニゲーム集に収録したものです。 
+ Windows/Macで動作します。 
+ 以下のページからダウンロードできます。 
+  Shadow World フリーゲーム夢現  
+" data-search-tags="game,archived,altseed,csharp" data-search-published="2017-12-31" data-search-status="released">
+              <a class="card article article-link no-icon" href="/games/shadow_world.html" aria-label="Shadow World">
+                <div class="card-image">
+                  <figure class="image">
+                    <image src="/images/games/shadow_world/shadow_world_game.jpg"></image>
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        Shadow World
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2017-12-31
+                        </p>
+                        <span class="project-status project-status-released" data-project-status="released">
+                          <i class="fas fa-circle-check" aria-hidden="true"></i>
+                          released
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          game
+                        </span>
+                        <span class="tag is-primary">
+                          archived
+                        </span>
+                        <span class="tag is-primary">
+                          altseed
+                        </span>
+                        <span class="tag is-primary">
+                          csharp
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>2D横スクロールアクションゲームです。 影に潜って敵から逃げます。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="Drops" data-search-description=" カラフルできれいです。 大きくなったり小さくなったりします。 
+" data-search-body=" 
+ 
+     
+ 
+ 
+  
+ 
+ C# + Altseed製です。習作も兼ねていました。 
+ 本作はAmusementCreatorsのC93の作品としてミニゲーム集に収録したものです． 
+ Windows/Macで動作します。 
+ 以下のページからダウンロードできます。 
+  DROPS - フリーゲーム夢現  
+" data-search-tags="game,archived,altseed,csharp" data-search-published="2017-11-04" data-search-status="released">
+              <a class="card article article-link no-icon" href="/games/drops.html" aria-label="Drops">
+                <div class="card-image">
+                  <figure class="image">
+                    <image src="/images/games/drops/drops_title.jpg"></image>
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        Drops
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2017-11-04
+                        </p>
+                        <span class="project-status project-status-released" data-project-status="released">
+                          <i class="fas fa-circle-check" aria-hidden="true"></i>
+                          released
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          game
+                        </span>
+                        <span class="tag is-primary">
+                          archived
+                        </span>
+                        <span class="tag is-primary">
+                          altseed
+                        </span>
+                        <span class="tag is-primary">
+                          csharp
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>カラフルできれいです。 大きくなったり小さくなったりします。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+            <div class="post-list-grid-item search-result" data-search-title="Bullets&amp;Blades" data-search-description=" 銃と剣で戦う，シューティング＋αなゲーム。 
+" data-search-body=" 
+ プレイヤーは銃と剣を装備して敵を撃破します。
+プレイヤーは銃と剣を切り替えられます。 
+ 敵の武器や移動速度は個体差があります。
+敵は高いレベルになると強力な武器を使うようになります。 
+ 初めてのプログラミング・ゲーム制作でした、C# + Altseed製です。 
+ AmusementCreators 2017年48時間GameJamで作った作品です。 
+" data-search-tags="game,archived,altseed,csharp" data-search-published="2017-05-11" data-search-status="released">
+              <a class="card article article-link no-icon" href="/games/bullets_and_blades.html" aria-label="Bullets&Blades">
+                <div class="card-image">
+                  <figure class="image">
+                    <image src="/images/games/bullets_and_blades.jpg"></image>
+                  </figure>
+                </div>
+                <div class="card-content">
+                  <div class="media">
+                    <div class="media-content has-image-centered">
+                      <p class="title article-title">
+                        Bullets&Blades
+                      </p>
+                      <div class="article-meta-row">
+                        <p class="subtitle is-6 article-subtitle">
+                          2017-05-11
+                        </p>
+                        <span class="project-status project-status-released" data-project-status="released">
+                          <i class="fas fa-circle-check" aria-hidden="true"></i>
+                          released
+                        </span>
+                      </div>
+                      <p class="tags">
+                        <span class="tag is-primary">
+                          game
+                        </span>
+                        <span class="tag is-primary">
+                          archived
+                        </span>
+                        <span class="tag is-primary">
+                          altseed
+                        </span>
+                        <span class="tag is-primary">
+                          csharp
+                        </span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="content article-body">
+                    <p>銃と剣で戦う，シューティング＋αなゲーム。</p>
+
+                  </div>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <footer class="site-footer">
+      <div class="container site-footer-content">
+        <p>
+          © 2026 wraikny All Rights Reserved.
+        </p>
+        <a href="/privacy-policy/">
+          Privacy Policy
+        </a>
+      </div>
+      <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/highlight.min.js"></script>
+      <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/languages/fsharp.min.js"></script>
+      <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/languages/csharp.min.js"></script>
+      <script>
+        hljs.highlightAll()
+      </script>
+      <script type="text/javascript" src="/js/navbar_burger.js"></script>
+      <script type="text/javascript" src="/js/external_a.js"></script>
+      <script type="text/javascript" src="/js/profile_avatar_shader.js"></script>
+      <script src="/js/search.js" defer=""></script>
+    </footer>
+  </body>
+</html>
