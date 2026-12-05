@@ -58,9 +58,9 @@ description: 個人開発・業務で使用してきた技術や、開発内容�
 | --- | --- | --- |
 | OCaml | 2年+ | コード生成ライブラリ・REST APIサーバー開発 |
 | TypeScript | 4年+ | Webフロントエンド・REST APIサーバー・モバイルアプリ開発 |
-| Java | 3年+ | Android・Webサーバー開発 |
+| Java | 2~3年 | Android・Webサーバー開発 |
 | Kotlin | ~1年 | Android |
-| Swift | 3年+ | iOSアプリ開発 |
+| Swift | 2~3年 | iOSアプリ開発 |
 | SQL | 3年+ | SQLite・PostgreSQLを利用した開発 |
 | Cloudflare | 3年+ | Pages / Workers / D1 / Hono / DurableObjects |
 
