@@ -18,15 +18,7 @@ let generate' (ctx : SiteContents) (page: string) =
         |> Option.defaultValue ""
 
     Layout.layout ctx post.title [
-        section [Class "hero is-info is-small is-bold"] [
-            div [Class "hero-body"] [
-                div [Class "container has-image-centered"] [
-                    h1 [Class "title"] [
-                        !!post.title
-                    ]
-                ]
-            ]
-        ]
+        Layout.pageBanner post.title
         div [Class "container"] [
             section [Class "articles"] [
                 div [Class <| sprintf "column is-%d is-offset-%d" Const.CardWidth Const.cardOffset] [
