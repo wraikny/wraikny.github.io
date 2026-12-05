@@ -19,6 +19,7 @@ dotnet fsi build.fsx --target Watch
 
 - [ビルド・開発コマンド](../docs/build.md)
 - [サイト生成の仕様](../docs/site-generation.md)
+- [検索・絞り込み](../docs/search.md)
 - [サイトの配色とガラス調の表示](../docs/theme.md)
 - [作品・ゲーム・ライブラリの執筆ガイド](../docs/writing-guide.md)
 

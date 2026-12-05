@@ -74,7 +74,7 @@ let main args =
                     { Fornax.getWebServerConfig (Some port) with
                         cancellationToken = cancellation.Token }
                 let directoryRoutes =
-                    [ "about"; "articles"; "games"; "works"; "libraries"; "privacy-policy" ]
+                    [ "about"; "articles"; "games"; "works"; "libraries"; "privacy-policy"; "search" ]
                     |> List.map (fun page ->
                         choose [ path ("/" + page); path ("/" + page + "/") ]
                         >=> Files.file (Path.Combine(root, "_public", page, "index.html")))

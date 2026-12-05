@@ -14,13 +14,7 @@ let generate' (ctx : SiteContents) (file: string) =
   | None -> Layout.layout ctx "" []
   | Some sp ->
     Layout.layoutWith sp.showNavBar sp.noIndex ctx sp.title [
-      section [Class "hero is-info is-small is-bold"] [
-        div [Class "hero-body"] [
-          div [Class "container has-image-centered"] [
-            h1 [Class "title"] [!!sp.title]
-          ]
-        ]
-      ]
+      Layout.pageBanner sp.title
       div [Class "container"] [
         section [Class "articles"] [
           div [Class <| sprintf "column is-%d is-offset-%d" Const.CardWidth Const.cardOffset] [

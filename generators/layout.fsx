@@ -110,13 +110,25 @@ let layoutWith (showNavBar: bool) (noIndex: bool) (ctx : SiteContents) active bo
                         span [] []
                         ]
                     ]
-                    div [Id "navbarMenu"; Class "navbar-menu"] (
-                        ctx.TryGetValues<Pageloader.Page> ()
+                    div [Id "navbarMenu"; Class "navbar-menu"] [
+                        yield! ctx.TryGetValues<Pageloader.Page> ()
                         |> Option.defaultValue Seq.empty
                         |> Seq.map (fun p ->
                             let cls = if p.title = active then "navbar-item is-active" else "navbar-item"
                             a [Class cls; Href p.link] [!! p.title ])
-                        |> Seq.toList)
+                        |> Seq.toList
+                        div [ Class "navbar-end" ] [
+                            div [ Class "navbar-item" ] [
+                                form [ Class "navbar-search"; HtmlProperties.Custom ("action", "/search/"); HtmlProperties.Custom ("method", "get"); HtmlProperties.Custom ("role", "search"); HtmlProperties.Custom ("aria-label", "サイト内検索") ] [
+                                    input [ Id "header-search-query"; Type "search"; Name "q"; HtmlProperties.Custom ("placeholder", "Search"); HtmlProperties.Custom ("aria-label", "検索クエリを入力してEnter"); HtmlProperties.Custom ("role", "combobox"); HtmlProperties.Custom ("aria-autocomplete", "list"); HtmlProperties.Custom ("aria-controls", "header-search-suggestions"); HtmlProperties.Custom ("aria-expanded", "false"); HtmlProperties.Custom ("autocomplete", "off") ]
+                                    button [ Type "submit"; Class "navbar-search-submit"; HtmlProperties.Custom ("aria-label", "検索する") ] [
+                                        i [ Class "fas fa-magnifying-glass"; HtmlProperties.Custom ("aria-hidden", "true") ] []
+                                    ]
+                                    div [ Id "header-search-suggestions"; Class "search-suggestions"; HtmlProperties.Custom ("role", "listbox"); HtmlProperties.Custom ("aria-label", "検索クエリの補完候補"); HtmlProperties.Custom ("hidden", "") ] []
+                                ]
+                            ]
+                        ]
+                    ]
                     ]
                 ]
             div [ Class "site-main"; HtmlProperties.Custom ("role", "main") ] bodyCnt
@@ -136,6 +148,7 @@ let layoutWith (showNavBar: bool) (noIndex: bool) (ctx : SiteContents) active bo
                 script [ Type "text/javascript"; Src "/js/navbar_burger.js" ] []
                 script [ Type "text/javascript"; Src "/js/external_a.js" ] []
                 script [ Type "text/javascript"; Src "/js/profile_avatar_shader.js" ] []
+                script [ Src "/js/search.js"; HtmlProperties.Custom ("defer", "") ] []
             ]
         ]
     ]
