@@ -21,6 +21,7 @@ dotnet fsi build.fsx --target Watch
 - [サイト生成の仕様](../docs/site-generation.md)
 - [検索・絞り込み](../docs/search.md)
 - [サイトの配色とガラス調の表示](../docs/theme.md)
+- [背景shader](../docs/background-shader.md)
 - [作品・ゲーム・ライブラリの執筆ガイド](../docs/writing-guide.md)
 
 ## 構成

@@ -148,6 +148,7 @@ let layoutWith (showNavBar: bool) (noIndex: bool) (ctx : SiteContents) active bo
                 script [ Type "text/javascript"; Src "/js/navbar_burger.js" ] []
                 script [ Type "text/javascript"; Src "/js/external_a.js" ] []
                 script [ Type "text/javascript"; Src "/js/profile_avatar_shader.js" ] []
+                script [ Type "text/javascript"; Src "/js/background_shader.js" ] []
                 script [ Src "/js/search.js"; HtmlProperties.Custom ("defer", "") ] []
             ]
         ]
