@@ -617,15 +617,6 @@ code {
 
 html { background: var(--site-canvas); }
 body { isolation: isolate; color: var(--site-text); }
-.site-background-shader {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  pointer-events: none;
-}
-body.background-shader-ready::before { display: none; }
 body::before {
   content: "";
   position: fixed;
@@ -1003,7 +994,6 @@ code { background: #102131; color: #bce8dd; }
   html,
   body { background: white; color: #222; }
   body::before { display: none; }
-  .site-background-shader { display: none; }
   .card,
   .about-profile,
   .about-card,
