@@ -24,6 +24,22 @@ function browserTest() {
     const gl = getContext.apply(this, args);
     if (gl && args[0] === 'webgl2' && !gl.backgroundTestInstrumented) {
       gl.backgroundTestInstrumented = true;
+      gl.backgroundTestPhases = new Map();
+      const sources = new Map();
+      const shaderSource = gl.shaderSource.bind(gl);
+      gl.shaderSource = (shader, source) => {
+        sources.set(shader, source);
+        shaderSource(shader, source);
+      };
+      const attachShader = gl.attachShader.bind(gl);
+      gl.attachShader = (program, shader) => {
+        const source = sources.get(shader) || '';
+        ['updateWaterVelocity', 'updateWaterHeight', 'advectAndInjectInk', 'redistributeInkOverflow']
+          .forEach((name, phase) => {
+            if (source.includes(`vec4 ${name}(`)) gl.backgroundTestPhases.set(program, phase);
+          });
+        attachShader(program, shader);
+      };
       const allocate = gl.texImage2D.bind(gl);
       gl.texImage2D = (...parameters) => {
         allocations.push({ width: parameters[3], height: parameters[4], texture: gl.getParameter(gl.TEXTURE_BINDING_2D) });
@@ -88,7 +104,7 @@ function browserTest() {
           const framebuffer = gl.getParameter(gl.FRAMEBUFFER_BINDING);
           if (framebuffer) {
             const program = gl.getParameter(gl.CURRENT_PROGRAM);
-            if (gl.getUniform(program, gl.getUniformLocation(program, 'u_pass')) === 3) inkTarget = framebuffer;
+            if (gl.backgroundTestPhases.get(program) === 3) inkTarget = framebuffer;
           }
         };
         const readInk = () => {
@@ -154,6 +170,7 @@ function browserTest() {
         tick(now);
         check(allocations.length === 4 && allocations.every(item => item.width === 96 && item.height === 48),
           'water and ink ping-pong textures use the configured non-square resolution');
+        check(gl.backgroundTestPhases.size === 4, 'four passes compile as separate shader programs');
         check(document.body.classList.contains('background-shader-ready'), 'first frame activates canvas');
         const capture = () => {
           const rgba = new Uint8Array(canvas.width * canvas.height * 4);
@@ -170,7 +187,7 @@ function browserTest() {
             const viewport = gl.getParameter(gl.VIEWPORT);
             if (viewport[2] !== 96 || viewport[3] !== 48) throw new Error('state viewport resolution');
             const program = gl.getParameter(gl.CURRENT_PROGRAM);
-            stateTargets.set(gl.getUniform(program, gl.getUniformLocation(program, 'u_pass')), framebuffer);
+            stateTargets.set(gl.backgroundTestPhases.get(program), framebuffer);
           }
         };
         const readState = phase => {

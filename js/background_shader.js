@@ -16,7 +16,15 @@
     return Math.min(simulation.timeStep, 0.65 / (simulation.waveSpeed * Math.hypot(1 / dx, 1 / dy)));
   }
 
-  if (typeof module === 'object' && module.exports) module.exports = { mousePosition, dateVector, simulationTimeStep };
+  function composeShaderSource(common, source) {
+    const marker = '// @background-common';
+    const position = source.indexOf(marker);
+    if (position < 0) throw new Error('Shader is missing the background common marker');
+    const nextLine = source.slice(0, position).split('\n').length + 1;
+    return source.replace(marker, `#line 1 1\n${common}\n#line ${nextLine} 0`);
+  }
+
+  if (typeof module === 'object' && module.exports) module.exports = { mousePosition, dateVector, simulationTimeStep, composeShaderSource };
   if (typeof document === 'undefined') return;
 
   const CONFIG = globalThis.BACKGROUND_SHADER_CONFIG;
@@ -77,7 +85,7 @@
     throw new Error(message);
   }
 
-  function program(source) {
+  function program(source, url) {
     const vertex = compile(gl.VERTEX_SHADER, `#version 300 es
       void main() {
         vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2));
@@ -86,11 +94,15 @@
     let fragment;
     const handle = gl.createProgram();
     try {
-      fragment = compile(gl.FRAGMENT_SHADER, source);
+      try {
+        fragment = compile(gl.FRAGMENT_SHADER, source);
+      } catch (error) {
+        throw new Error(`${url} (source 0), ${CONFIG.commonShaderUrl} (source 1): ${error.message}`);
+      }
       gl.attachShader(handle, vertex);
       gl.attachShader(handle, fragment);
       gl.linkProgram(handle);
-      if (!gl.getProgramParameter(handle, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(handle));
+      if (!gl.getProgramParameter(handle, gl.LINK_STATUS)) throw new Error(`${url}: ${gl.getProgramInfoLog(handle)}`);
     } catch (error) {
       gl.deleteProgram(handle);
       throw error;
@@ -100,7 +112,7 @@
     }
     const uniforms = Object.fromEntries([
       'u_resolution', 'u_stateResolution', 'u_time', 'u_date', 'u_mouse', 'u_mouseDown',
-      'u_water', 'u_ink', 'u_pass', 'u_dt', 'u_waveSpeed', 'u_damping', 'u_edgeDamping',
+      'u_water', 'u_ink', 'u_dt', 'u_waveSpeed', 'u_damping', 'u_edgeDamping',
       'u_brushRadius', 'u_waveImpulse', 'u_dragStrength', 'u_hoverStrength',
       'u_inkAmount', 'u_inkRate', 'u_inkFade', 'u_inkCapacity', 'u_inkSpread',
       'u_pointerPressed', 'u_clickPosition', 'u_mouseVelocity', 'u_inkColor'
@@ -142,9 +154,12 @@
     }
   }
 
-  let stateProgram;
+  let waterVelocityProgram;
+  let waterHeightProgram;
+  let inkAdvectionProgram;
+  let inkOverflowProgram;
   let displayProgram;
-  function pass(shader, output, time, date, dt, phase, click) {
+  function pass(shader, output, time, date, dt, click) {
     gl.bindFramebuffer(gl.FRAMEBUFFER, output?.framebuffer ?? null);
     gl.viewport(0, 0, output ? CONFIG.stateResolution.width : canvas.width,
       output ? CONFIG.stateResolution.height : canvas.height);
@@ -162,7 +177,6 @@
     gl.uniform4fv(u.u_date, date);
     gl.uniform2fv(u.u_mouse, mouse);
     gl.uniform1i(u.u_mouseDown, mouseDown);
-    gl.uniform1i(u.u_pass, phase);
     gl.uniform1f(u.u_dt, dt);
     gl.uniform1f(u.u_waveSpeed, SIM.waveSpeed);
     gl.uniform1f(u.u_damping, SIM.damping);
@@ -184,15 +198,15 @@
   }
 
   function step(time, date, dt, click = null) {
-    pass(stateProgram, waterTargets[1 - waterIndex], time, date, dt, 0, click);
+    pass(waterVelocityProgram, waterTargets[1 - waterIndex], time, date, dt, click);
     waterIndex = 1 - waterIndex;
     // Read the updated face velocities to update height (symplectic Euler).
-    pass(stateProgram, waterTargets[1 - waterIndex], time, date, dt, 1, null);
+    pass(waterHeightProgram, waterTargets[1 - waterIndex], time, date, dt, null);
     waterIndex = 1 - waterIndex;
-    pass(stateProgram, inkTargets[1 - inkIndex], time, date, dt, 2, click);
+    pass(inkAdvectionProgram, inkTargets[1 - inkIndex], time, date, dt, click);
     inkIndex = 1 - inkIndex;
     if (dt > 0) {
-      pass(stateProgram, inkTargets[1 - inkIndex], time, date, dt, 3, null);
+      pass(inkOverflowProgram, inkTargets[1 - inkIndex], time, date, dt, null);
       inkIndex = 1 - inkIndex;
     }
   }
@@ -224,7 +238,7 @@
         count++;
       }
     }
-    pass(displayProgram, null, time, date, 0, 0, null);
+    pass(displayProgram, null, time, date, 0, null);
     document.body.classList.add('background-shader-ready');
     if (!motion.matches) frame = requestAnimationFrame(draw);
   }
@@ -257,11 +271,13 @@
   }
 
   canvas.addEventListener('webglcontextlost', dispose, { once: true });
-  Promise.all([CONFIG.stateShaderUrl, CONFIG.displayShaderUrl].map(async url => {
+  const shaderUrls = [CONFIG.waterVelocityShaderUrl, CONFIG.waterHeightShaderUrl,
+    CONFIG.inkAdvectionShaderUrl, CONFIG.inkOverflowShaderUrl, CONFIG.displayShaderUrl];
+  Promise.all([CONFIG.commonShaderUrl, ...shaderUrls].map(async url => {
     const response = await fetch(url, { credentials: 'same-origin' });
     if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
     return response.text();
-  })).then(([stateSource, displaySource]) => {
+  })).then(([commonSource, ...sources]) => {
     if (disposed) return;
     const { width, height } = CONFIG.stateResolution;
     const maxTextureSize = gl.getParameter(gl.MAX_TEXTURE_SIZE);
@@ -285,8 +301,8 @@
       throw new Error('Invalid simulation substep count or ink palette');
     }
     inkColor = SIM.colors[0];
-    stateProgram = program(stateSource);
-    displayProgram = program(displaySource);
+    [waterVelocityProgram, waterHeightProgram, inkAdvectionProgram, inkOverflowProgram, displayProgram] =
+      sources.map((source, index) => program(composeShaderSource(commonSource, source), shaderUrls[index]));
     waterTargets = [target(), target()];
     inkTargets = [target(), target()];
     document.body.prepend(canvas);

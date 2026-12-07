@@ -8,10 +8,18 @@
 | --- | --- |
 | `js/shader-config.js` | 状態テクスチャの解像度、表示倍率上限、shaderのURL |
 | `js/background_shader.js` | 初期化、状態テクスチャ、共通uniform、入力、描画ループ |
-| `js/shaders/background-state.frag` | 流速、水面の高さ、インクの順に状態を更新 |
+| `js/shaders/background-water-velocity.frag` | 水面の流速とカーソルの作用を更新 |
+| `js/shaders/background-water-height.frag` | 更新済み流速から水面の高さを更新 |
+| `js/shaders/background-ink-advection.frag` | インクの移流・減衰・供給 |
+| `js/shaders/background-ink-overflow.frag` | 容量を超えたインクを近傍へ再分配 |
 | `js/shaders/background-display.frag` | 最新の状態を読み、画面へ背景を描画 |
+| `js/shaders/background-common.glsl` | テクスチャ参照・補間、ブラシ、水面減衰の共通関数 |
 
 フラグメントshaderはGLSL ES 3.00。頂点shaderはJavaScript内にあり、`gl_VertexID`から画面全体を覆う三角形を生成する。フラグメント座標は `gl_FragCoord` で取得する。
+
+各 `.frag` は独立したprogramとしてコンパイルし、必要なuniformとpassの処理を自身のファイルに宣言する。GLSL標準のincludeは使わず、JavaScriptの `composeShaderSource` が各ファイルの `// @background-common` に共通ソースを挿入する。共通関数はuniformへ暗黙に依存せず、sampler・格子サイズ・設定値を引数で受け取る。displayも同じ補間関数を使用する。コンパイル診断のソース番号は `#line` で0を各 `.frag`、1を共通ファイルへ対応させる。
+
+設定ファイルの `commonShaderUrl` と、`waterVelocityShaderUrl`・`waterHeightShaderUrl`・`inkAdvectionShaderUrl`・`inkOverflowShaderUrl`・`displayShaderUrl` で読み込み先を指定する。ソースはまとめて取得し、初期化時に5つのprogramを作成する。
 
 水面とインクそれぞれにRGBA各32bit浮動小数点のテクスチャを2枚ずつ、合計4枚確保する。読み取り元と書き込み先を交互に交換し、同じテクスチャへの同時読み書きはしない。初期値は全チャンネル0。画面のリサイズでは状態を破棄しない。既定の1024×1024ではテクスチャだけで合計64MiBを使用する。
 
@@ -36,12 +44,12 @@ stateResolution: Object.freeze({ width: 1024, height: 1024 }),
 
 水面は小振幅を想定した線形浅水モデル。高さを `h`、流速を `v`、波の速度を `c` として、`dv/dt = -c² grad(h)`、`dh/dt = -div(v)` を格子上で更新する。水深の基準値は1。高さはセル中央、流速はセル境界に置く。背景の演出を目的とし、砕波、飛沫、乾いた領域、非線形な流速の自己移流は扱わない。モデルの参考: [Cornell: Linearized Shallow Water Simulation](https://www.cs.cornell.edu/courses/cs5220/2024fa/hw/proj3.html)。
 
-1サブステップは同じ状態shaderの `u_pass` を切り替え、次の4パスで処理する。
+1サブステップはJavaScriptが実行順と読み書きの交換を管理し、次の4つのprogramで処理する。shader内の `u_pass` による分岐は使用しない。
 
-1. `0`: 隣接セルの高さの前進差分から流速を更新し、水面stateの読み書きを交換する。ドラッグは流速へ加える。
-2. `1`: 更新済み流速の後退差分から高さを更新し、水面stateの読み書きを交換する（symplectic Euler）。
-3. `2`: 更新済み流速でインクの元の位置を中点法で逆追跡し、色・濃度を移流してインクstateを交換する。
-4. `3`: インクの容量超過に応じて上下左右のセルと色・濃度を交換し、インクstateを交換する。
+1. `background-water-velocity.frag`: 隣接セルの高さの前進差分から流速を更新し、水面stateの読み書きを交換する。ドラッグは流速へ加える。
+2. `background-water-height.frag`: 更新済み流速の後退差分から高さを更新し、水面stateの読み書きを交換する（symplectic Euler）。
+3. `background-ink-advection.frag`: 更新済み流速でインクの元の位置を中点法で逆追跡し、色・濃度を移流してインクstateを交換する。
+4. `background-ink-overflow.frag`: インクの容量超過に応じて上下左右のセルと色・濃度を交換し、インクstateを交換する。
 
 水面と流速は減衰し、画面端の短辺8%の領域では追加で減衰させる。外側へ出る法線流速は0とするため、端は完全無反射ではない。正方形でない画面・stateでも短辺を1とした領域と格子幅で計算する。
 
@@ -91,7 +99,9 @@ stateResolution: Object.freeze({ width: 1024, height: 1024 }),
 
 ブラウザの `clientX/clientY` はビューポート左上原点なので、Yを反転して正規化する。スクロール量は加えない。タッチ・ペンでは主ポインタの位置を使用する。
 
-状態shaderには追加で `u_pass`、`u_dt`、`u_pointerPressed`、`u_clickPosition`、`u_mouseVelocity`、`u_inkColor` と、シミュレーション設定に対応するuniformを渡す。`u_time` は表示用の経過時間、`u_dt` は安定性を制限した1回の更新時間として区別する。
+この入力時の変換以降は、state・displayとも正規化座標をそのまま使用する。背景描画のために左上原点へ戻す変換は行わない。光の中心も左下原点で定義し、グラデーションの角度はX軸の正方向から反時計回りの度数で指定する。
+
+状態shaderには追加で `u_dt`、`u_pointerPressed`、`u_clickPosition`、`u_mouseVelocity`、`u_inkColor` と、シミュレーション設定に対応するuniformを渡す。各ファイルでは、そのpassが参照するuniformだけを宣言する。`u_time` は表示用の経過時間、`u_dt` は安定性を制限した1回の更新時間として区別する。
 
 ## 負荷と代替表示
 
@@ -101,15 +111,14 @@ stateResolution: Object.freeze({ width: 1024, height: 1024 }),
 
 WebGL 2と [EXT_color_buffer_float](https://developer.mozilla.org/en-US/docs/Web/API/EXT_color_buffer_float) が必要。利用できない場合、shader読込・コンパイル・リンク・浮動小数点フレームバッファの作成に失敗した場合、またはcontextを失った場合は従来のCSS背景を使用する。shaderの最初の描画が終わってからCSS背景を隠す。
 
-開発用Watchサーバーでは、Suaveの既定のMIME設定に `.frag` がないため、`tools/FornaxWatch/ShaderRoutes.fs` でProfile用と背景用のshaderを `text/plain` として配信する。このサーバーコードを変更した場合はWatchを再起動する。
+開発用Watchサーバーでは、Suaveの既定のMIME設定に `.frag`・`.glsl` がないため、`tools/FornaxWatch/ShaderRoutes.fs` でProfile用・背景用shaderと共通GLSLを `text/plain` として配信する。このサーバーコードを変更した場合はWatchを再起動する。
 
 ## 確認
 
 ```sh
 node tests/JavaScript/All.test.cjs
 node tests/JavaScript/BackgroundShader.browser.cjs
-glslangValidator js/shaders/background-state.frag
-glslangValidator js/shaders/background-display.frag
+node tools/validate-background-shaders.cjs
 dotnet fornax build
 dotnet fsi build.fsx --target Test
 ```

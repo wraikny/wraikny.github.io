@@ -5,10 +5,12 @@ open Suave
 open Suave.Filters
 open Suave.Operators
 
-// Suave's default MIME map does not include .frag. Serve the known shader
+// Suave's default MIME map does not include .frag/.glsl. Serve the known shader
 // assets explicitly, without changing the handling of unrelated static files.
 let create root =
-    [ "profile-avatar.frag"; "background-state.frag"; "background-display.frag" ]
+    [ "profile-avatar.frag"; "background-common.glsl"; "background-water-velocity.frag"
+      "background-water-height.frag"; "background-ink-advection.frag"
+      "background-ink-overflow.frag"; "background-display.frag" ]
     |> List.map (fun name ->
         let file = Path.Combine(root, "_public", "js", "shaders", name)
         path ("/js/shaders/" + name)

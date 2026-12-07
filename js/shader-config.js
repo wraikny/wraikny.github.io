@@ -4,7 +4,11 @@
   const config = Object.freeze({
     stateResolution: Object.freeze({ width: 1024, height: 1024 }),
     maxDevicePixelRatio: 1.5,
-    stateShaderUrl: '/js/shaders/background-state.frag',
+    commonShaderUrl: '/js/shaders/background-common.glsl',
+    waterVelocityShaderUrl: '/js/shaders/background-water-velocity.frag',
+    waterHeightShaderUrl: '/js/shaders/background-water-height.frag',
+    inkAdvectionShaderUrl: '/js/shaders/background-ink-advection.frag',
+    inkOverflowShaderUrl: '/js/shaders/background-ink-overflow.frag',
     displayShaderUrl: '/js/shaders/background-display.frag',
     simulation: Object.freeze({
       timeStep: 1 / 120,

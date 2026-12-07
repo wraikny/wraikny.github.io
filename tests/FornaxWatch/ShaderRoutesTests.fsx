@@ -13,7 +13,10 @@ let sourceRoot = Path.GetFullPath(Path.Combine(__SOURCE_DIRECTORY__, "../.."))
 let root = Path.Combine(Path.GetTempPath(), "fornax-shader-routes-" + Guid.NewGuid().ToString("N"))
 let shaderDirectory = Path.Combine(root, "_public", "js", "shaders")
 Directory.CreateDirectory shaderDirectory |> ignore
-let names = [ "profile-avatar.frag"; "background-state.frag"; "background-display.frag" ]
+let names =
+    [ "profile-avatar.frag"; "background-common.glsl"; "background-water-velocity.frag"
+      "background-water-height.frag"; "background-ink-advection.frag"
+      "background-ink-overflow.frag"; "background-display.frag" ]
 for name in names do
     File.Copy(Path.Combine(sourceRoot, "js", "shaders", name), Path.Combine(shaderDirectory, name))
 let listener = new TcpListener(IPAddress.Loopback, 0)
@@ -38,8 +41,8 @@ try
         let expected = File.ReadAllText(Path.Combine(sourceRoot, "js", "shaders", name))
         if response.Content.ReadAsStringAsync().Result <> expected then failwithf "Shader content differs: %s" name
         printfn "PASS: GET /js/shaders/%s returns the exact shader with text/plain" name
-    File.Delete(Path.Combine(shaderDirectory, "background-state.frag"))
-    use missing = client.GetAsync(sprintf "http://127.0.0.1:%d/js/shaders/background-state.frag" port).Result
+    File.Delete(Path.Combine(shaderDirectory, "background-water-velocity.frag"))
+    use missing = client.GetAsync(sprintf "http://127.0.0.1:%d/js/shaders/background-water-velocity.frag" port).Result
     if missing.StatusCode <> HttpStatusCode.NotFound then failwith "Missing shader must return HTTP 404"
     printfn "PASS: Missing shader returns HTTP 404"
 finally
