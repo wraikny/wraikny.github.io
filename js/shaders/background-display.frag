@@ -4,6 +4,7 @@ precision highp sampler2D;
 
 uniform sampler2D u_state;
 uniform vec2 u_resolution;
+uniform vec2 u_stateResolution;
 uniform float u_time;
 uniform vec4 u_date;
 uniform vec2 u_mouse;

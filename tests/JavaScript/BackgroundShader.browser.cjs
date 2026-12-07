@@ -18,12 +18,35 @@ function browserTest() {
   window.cancelAnimationFrame = id => callbacks.delete(id);
   const motion = { matches: false, addEventListener: (_, f) => { motion.changed = f; }, removeEventListener() {} };
   window.matchMedia = () => motion;
+  const allocations = [];
+  const getContext = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function (...args) {
+    const gl = getContext.apply(this, args);
+    if (gl && args[0] === 'webgl2' && !gl.backgroundTestInstrumented) {
+      gl.backgroundTestInstrumented = true;
+      const allocate = gl.texImage2D.bind(gl);
+      gl.texImage2D = (...parameters) => {
+        allocations.push([parameters[3], parameters[4]]);
+        return allocate(...parameters);
+      };
+    }
+    return gl;
+  };
   if (location.search === '?fallback') {
     HTMLCanvasElement.prototype.getContext = () => null;
   }
   const script = document.createElement('script');
   script.src = '/js/background_shader.js';
-  document.body.append(script);
+  const configScript = document.createElement('script');
+  configScript.src = '/js/shader-config.js';
+  configScript.onload = () => {
+    window.BACKGROUND_SHADER_CONFIG = {
+      ...window.BACKGROUND_SHADER_CONFIG,
+      stateResolution: { width: 96, height: 48 }
+    };
+    document.body.append(script);
+  };
+  document.body.append(configScript);
   const tick = time => {
     const work = [...callbacks.values()];
     callbacks.clear();
@@ -45,6 +68,8 @@ function browserTest() {
         const gl = canvas.getContext('webgl2');
         const now = performance.now();
         tick(now);
+        check(allocations.length === 2 && allocations.every(([w, h]) => w === 96 && h === 48),
+          'both state textures use the configured non-square resolution');
         check(document.body.classList.contains('background-shader-ready'), 'first frame activates canvas');
         const capture = () => {
           const rgba = new Uint8Array(canvas.width * canvas.height * 4);
@@ -57,6 +82,8 @@ function browserTest() {
         gl.drawArrays = (...args) => {
           draw(...args);
           if (gl.getParameter(gl.FRAMEBUFFER_BINDING)) {
+            const viewport = gl.getParameter(gl.VIEWPORT);
+            check(viewport[2] === 96 && viewport[3] === 48, 'state viewport matches configured resolution');
             const state = new Float32Array(8);
             gl.readPixels(0, 0, 2, 1, gl.RGBA, gl.FLOAT, state);
             records.push([...state]);

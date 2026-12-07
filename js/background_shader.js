@@ -1,11 +1,4 @@
 (() => {
-  const CONFIG = Object.freeze({
-    stateSize: 1024,
-    maxDevicePixelRatio: 1.5,
-    stateShaderUrl: '/js/shaders/background-state.frag',
-    displayShaderUrl: '/js/shaders/background-display.frag'
-  });
-
   function mousePosition(event, width, height) {
     const clamp = value => Math.min(1, Math.max(0, value));
     return [clamp(event.clientX / width), clamp(1 - event.clientY / height)];
@@ -18,6 +11,12 @@
 
   if (typeof module === 'object' && module.exports) module.exports = { mousePosition, dateVector };
   if (typeof document === 'undefined') return;
+
+  const CONFIG = globalThis.BACKGROUND_SHADER_CONFIG;
+  if (!CONFIG) {
+    console.warn('Background shader configuration is missing; using the CSS background.');
+    return;
+  }
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const canvas = document.createElement('canvas');
@@ -83,7 +82,7 @@
       if (fragment) gl.deleteShader(fragment);
     }
     const uniforms = Object.fromEntries([
-      'u_resolution', 'u_time', 'u_date', 'u_mouse', 'u_mouseDown',
+      'u_resolution', 'u_stateResolution', 'u_time', 'u_date', 'u_mouse', 'u_mouseDown',
       'u_state', 'u_pointerPressed', 'u_clickPosition'
     ].map(name => [name, gl.getUniformLocation(handle, name)]));
     const result = { program: handle, uniforms };
@@ -101,7 +100,8 @@
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, CONFIG.stateSize, CONFIG.stateSize, 0, gl.RGBA, gl.FLOAT, null);
+    const { width, height } = CONFIG.stateResolution;
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, width, height, 0, gl.RGBA, gl.FLOAT, null);
     gl.bindFramebuffer(gl.FRAMEBUFFER, framebuffer);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, texture, 0);
     if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) {
@@ -126,13 +126,15 @@
   let displayProgram;
   function pass(shader, input, output, time, date, click) {
     gl.bindFramebuffer(gl.FRAMEBUFFER, output?.framebuffer ?? null);
-    gl.viewport(0, 0, output ? CONFIG.stateSize : canvas.width, output ? CONFIG.stateSize : canvas.height);
+    gl.viewport(0, 0, output ? CONFIG.stateResolution.width : canvas.width,
+      output ? CONFIG.stateResolution.height : canvas.height);
     gl.useProgram(shader.program);
     gl.activeTexture(gl.TEXTURE0);
     gl.bindTexture(gl.TEXTURE_2D, input.texture);
     const u = shader.uniforms;
     gl.uniform1i(u.u_state, 0);
     gl.uniform2f(u.u_resolution, canvas.width, canvas.height);
+    gl.uniform2f(u.u_stateResolution, CONFIG.stateResolution.width, CONFIG.stateResolution.height);
     gl.uniform1f(u.u_time, time);
     gl.uniform4fv(u.u_date, date);
     gl.uniform2fv(u.u_mouse, mouse);
@@ -191,6 +193,15 @@
     return response.text();
   })).then(([stateSource, displaySource]) => {
     if (disposed) return;
+    const { width, height } = CONFIG.stateResolution;
+    const maxTextureSize = gl.getParameter(gl.MAX_TEXTURE_SIZE);
+    const maxViewport = gl.getParameter(gl.MAX_VIEWPORT_DIMS);
+    // The current click-history shader uses the first 16 texels of row zero.
+    if (!Number.isInteger(width) || !Number.isInteger(height) || width < 16 || height < 1
+      || width > maxTextureSize || height > maxTextureSize
+      || width > maxViewport[0] || height > maxViewport[1]) {
+      throw new Error(`Invalid background state resolution: ${width}x${height}`);
+    }
     stateProgram = program(stateSource);
     displayProgram = program(displaySource);
     target();
