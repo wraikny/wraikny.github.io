@@ -19,19 +19,16 @@ let injectWebsocketCode (webpage:string) =
     let websocketScript =
         """
     <script type="text/javascript">
-        var wsUri = "ws://localhost:8080/websocket";
-        function init()
-        {
-          websocket = new WebSocket(wsUri);
-          websocket.onclose = function(evt) { onClose(evt) };
-        }
-        function onClose(evt)
-        {
-          console.log('closing');
-          websocket.close();
-          document.location.reload();
-        }
-        window.addEventListener("load", init, false);
+        window.addEventListener("load", function () {
+          var endpoint = new URL("/websocket", window.location.href);
+          endpoint.protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+          var connected = false;
+          var websocket = new WebSocket(endpoint.href);
+          websocket.onopen = function () { connected = true; };
+          websocket.onclose = function () {
+            if (connected) window.location.reload();
+          };
+        }, false);
     </script>
         """
     let head = "<head>"
@@ -64,8 +61,8 @@ let tweetButton =
         script [ Async true; Src "https://platform.x.com/widgets.js"; CharSet "utf-8" ] []
     ]
 
-let layoutWith (showNavBar: bool) (noIndex: bool) (ctx : SiteContents) active bodyCnt =
-    html [] [
+let layoutWithClass pageClass (showNavBar: bool) (noIndex: bool) (ctx : SiteContents) active bodyCnt =
+    html [ if pageClass <> "" then Class pageClass ] [
         let highlightjs = "10.7.2"
 
         head [] [
@@ -134,8 +131,10 @@ let layoutWith (showNavBar: bool) (noIndex: bool) (ctx : SiteContents) active bo
             div [ Class "site-main"; HtmlProperties.Custom ("role", "main") ] bodyCnt
             footer [ Class "site-footer" ] [
                 div [ Class "container site-footer-content" ] [
-                    p [] [ !! (sprintf "© %d wraikny All Rights Reserved." System.DateTime.UtcNow.Year) ]
-                    a [ Href "/privacy-policy/" ] [ !! "Privacy Policy" ]
+                    p [ Class "site-footer-copyright" ] [ !! (sprintf "© %d wraikny All Rights Reserved." System.DateTime.UtcNow.Year) ]
+                    nav [ Class "site-footer-links"; HtmlProperties.Custom ("aria-label", "フッターナビゲーション") ] [
+                        a [ Href "/privacy-policy/" ] [ !! "Privacy Policy" ]
+                    ]
                 ]
                 script [ Src <| sprintf "//cdnjs.cloudflare.com/ajax/libs/highlight.js/%s/highlight.min.js" highlightjs] []
                 for lang in [ "fsharp"; "csharp" ] do
@@ -148,10 +147,17 @@ let layoutWith (showNavBar: bool) (noIndex: bool) (ctx : SiteContents) active bo
                 script [ Type "text/javascript"; Src "/js/navbar_burger.js" ] []
                 script [ Type "text/javascript"; Src "/js/external_a.js" ] []
                 script [ Type "text/javascript"; Src "/js/profile_avatar_shader.js" ] []
+                script [ Type "text/javascript"; Src "/js/shader-config.js" ] []
+                script [ Type "text/javascript"; Src "/js/background_shader.js" ] []
+                if pageClass = "empty-page" then
+                    script [ Src "/js/empty-interaction.js" ] []
                 script [ Src "/js/search.js"; HtmlProperties.Custom ("defer", "") ] []
             ]
         ]
     ]
+
+let layoutWith showNavBar noIndex ctx active bodyCnt =
+    layoutWithClass "" showNavBar noIndex ctx active bodyCnt
 
 let layout (ctx : SiteContents) active bodyCnt = layoutWith true false ctx active bodyCnt
 

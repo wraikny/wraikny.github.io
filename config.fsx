@@ -81,6 +81,7 @@ let config = {
         {Script = "about.fsx"; Trigger = Once; OutputFile = NewFileName "about/index.html" }
         {Script = "about.fsx"; Trigger = Once; OutputFile = NewFileName "about.html" }
         {Script = "privacy.fsx"; Trigger = Once; OutputFile = NewFileName "privacy-policy/index.html" }
+        {Script = "empty.fsx"; Trigger = Once; OutputFile = NewFileName "empty/index.html" }
         {Script = "index.fsx"; Trigger = Once; OutputFile = MultipleFiles id }
         {Script = "search.fsx"; Trigger = Once; OutputFile = NewFileName "search/index.html" }
         {Script = "search.fsx"; Trigger = Once; OutputFile = NewFileName "search.html" }

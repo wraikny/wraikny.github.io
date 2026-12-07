@@ -72,9 +72,10 @@ let main args =
                 generate root |> ignore
                 let serverConfig =
                     { Fornax.getWebServerConfig (Some port) with
+                        bindings = [ HttpBinding.createSimple HTTP "0.0.0.0" (int port) ]
                         cancellationToken = cancellation.Token }
                 let directoryRoutes =
-                    [ "about"; "articles"; "games"; "works"; "libraries"; "privacy-policy"; "search" ]
+                    [ "about"; "articles"; "games"; "works"; "libraries"; "privacy-policy"; "search"; "empty" ]
                     |> List.map (fun page ->
                         choose [ path ("/" + page); path ("/" + page + "/") ]
                         >=> Files.file (Path.Combine(root, "_public", page, "index.html")))
@@ -84,21 +85,12 @@ let main args =
                     if page < 2 || not (File.Exists file) then RequestErrors.NOT_FOUND "Page not found"
                     else Files.file file
                 let archiveRoutes = choose [ pathScan "/page/%i/" archivePage; pathScan "/page/%i" archivePage ]
-                let profileAvatarShaderRoute =
-                    let shaderPath = Path.Combine(root, "_public", "js", "shaders", "profile-avatar.frag")
-                    path "/js/shaders/profile-avatar.frag"
-                    >=> Writers.setMimeType "text/plain; charset=utf-8"
-                    >=> (fun context -> async {
-                        if File.Exists shaderPath then
-                            return! Successful.OK (File.ReadAllText shaderPath) context
-                        else
-                            return! RequestErrors.NOT_FOUND "Shader not found" context
-                    })
                 let router =
-                    choose ([ homeRoute; archiveRoutes; profileAvatarShaderRoute ] @ directoryRoutes @ [ Fornax.router root ])
+                    choose ([ homeRoute; archiveRoutes; ShaderRoutes.create root ] @ directoryRoutes @ [ Fornax.router root ])
                 let _, server = startWebServerAsync serverConfig router
                 Async.Start(server, cancellation.Token)
                 printfn "Watch mode started at http://localhost:%d/. Press Ctrl+C to exit." port
+                printfn "LAN access: http://<PC-LAN-IP>:%d/ (listening on all IPv4 interfaces)." port
 
                 try
                     while not cancellation.IsCancellationRequested do
