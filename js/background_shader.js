@@ -9,7 +9,14 @@
       date.getHours() * 3600 + date.getMinutes() * 60 + date.getSeconds() + date.getMilliseconds() / 1000];
   }
 
-  if (typeof module === 'object' && module.exports) module.exports = { mousePosition, dateVector };
+  function simulationTimeStep(resolution, screen, simulation) {
+    const shortSide = Math.min(screen.width, screen.height);
+    const dx = screen.width / shortSide / resolution.width;
+    const dy = screen.height / shortSide / resolution.height;
+    return Math.min(simulation.timeStep, 0.65 / (simulation.waveSpeed * Math.hypot(1 / dx, 1 / dy)));
+  }
+
+  if (typeof module === 'object' && module.exports) module.exports = { mousePosition, dateVector, simulationTimeStep };
   if (typeof document === 'undefined') return;
 
   const CONFIG = globalThis.BACKGROUND_SHADER_CONFIG;
@@ -17,6 +24,7 @@
     console.warn('Background shader configuration is missing; using the CSS background.');
     return;
   }
+  const SIM = CONFIG.simulation;
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const canvas = document.createElement('canvas');
@@ -30,10 +38,19 @@
   const listeners = new AbortController();
   let disposed = false;
   let frame = 0;
-  let readIndex = 0;
+  let waterIndex = 0;
+  let inkIndex = 0;
+  let waterTargets;
+  let inkTargets;
   let mouse = [0.5, 0.5];
   let mouseDown = false;
   const clicks = [];
+  let colorIndex = 0;
+  let inkColor;
+  let dragDelta = [0, 0];
+  let mouseVelocity = [0, 0];
+  let previousTimestamp = null;
+  let accumulator = 0;
   const startedAt = performance.now();
 
   function dispose() {
@@ -83,7 +100,10 @@
     }
     const uniforms = Object.fromEntries([
       'u_resolution', 'u_stateResolution', 'u_time', 'u_date', 'u_mouse', 'u_mouseDown',
-      'u_state', 'u_pointerPressed', 'u_clickPosition'
+      'u_water', 'u_ink', 'u_pass', 'u_dt', 'u_waveSpeed', 'u_damping', 'u_edgeDamping',
+      'u_brushRadius', 'u_waveImpulse', 'u_dragStrength', 'u_hoverStrength',
+      'u_inkAmount', 'u_inkRate', 'u_inkFade', 'u_inkCapacity', 'u_inkSpread',
+      'u_pointerPressed', 'u_clickPosition', 'u_mouseVelocity', 'u_inkColor'
     ].map(name => [name, gl.getUniformLocation(handle, name)]));
     const result = { program: handle, uniforms };
     programs.push(result);
@@ -124,24 +144,57 @@
 
   let stateProgram;
   let displayProgram;
-  function pass(shader, input, output, time, date, click) {
+  function pass(shader, output, time, date, dt, phase, click) {
     gl.bindFramebuffer(gl.FRAMEBUFFER, output?.framebuffer ?? null);
     gl.viewport(0, 0, output ? CONFIG.stateResolution.width : canvas.width,
       output ? CONFIG.stateResolution.height : canvas.height);
     gl.useProgram(shader.program);
     gl.activeTexture(gl.TEXTURE0);
-    gl.bindTexture(gl.TEXTURE_2D, input.texture);
+    gl.bindTexture(gl.TEXTURE_2D, waterTargets[waterIndex].texture);
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, inkTargets[inkIndex].texture);
     const u = shader.uniforms;
-    gl.uniform1i(u.u_state, 0);
+    gl.uniform1i(u.u_water, 0);
+    gl.uniform1i(u.u_ink, 1);
     gl.uniform2f(u.u_resolution, canvas.width, canvas.height);
     gl.uniform2f(u.u_stateResolution, CONFIG.stateResolution.width, CONFIG.stateResolution.height);
     gl.uniform1f(u.u_time, time);
     gl.uniform4fv(u.u_date, date);
     gl.uniform2fv(u.u_mouse, mouse);
     gl.uniform1i(u.u_mouseDown, mouseDown);
+    gl.uniform1i(u.u_pass, phase);
+    gl.uniform1f(u.u_dt, dt);
+    gl.uniform1f(u.u_waveSpeed, SIM.waveSpeed);
+    gl.uniform1f(u.u_damping, SIM.damping);
+    gl.uniform1f(u.u_edgeDamping, SIM.edgeDamping);
+    gl.uniform1f(u.u_brushRadius, SIM.brushRadius);
+    gl.uniform1f(u.u_waveImpulse, SIM.waveImpulse);
+    gl.uniform1f(u.u_dragStrength, SIM.dragStrength);
+    gl.uniform1f(u.u_hoverStrength, SIM.hoverStrength);
+    gl.uniform1f(u.u_inkAmount, SIM.inkAmount);
+    gl.uniform1f(u.u_inkRate, SIM.inkRate);
+    gl.uniform1f(u.u_inkFade, SIM.inkFade);
+    gl.uniform1f(u.u_inkCapacity, SIM.inkCapacity);
+    gl.uniform1f(u.u_inkSpread, SIM.inkSpread);
     gl.uniform1i(u.u_pointerPressed, Boolean(click));
-    gl.uniform2fv(u.u_clickPosition, click || mouse);
+    gl.uniform2fv(u.u_clickPosition, click?.position || mouse);
+    gl.uniform2fv(u.u_mouseVelocity, mouseVelocity);
+    gl.uniform3fv(u.u_inkColor, click?.color || inkColor);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  function step(time, date, dt, click = null) {
+    pass(stateProgram, waterTargets[1 - waterIndex], time, date, dt, 0, click);
+    waterIndex = 1 - waterIndex;
+    // Read the updated face velocities to update height (symplectic Euler).
+    pass(stateProgram, waterTargets[1 - waterIndex], time, date, dt, 1, null);
+    waterIndex = 1 - waterIndex;
+    pass(stateProgram, inkTargets[1 - inkIndex], time, date, dt, 2, click);
+    inkIndex = 1 - inkIndex;
+    if (dt > 0) {
+      pass(stateProgram, inkTargets[1 - inkIndex], time, date, dt, 3, null);
+      inkIndex = 1 - inkIndex;
+    }
   }
 
   function draw(timestamp) {
@@ -150,15 +203,28 @@
     resize();
     const time = (timestamp - startedAt) / 1000;
     const date = dateVector(new Date());
-    // Preserve even a press/release that happens entirely between two frames.
+    const elapsed = previousTimestamp === null ? 0 : Math.max(0, (timestamp - previousTimestamp) / 1000);
+    previousTimestamp = timestamp;
+    const domain = [canvas.width / Math.min(canvas.width, canvas.height), canvas.height / Math.min(canvas.width, canvas.height)];
+    mouseVelocity = dragDelta.map((delta, axis) => delta * domain[axis] / Math.max(elapsed, 1 / 240));
+    const speed = Math.hypot(...mouseVelocity);
+    if (speed > 0.6) mouseVelocity = mouseVelocity.map(value => value * 0.6 / speed);
+    dragDelta = [0, 0];
+    // Inject events without advancing simulation time, even between short frames.
     const pending = motion.matches ? [] : clicks.splice(0);
     if (motion.matches) clicks.length = 0;
-    for (const click of pending.length ? pending : [null]) {
-      const writeIndex = 1 - readIndex;
-      pass(stateProgram, targets[readIndex], targets[writeIndex], time, date, click);
-      readIndex = writeIndex;
+    for (const click of pending) step(time, date, 0, click);
+    const dt = simulationTimeStep(CONFIG.stateResolution, canvas, SIM);
+    if (!motion.matches) {
+      accumulator = Math.min(accumulator + elapsed, dt * SIM.maxSubSteps);
+      let count = 0;
+      while (accumulator + 1e-9 >= dt && count < SIM.maxSubSteps) {
+        step(time, date, dt);
+        accumulator = Math.max(0, accumulator - dt);
+        count++;
+      }
     }
-    pass(displayProgram, targets[readIndex], null, time, date, null);
+    pass(displayProgram, null, time, date, 0, 0, null);
     document.body.classList.add('background-shader-ready');
     if (!motion.matches) frame = requestAnimationFrame(draw);
   }
@@ -170,6 +236,10 @@
   function resetInput() {
     mouseDown = false;
     clicks.length = 0;
+    dragDelta = [0, 0];
+    mouseVelocity = [0, 0];
+    previousTimestamp = null;
+    accumulator = 0;
   }
 
   function motionChanged() {
@@ -177,7 +247,7 @@
     if (motion.matches) {
       cancelAnimationFrame(frame);
       frame = 0;
-      // Clear existing circles when motion is disabled.
+      // Restore the still, ink-free surface when motion is disabled.
       for (const target of targets) {
         gl.bindFramebuffer(gl.FRAMEBUFFER, target.framebuffer);
         gl.clear(gl.COLOR_BUFFER_BIT);
@@ -196,27 +266,44 @@
     const { width, height } = CONFIG.stateResolution;
     const maxTextureSize = gl.getParameter(gl.MAX_TEXTURE_SIZE);
     const maxViewport = gl.getParameter(gl.MAX_VIEWPORT_DIMS);
-    // The current click-history shader uses the first 16 texels of row zero.
-    if (!Number.isInteger(width) || !Number.isInteger(height) || width < 16 || height < 1
+    if (!Number.isInteger(width) || !Number.isInteger(height) || width < 2 || height < 2
       || width > maxTextureSize || height > maxTextureSize
       || width > maxViewport[0] || height > maxViewport[1]) {
       throw new Error(`Invalid background state resolution: ${width}x${height}`);
     }
+    for (const name of ['timeStep', 'waveSpeed', 'brushRadius', 'inkCapacity']) {
+      if (!Number.isFinite(SIM?.[name]) || SIM[name] <= 0) throw new Error(`Invalid simulation ${name}`);
+    }
+    for (const name of ['damping', 'edgeDamping', 'waveImpulse', 'dragStrength', 'hoverStrength',
+      'inkAmount', 'inkRate', 'inkFade', 'inkSpread']) {
+      if (!Number.isFinite(SIM[name]) || SIM[name] < 0) throw new Error(`Invalid simulation ${name}`);
+    }
+    if (!Number.isInteger(SIM.maxSubSteps) || SIM.maxSubSteps < 1
+      || !Array.isArray(SIM.colors) || !SIM.colors.length
+      || SIM.colors.some(color => !Array.isArray(color) || color.length !== 3
+        || color.some(value => !Number.isFinite(value) || value < 0 || value > 1))) {
+      throw new Error('Invalid simulation substep count or ink palette');
+    }
+    inkColor = SIM.colors[0];
     stateProgram = program(stateSource);
     displayProgram = program(displaySource);
-    target();
-    target();
+    waterTargets = [target(), target()];
+    inkTargets = [target(), target()];
     document.body.prepend(canvas);
     const options = { passive: true, signal: listeners.signal };
     window.addEventListener('pointermove', event => {
-      if (event.isPrimary) mouse = mousePosition(event, window.innerWidth, window.innerHeight);
+      if (!event.isPrimary) return;
+      const next = mousePosition(event, window.innerWidth, window.innerHeight);
+      dragDelta = dragDelta.map((delta, axis) => delta + next[axis] - mouse[axis]);
+      mouse = next;
     }, options);
     window.addEventListener('pointerdown', event => {
       if (!event.isPrimary || event.button !== 0) return;
       mouse = mousePosition(event, window.innerWidth, window.innerHeight);
       mouseDown = true;
       if (!motion.matches) {
-        clicks.push([...mouse]);
+        inkColor = SIM.colors[colorIndex++ % SIM.colors.length];
+        clicks.push({ position: [...mouse], color: inkColor });
         if (clicks.length > 16) clicks.shift();
       }
     }, options);

@@ -5,7 +5,28 @@
     stateResolution: Object.freeze({ width: 1024, height: 1024 }),
     maxDevicePixelRatio: 1.5,
     stateShaderUrl: '/js/shaders/background-state.frag',
-    displayShaderUrl: '/js/shaders/background-display.frag'
+    displayShaderUrl: '/js/shaders/background-display.frag',
+    simulation: Object.freeze({
+      timeStep: 1 / 120,
+      maxSubSteps: 8,
+      waveSpeed: 0.12,
+      damping: 0.6,
+      edgeDamping: 10,
+      brushRadius: 0.035,
+      waveImpulse: 0.025,
+      dragStrength: 4,
+      hoverStrength: 0.5,
+      inkAmount: 2.0,
+      inkRate: 3.0,
+      inkFade: 0.02,
+      inkCapacity: 1,
+      inkSpread: 24,
+      colors: Object.freeze([
+        Object.freeze([0.18, 0.65, 0.68]),
+        Object.freeze([0.52, 0.35, 0.7]),
+        Object.freeze([0.8, 0.64, 0.32])
+      ])
+    })
   });
 
   if (typeof module === 'object' && module.exports) module.exports = config;
