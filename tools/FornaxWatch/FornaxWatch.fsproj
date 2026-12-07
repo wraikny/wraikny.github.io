@@ -9,7 +9,6 @@
   <ItemGroup>
     <Reference Include="$(FornaxToolDirectory)*.dll" Exclude="$(FornaxToolDirectory)FSharp.Core.dll" />
     <Compile Include="WatchPolicy.fs" />
-    <Compile Include="ShaderRoutes.fs" />
     <Compile Include="Program.fs" />
   </ItemGroup>
   <Target Name="CheckFornaxTool" BeforeTargets="ResolveAssemblyReferences">

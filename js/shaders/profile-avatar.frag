@@ -8,7 +8,6 @@ varying vec2 v_uv;
 const float PI = 3.1415926535897932384626433832795;
 const float TAU = PI * 2.0;
 
-// 色相・彩度・明度で指定されたHSV色をRGBへ変換する。色相を周期的に折り返し、虹色の枠に使う各色成分を生成する。
 // https://gist.github.com/983/e170a24ae8eba2cd174f
 vec3 hsv2rgb(vec3 c)
 {
@@ -17,13 +16,11 @@ vec3 hsv2rgb(vec3 c)
     return c.z * mix(K.xxx, clamp(p - K.xxx, 0.0, 1.0), c.y);
 }
 
-// HSVAの色成分をRGBへ変換し、入力のアルファ値をそのまま組み合わせてRGBAを返す。枠の各波形の色と透明度をまとめて扱う。
 vec4 hsva2rgba(vec4 c)
 {
   return vec4(hsv2rgb(c.xyz), c.w);
 }
 
-// 画像中央と枠外の画素を除き、角度に応じた虹色と時間変化する複数の波形を重ねる。操作に応じた振幅で枠を描き、有効な色が残る画素だけを出力する。
 void main() {
   if (u_time < 0.0) discard;
   vec2 point = (v_uv - 0.5) * 2.0;

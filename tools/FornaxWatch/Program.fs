@@ -84,8 +84,18 @@ let main args =
                     if page < 2 || not (File.Exists file) then RequestErrors.NOT_FOUND "Page not found"
                     else Files.file file
                 let archiveRoutes = choose [ pathScan "/page/%i/" archivePage; pathScan "/page/%i" archivePage ]
+                let profileAvatarShaderRoute =
+                    let shaderPath = Path.Combine(root, "_public", "js", "shaders", "profile-avatar.frag")
+                    path "/js/shaders/profile-avatar.frag"
+                    >=> Writers.setMimeType "text/plain; charset=utf-8"
+                    >=> (fun context -> async {
+                        if File.Exists shaderPath then
+                            return! Successful.OK (File.ReadAllText shaderPath) context
+                        else
+                            return! RequestErrors.NOT_FOUND "Shader not found" context
+                    })
                 let router =
-                    choose ([ homeRoute; archiveRoutes; ShaderRoutes.create root ] @ directoryRoutes @ [ Fornax.router root ])
+                    choose ([ homeRoute; archiveRoutes; profileAvatarShaderRoute ] @ directoryRoutes @ [ Fornax.router root ])
                 let _, server = startWebServerAsync serverConfig router
                 Async.Start(server, cancellation.Token)
                 printfn "Watch mode started at http://localhost:%d/. Press Ctrl+C to exit." port
