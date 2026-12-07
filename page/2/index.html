@@ -53,6 +53,9 @@
           <a class="navbar-item" href="/libraries">
             Libraries
           </a>
+          <a class="navbar-item" href="/empty/">
+            Empty
+          </a>
           <div class="navbar-end">
             <div class="navbar-item">
               <form class="navbar-search" action="/search/" method="get" role="search" aria-label="サイト内検索">
@@ -534,12 +537,14 @@
     </div>
     <footer class="site-footer">
       <div class="container site-footer-content">
-        <p>
+        <p class="site-footer-copyright">
           © 2026 wraikny All Rights Reserved.
         </p>
-        <a href="/privacy-policy/">
-          Privacy Policy
-        </a>
+        <nav class="site-footer-links" aria-label="フッターナビゲーション">
+          <a href="/privacy-policy/">
+            Privacy Policy
+          </a>
+        </nav>
       </div>
       <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/highlight.min.js"></script>
       <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/10.7.2/languages/fsharp.min.js"></script>
@@ -550,6 +555,8 @@
       <script type="text/javascript" src="/js/navbar_burger.js"></script>
       <script type="text/javascript" src="/js/external_a.js"></script>
       <script type="text/javascript" src="/js/profile_avatar_shader.js"></script>
+      <script type="text/javascript" src="/js/shader-config.js"></script>
+      <script type="text/javascript" src="/js/background_shader.js"></script>
       <script src="/js/search.js" defer=""></script>
     </footer>
   </body>
