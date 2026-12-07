@@ -12,5 +12,6 @@ let loader (projectRoot: string) (siteContent: SiteContents) =
     siteContent.Add({title = "Games"; link = "/games"})
     siteContent.Add({title = "Works"; link = "/works"})
     siteContent.Add({title = "Libraries"; link = "/libraries"})
+    siteContent.Add({title = "Empty"; link = "/empty/"})
 
     siteContent

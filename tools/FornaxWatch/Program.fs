@@ -72,9 +72,10 @@ let main args =
                 generate root |> ignore
                 let serverConfig =
                     { Fornax.getWebServerConfig (Some port) with
+                        bindings = [ HttpBinding.createSimple HTTP "0.0.0.0" (int port) ]
                         cancellationToken = cancellation.Token }
                 let directoryRoutes =
-                    [ "about"; "articles"; "games"; "works"; "libraries"; "privacy-policy"; "search" ]
+                    [ "about"; "articles"; "games"; "works"; "libraries"; "privacy-policy"; "search"; "empty" ]
                     |> List.map (fun page ->
                         choose [ path ("/" + page); path ("/" + page + "/") ]
                         >=> Files.file (Path.Combine(root, "_public", page, "index.html")))
@@ -89,6 +90,7 @@ let main args =
                 let _, server = startWebServerAsync serverConfig router
                 Async.Start(server, cancellation.Token)
                 printfn "Watch mode started at http://localhost:%d/. Press Ctrl+C to exit." port
+                printfn "LAN access: http://<PC-LAN-IP>:%d/ (listening on all IPv4 interfaces)." port
 
                 try
                     while not cancellation.IsCancellationRequested do
