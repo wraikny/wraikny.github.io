@@ -32,6 +32,7 @@ description: 個人開発・業務で使用してきた技術や、開発内容�
 | SQL | 3年+ | DBサーバー・大学の課題 |
 | HLSL | 3年+ | ゲーム・VRChat |
 | Git / GitHub | 5年+ | バージョン管理・共同開発・CI / CD |
+| GodotEngine | ~1年 | .NET version |
 
 ### 業務での開発
 
