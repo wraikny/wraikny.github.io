@@ -23,6 +23,7 @@ Target.initEnvironment ()
 let root = __SOURCE_DIRECTORY__
 let watchProject = Path.Combine(root, "tools/FornaxWatch/FornaxWatch.fsproj")
 let watchTests = Path.Combine(root, "tests/FornaxWatch/WatchPolicyTests.fsx")
+let shaderRouteTests = Path.Combine(root, "tests/FornaxWatch/ShaderRoutesTests.fsx")
 let routeTests = Path.Combine(root, "tests/SiteGeneration/RoutesTests.fsx")
 let indexingTests = Path.Combine(root, "tests/SiteGeneration/IndexingTests.fsx")
 let listTests = Path.Combine(root, "tests/SiteGeneration/ListLayoutTests.fsx")
@@ -60,7 +61,9 @@ Target.create "Watch" (fun _ ->
     runDotnet "run" [ "--project"; watchProject; "--no-build"; "--no-restore" ])
 
 Target.description "Compile the watcher and test its file monitoring policy."
-Target.create "Test" (fun _ -> runDotnet "fsi" [ "--exec"; watchTests ])
+Target.create "Test" (fun _ ->
+    runDotnet "fsi" [ "--exec"; watchTests ]
+    runDotnet "fsi" [ "--exec"; shaderRouteTests ])
 
 Target.description "Verify generated page routes and compatibility outputs."
 Target.create "Test.Routes" (fun _ -> runDotnet "fsi" [ "--exec"; routeTests ])
