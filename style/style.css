@@ -492,6 +492,45 @@ code {
   outline: 2px solid currentColor;
   outline-offset: 2px;
 }
+.footer-color-palette {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1.25rem;
+  margin-bottom: 1.25rem;
+  padding: .75rem 1rem;
+  background: #1b40706b;
+  border-radius: .75rem;
+}
+.footer-color-palette-item {
+  display: flex;
+  align-items: center;
+  padding: .25rem;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  border-radius: .5rem;
+  cursor: pointer;
+}
+.footer-color-palette-item:hover {
+  outline: 2px solid #9a9a9a;
+  outline-offset: 3px;
+}
+.footer-color-palette-item:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.footer-color-palette-item.is-fixed {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+.footer-color-palette-swatch {
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: none;
+  border: 1px solid #dbdbdb;
+  border-radius: .375rem;
+}
 @media screen and (max-width: 768px) {
   .site-footer { padding: 1.5rem; }
   .site-footer-content {
