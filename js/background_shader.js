@@ -116,6 +116,7 @@
   let mouseDown = false;
   const clicks = [];
   let colorIndex = 0;
+  let fixedColorIndex = null;
   let inkColor;
   let dragDelta = [0, 0];
   let mouseVelocity = [0, 0];
@@ -424,13 +425,22 @@
       mouse = mousePosition(event, window.innerWidth, window.innerHeight);
       mouseDown = true;
       if (!motion.matches) {
-        inkColor = SIM.colors[colorIndex++ % SIM.colors.length];
+        inkColor = fixedColorIndex === null
+          ? SIM.colors[colorIndex++ % SIM.colors.length]
+          : SIM.colors[fixedColorIndex];
         clicks.push({ position: [...mouse], color: inkColor });
         if (clicks.length > 16) clicks.shift();
       }
     }, options);
     window.addEventListener('pointerup', event => {
       if (event.isPrimary && event.button === 0) mouseDown = false;
+    }, options);
+    // The Empty page footer palette fixes the ink color while an index is
+    // selected; a null index releases the fix and resumes cycling.
+    window.addEventListener('background-ink-color-fix', event => {
+      const index = event.detail?.index;
+      fixedColorIndex = Number.isInteger(index) && index >= 0 && index < SIM.colors.length ? index : null;
+      if (fixedColorIndex !== null) inkColor = SIM.colors[fixedColorIndex];
     }, options);
     window.addEventListener('pointercancel', resetInput, options);
     window.addEventListener('blur', resetInput, options);

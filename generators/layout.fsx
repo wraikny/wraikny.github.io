@@ -130,6 +130,8 @@ let layoutWithClass pageClass (showNavBar: bool) (noIndex: bool) (ctx : SiteCont
                 ]
             div [ Class "site-main"; HtmlProperties.Custom ("role", "main") ] bodyCnt
             footer [ Class "site-footer" ] [
+                if pageClass = "empty-page" then
+                    div [ Class "container footer-color-palette"; Id "footer-color-palette"; HtmlProperties.Custom ("aria-label", "インクのカラーパレット") ] []
                 div [ Class "container site-footer-content" ] [
                     p [ Class "site-footer-copyright" ] [ !! (sprintf "© %d wraikny All Rights Reserved." System.DateTime.UtcNow.Year) ]
                     nav [ Class "site-footer-links"; HtmlProperties.Custom ("aria-label", "フッターナビゲーション") ] [
