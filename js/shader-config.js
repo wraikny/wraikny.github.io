@@ -69,18 +69,6 @@
         Object.freeze([0.16, 0.2, 0.48]), // Ultramarine Deep
         Object.freeze([0.0, 0.39, 0.48]), // Phthalo Blue (Yellow Shade)
         Object.freeze([0.34, 0.49, 0.17]) // Sap Green
-      ]),
-      // Display names for the ink colors above, in the same order. The
-      // simulation ignores them; the Empty page footer palette uses them.
-      colorNames: Object.freeze([
-        'Lemon Yellow',
-        'Permanent Yellow Light',
-        'Yellow Ochre',
-        'Burnt Sienna',
-        'Quinacridone Magenta',
-        'Ultramarine Deep',
-        'Phthalo Blue (Yellow Shade)',
-        'Sap Green'
       ])
     })
   });
