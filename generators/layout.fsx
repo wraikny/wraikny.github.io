@@ -136,6 +136,8 @@ let layoutWithClass pageClass (showNavBar: bool) (noIndex: bool) (ctx : SiteCont
                         a [ Href "/privacy-policy/" ] [ !! "Privacy Policy" ]
                     ]
                 ]
+                if pageClass = "empty-page" then
+                    div [ Class "container footer-color-palette"; Id "footer-color-palette"; HtmlProperties.Custom ("aria-label", "インクのカラーパレット") ] []
                 script [ Src <| sprintf "//cdnjs.cloudflare.com/ajax/libs/highlight.js/%s/highlight.min.js" highlightjs] []
                 for lang in [ "fsharp"; "csharp" ] do
                     script [Src <| sprintf "//cdnjs.cloudflare.com/ajax/libs/highlight.js/%s/languages/%s.min.js" highlightjs lang] []
