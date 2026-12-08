@@ -57,10 +57,18 @@
       inkFade: 0.02,
       inkCapacity: 1,
       inkSpread: 24,
+      // Ink colors sampled from the owner's Holbein transparent watercolor
+      // palette (8 tubes bought on 2026-12-02). Values are approximations
+      // of each pigment's swatch color, in palette order.
       colors: Object.freeze([
-        Object.freeze([0.18, 0.65, 0.68]),
-        Object.freeze([0.52, 0.35, 0.7]),
-        Object.freeze([0.8, 0.64, 0.32])
+        Object.freeze([0.95, 0.88, 0.24]), // Lemon Yellow
+        Object.freeze([0.97, 0.79, 0.28]), // Permanent Yellow Light
+        Object.freeze([0.8, 0.6, 0.25]), // Yellow Ochre
+        Object.freeze([0.62, 0.33, 0.15]), // Burnt Sienna
+        Object.freeze([0.68, 0.16, 0.37]), // Quinacridone Magenta
+        Object.freeze([0.16, 0.2, 0.48]), // Ultramarine Deep
+        Object.freeze([0.0, 0.39, 0.48]), // Phthalo Blue (Yellow Shade)
+        Object.freeze([0.34, 0.49, 0.17]) // Sap Green
       ])
     })
   });
