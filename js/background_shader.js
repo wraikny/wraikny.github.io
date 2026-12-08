@@ -117,7 +117,6 @@
   const clicks = [];
   let colorIndex = 0;
   let fixedColorIndex = null;
-  let pointerOverFooter = false;
   let inkColor;
   let dragDelta = [0, 0];
   let mouseVelocity = [0, 0];
@@ -245,8 +244,7 @@
     gl.uniform1f(u.u_time, time);
     gl.uniform4fv(u.u_date, date);
     gl.uniform2fv(u.u_mouse, mouse);
-    // The footer is a reading UI area: never drip ink while the pointer is over it.
-    gl.uniform1i(u.u_mouseDown, mouseDown && !pointerOverFooter);
+    gl.uniform1i(u.u_mouseDown, mouseDown);
     gl.uniform1f(u.u_dt, dt);
     gl.uniform1f(u.u_waveSpeed, SIM.waveSpeed);
     gl.uniform1f(u.u_damping, SIM.damping);
@@ -333,7 +331,6 @@
 
   function resetInput() {
     mouseDown = false;
-    pointerOverFooter = false;
     clicks.length = 0;
     dragDelta = [0, 0];
     mouseVelocity = [0, 0];
@@ -417,12 +414,8 @@
     resetInput();
     document.body.prepend(canvas);
     const options = { passive: true, signal: listeners.signal };
-    function isFooterEvent(event) {
-      return event.target instanceof Element && event.target.closest('.site-footer') !== null;
-    }
     window.addEventListener('pointermove', event => {
       if (!event.isPrimary) return;
-      pointerOverFooter = isFooterEvent(event);
       const next = mousePosition(event, window.innerWidth, window.innerHeight);
       dragDelta = dragDelta.map((delta, axis) => delta + next[axis] - mouse[axis]);
       mouse = next;
@@ -430,8 +423,6 @@
     window.addEventListener('pointerdown', event => {
       if (!event.isPrimary || event.button !== 0) return;
       mouse = mousePosition(event, window.innerWidth, window.innerHeight);
-      pointerOverFooter = isFooterEvent(event);
-      if (pointerOverFooter) return;
       mouseDown = true;
       if (!motion.matches) {
         inkColor = fixedColorIndex === null
